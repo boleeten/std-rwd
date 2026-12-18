@@ -1,0 +1,94 @@
+@charset "utf-8";
+/* ==========================================================================
+   [미리보기 전용] 코너 수정 요청 도구 (Claude 편집 UI) - 실서버 반영 금지
+   - 메인 코너를 골라 바꿀 내용을 적는 화면. Claude API 연결 전 단계(화면만)
+   - js/main_rwd_editor.js 와 짝
+   ========================================================================== */
+
+/* 표시 레이어 : 페이지 전체 위에 얹는다 */
+.ced-layer{position:absolute;left:0;top:0;z-index:1000;width:0;height:0;pointer-events:none;font-family:"Pretendard",sans-serif;letter-spacing:-0.02em}
+.ced-layer[hidden]{display:none}
+
+/* 코너 위에 마우스를 올렸을 때 (고르기 도구) */
+.ced-hover{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.06);pointer-events:none}
+.ced-hover__name{position:absolute;left:-1px;bottom:100%;padding:2px 6px;border-radius:2px 2px 0 0;background:#486af4;color:#fff;font-size:11px;font-weight:600;line-height:16px;white-space:nowrap}
+
+/* 고른 영역 (코너, 사각형) */
+.ced-box{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
+.ced-box.is-active{border-width:2px;background:rgba(72,106,244,.2)}
+
+/* 번호 */
+.ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
+
+/* 말풍선 입력 */
+.ced-bubble{position:absolute;display:flex;align-items:center;gap:8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
+.ced-bubble[hidden]{display:none}
+.ced-bubble__inp{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:inherit;font-size:15px;color:#181a1d}
+.ced-bubble__inp::placeholder{color:#74767c}
+.ced-bubble__ok{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23181A1D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E") no-repeat center/20px;cursor:pointer}
+.ced-bubble__ok:hover{background-color:#f8f8fa}
+.ced-bubble__ok:disabled{opacity:.3;cursor:default}
+
+/* 적어 둔 내용 미리 보기 (말풍선을 닫은 뒤 번호 옆) */
+.ced-memo{position:absolute;max-width:240px;padding:4px 8px;border-radius:6px;background:#181a1d;color:#fff;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
+
+/* 글자 메모 (텍스트 도구) */
+.ced-text{position:absolute;min-width:120px;max-width:280px;padding:6px 10px;border:1px solid #486af4;border-radius:6px;background:#fff;color:#181a1d;font-size:14px;line-height:20px;outline:0;box-shadow:0 2px 8px rgba(24,26,29,.08);pointer-events:auto;white-space:pre-wrap;word-break:break-all}
+.ced-text:empty:before{content:attr(data-placeholder);color:#b1b3b8}
+.ced-text.is-active{box-shadow:0 0 0 2px rgba(72,106,244,.3)}
+
+/* 펜 */
+.ced-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ced-svg path{fill:none;stroke:#486af4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke;cursor:pointer}
+.ced-svg path.is-active{stroke:#2f5be0;stroke-width:5}
+
+/* 펜·사각형을 그릴 때 페이지 위를 덮는 판 */
+.ced-surface{position:fixed;inset:0;z-index:1001;cursor:crosshair;touch-action:none}
+.ced-surface[hidden]{display:none}
+.ced-draft{position:absolute;border:1px dashed #486af4;background:rgba(72,106,244,.08);pointer-events:none}
+
+/* 아래 도구 막대 */
+.ced-bar{position:fixed;left:50%;bottom:24px;z-index:1002;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);font-family:"Pretendard",sans-serif}
+.ced-bar[hidden]{display:none}
+.ced-bar button{display:flex;align-items:center;justify-content:center;height:32px;border:0;border-radius:8px;background:none;color:#181a1d;cursor:pointer}
+.ced-bar .ced-tool{width:32px}
+.ced-bar .ced-tool svg{width:20px;height:20px}
+.ced-bar .ced-tool:hover{background:#f8f8fa}
+.ced-bar .ced-tool[aria-pressed="true"]{background:#ecf1fc;color:#2f5be0}
+.ced-bar .ced-tool[aria-pressed="true"] .ced-fill{fill:currentColor}
+.ced-bar .ced-tool:disabled{color:#b1b3b8;background:none;cursor:default}
+.ced-bar .ced-send{margin:0 2px;padding:0 10px;white-space:nowrap;background:#ecedf2;font-size:14px;font-weight:600;letter-spacing:-0.02em}
+.ced-bar .ced-send:hover{background:#dedee4}
+.ced-bar .ced-send:disabled{background:#f8f8fa;color:#b1b3b8;cursor:default}
+.ced-bar .ced-sep{width:1px;height:20px;margin:0 2px;background:#ecedf2}
+
+/* 도구 막대를 닫은 뒤 다시 여는 버튼 */
+.ced-open{position:fixed;left:50%;bottom:24px;z-index:1002;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1px solid #ecedf2;border-radius:20px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);color:#181a1d;font-family:"Pretendard",sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.ced-open[hidden]{display:none}
+.ced-open svg{width:18px;height:18px}
+
+/* 보내기 : 보낼 내용 확인 창 */
+.ced-sheet{position:fixed;left:50%;bottom:80px;z-index:1003;width:420px;max-width:calc(100vw - 32px);max-height:60vh;overflow:auto;padding:20px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 10px 32px rgba(24,26,29,.18);transform:translateX(-50%);font-family:"Pretendard",sans-serif;letter-spacing:-0.02em;color:#181a1d}
+.ced-sheet[hidden]{display:none}
+.ced-sheet h2{font-size:16px;font-weight:600;line-height:24px}
+.ced-sheet__note{margin-top:4px;font-size:13px;line-height:18px;color:#74767c}
+.ced-sheet ol{margin-top:16px;list-style:none}
+.ced-sheet li{display:flex;gap:10px;padding:12px 0;border-top:1px solid #ecedf2;font-size:14px;line-height:20px}
+.ced-sheet li span.ced-no{position:static;flex:none;color:#fff;box-shadow:none}
+.ced-sheet li b{display:block;font-weight:600}
+.ced-sheet li span{color:#54565b}
+.ced-sheet li em{font-style:normal;color:#b1b3b8}
+.ced-sheet__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.ced-sheet__btns button{height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+
+/* 편집 중에는 페이지 링크·버튼이 눌리지 않게 손 모양 대신 화살표 */
+html.ced-on .root-main #contents a,
+html.ced-on .root-main #contents button{cursor:default}
+html.ced-on[data-ced-tool="text"] .root-main #contents *{cursor:text}
+
+@media (max-width:599px){
+	.ced-bar{bottom:16px}
+	html.ced-on .pv-switch{bottom:76px}   /* 미리보기 설정 버튼이 도구 막대에 가리지 않게 */
+	.ced-bubble{width:calc(100vw - 32px)}
+	.ced-sheet{bottom:72px}
+}

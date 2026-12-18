@@ -444,6 +444,7 @@
 | `is-scroll`, `bleed` | `main_rwd_preview.js`가 붙임 | Swiper 대신 가로 스크롤로 비슷하게 움직이게 함 |
 | 라운드/비율/막 바꾸기 버튼(`pv-switch`) | preview css·js | 사이트 설정을 시험하는 용도 |
 | 모바일 헤더·푸터(`mo-head type-main`, `mo-foot`), `pc-only` / `mo-only` | preview css | 헤더·푸터는 공통 파일이 넣는다 |
+| Claude 수정 요청 도구(`ced-*`: 아래 도구 막대, 번호, 말풍선) | `main_rwd_editor.css`·`main_rwd_editor.js` | 코너를 골라 바꿀 내용을 적는 도구. 아직 Claude API와 연결하지 않음(보내기는 확인 창만 띄움). API 키는 공개 저장소라 페이지 코드에 넣지 않는다 |
 
 - 실서버에 옮길 것은 `main_rwd_new.css`(→ `main.scss`)와 HTML의 `#contents` 안뿐이다. 이미지 경로 `../img/`는 `/fo/images/main/`으로 바꾼다.
 
