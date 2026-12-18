@@ -226,6 +226,26 @@ overpass.require.load(['cmUI'], function () {
 
 **미리보기용 CSS 주의**: 실서버 CSS를 흉내 낸 코드(`{페이지}_preview.css`)와 신규 CSS(`{페이지}_new.css`)는 **파일을 나누고**, 미리보기 파일은 실서버에 올리면 안 된다고 표시한다. 신규 CSS의 이미지 경로는 `/fo/images/{영역}/`로 바꿔야 한다고 보고에 적는다.
 
+## 7-1. GitHub에 올리고 주소 걸기 (2026-12-18 디자이너 요청)
+
+파일을 만들거나 고치면 **매번** GitHub에 올리고 주소를 알려 준다. 따로 묻지 않는다.
+
+- 저장소: `boleeten/std-rwd` (공개). 작업 폴더 `/Users/leebo/STD_V4` 전체가 저장소다. `.claude/`, `.impeccable/`은 올리지 않는다(.gitignore).
+- 화면 보기(GitHub Pages)는 `gh-pages` 브랜치에서 나온다. `main`에 올린 다음 같은 내용을 `gh-pages`에도 보낸다.
+
+```bash
+git add -A
+git commit -m "무엇을 바꿨는지 한 줄"
+git push origin main
+git push origin main:gh-pages
+```
+
+- 보고할 때 바뀐 파일마다 주소 두 개를 건다.
+  - 화면 보기: `https://boleeten.github.io/std-rwd/{경로}` (올린 뒤 1~2분 지나야 바뀐 화면이 보인다)
+  - 코드 보기: `https://github.com/boleeten/std-rwd/blob/main/{경로}`
+- 공개 저장소다. 비밀번호, 키, 개인정보가 섞이지 않았는지 올리기 전에 확인한다. 저장 기록의 작성자 이메일은 GitHub noreply 주소를 쓴다.
+- 저장소를 새로 만들거나 설정을 바꾸는 일은 디자이너에게 부탁한다(연결된 GitHub 권한으로는 안 됨).
+
 ## 8. Figma 값
 
 색상 (장바구니 Figma 기준)
