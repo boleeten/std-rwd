@@ -17,20 +17,25 @@
 	.idx-head .note{margin-top:16px;font-size:13px;line-height:18px;color:#74767c}
 	.idx-sec{margin-top:56px}
 	.idx-sec h2{font-size:20px;font-weight:600;line-height:28px}
-	.idx-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
-	.idx-item{display:flex;flex-direction:column;padding:24px;border:1px solid #ecedf2;border-radius:4px;background:#fff}
-	.idx-item__top{display:flex;align-items:center;gap:8px}
-	.idx-item__top h3{font-size:18px;font-weight:600;line-height:26px}
+	.idx-group{margin-top:32px}
+	.idx-group:first-of-type{margin-top:16px}
+	.idx-group h3{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:2px solid #181a1d;font-size:16px;font-weight:600;line-height:24px}
+	.idx-group h3 .cnt{font-size:13px;font-weight:400;color:#74767c}
+	.idx-row{display:flex;align-items:center;gap:24px;padding:20px 24px;border-bottom:1px solid #ecedf2;background:#fff}
+	.idx-row__info{flex:1;min-width:0}
+	.idx-row__top{display:flex;align-items:center;gap:8px}
+	.idx-row__top h4{font-size:16px;font-weight:600;line-height:24px}
 	.tag{padding:2px 6px;border-radius:2px;font-size:11px;font-weight:600;line-height:14px}
 	.tag.rwd{background:#ecf1fc;color:#486af4}
 	.tag.pc{background:#ecedf2;color:#54565b}
 	.tag.draft{background:#fff;border:1px solid #dedee4;color:#74767c}
-	.idx-item p{flex:1;margin-top:8px;font-size:14px;line-height:20px;color:#54565b}
-	.idx-item .path{margin-top:12px;font-size:12px;line-height:16px;color:#74767c;word-break:break-all}
-	.idx-item__btns{display:flex;gap:8px;margin-top:20px}
-	.idx-item__btns a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:4px;font-size:14px;font-weight:600}
-	.idx-item__btns a.view{border-color:#181a1d;background:#181a1d;color:#fff}
-	.idx-item__btns a:hover{border-color:#181a1d}
+	.idx-row p{margin-top:4px;font-size:14px;line-height:20px;color:#54565b}
+	.idx-row .path{display:block;margin-top:4px;font-size:12px;line-height:16px;color:#74767c;word-break:break-all}
+	.idx-row__btns{display:flex;flex:none;gap:8px}
+	.idx-row__btns a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:4px;background:#fff;font-size:14px;font-weight:600}
+	.idx-row__btns a.view{border-color:#181a1d;background:#181a1d;color:#fff}
+	.idx-row__btns a:hover{border-color:#181a1d}
+	.idx-empty{padding:20px 24px;border-bottom:1px solid #ecedf2;background:#fff;font-size:14px;color:#b1b3b8}
 	.idx-docs{margin-top:16px;border:1px solid #ecedf2;border-radius:4px;background:#fff}
 	.idx-docs li + li{border-top:1px solid #ecedf2}
 	.idx-docs a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
@@ -44,8 +49,8 @@
 		.idx{padding:40px 16px 64px}
 		.idx-head h1{font-size:24px;line-height:32px}
 		.idx-sec{margin-top:40px}
-		.idx-list{grid-template-columns:1fr;gap:12px}
-		.idx-item{padding:20px}
+		.idx-row{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+		.idx-empty{padding:16px}
 		.idx-docs a{flex-direction:column;align-items:flex-start;gap:2px;padding:16px 20px}
 	}
 </style>
@@ -63,53 +68,83 @@
 	<!-- 화면 -->
 	<div class="idx-sec">
 		<h2>화면</h2>
-		<ul class="idx-list">
-			<li class="idx-item">
-				<div class="idx-item__top"><h3>패션 메인</h3><span class="tag rwd">반응형</span></div>
-				<p>PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.</p>
-				<span class="path">main-claude/main_rwd.html</span>
-				<div class="idx-item__btns">
-					<a class="view" href="main-claude/main_rwd.html">화면 보기</a>
-					<a href="https://github.com/boleeten/std-rwd/blob/main/main-claude/main_rwd.html" target="_blank" rel="noopener">코드 보기</a>
-				</div>
-			</li>
-			<li class="idx-item">
-				<div class="idx-item__top"><h3>장바구니</h3><span class="tag rwd">반응형</span></div>
-				<p>PC와 모바일을 1024px 하나로 나눈 반응형 장바구니. 프로모션 코드 적용 상태 포함.</p>
-				<span class="path">cart-claude/cart_rwd.html</span>
-				<div class="idx-item__btns">
-					<a class="view" href="cart-claude/cart_rwd.html">화면 보기</a>
-					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_rwd.html" target="_blank" rel="noopener">코드 보기</a>
-				</div>
-			</li>
-			<li class="idx-item">
-				<div class="idx-item__top"><h3>장바구니</h3><span class="tag pc">PC</span></div>
-				<p>실서버 PC 장바구니(odr/cart.html) 구조를 그대로 따른 화면.</p>
-				<span class="path">cart-claude/cart.html</span>
-				<div class="idx-item__btns">
-					<a class="view" href="cart-claude/cart.html">화면 보기</a>
-					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart.html" target="_blank" rel="noopener">코드 보기</a>
-				</div>
-			</li>
-			<li class="idx-item">
-				<div class="idx-item__top"><h3>장바구니 소스 비교</h3><span class="tag pc">PC</span></div>
-				<p>기존 퍼블리싱 소스와 Claude가 만든 장바구니 소스를 나란히 비교한 문서.</p>
-				<span class="path">cart-claude/compare.html</span>
-				<div class="idx-item__btns">
-					<a class="view" href="cart-claude/compare.html">화면 보기</a>
-					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/compare.html" target="_blank" rel="noopener">코드 보기</a>
-				</div>
-			</li>
-			<li class="idx-item">
-				<div class="idx-item__top"><h3>장바구니 초안 v1</h3><span class="tag draft">예전 초안</span></div>
-				<p>실서버 규칙을 적용하기 전 첫 초안. 참고용으로만 남겨 둠.</p>
-				<span class="path">cart-claude/cart_v1.html</span>
-				<div class="idx-item__btns">
-					<a class="view" href="cart-claude/cart_v1.html">화면 보기</a>
-					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_v1.html" target="_blank" rel="noopener">코드 보기</a>
-				</div>
-			</li>
-		</ul>
+		<div class="idx-group">
+			<h3>전시 <span class="cnt">1</span></h3>
+			<ul>
+				<li class="idx-row">
+					<div class="idx-row__info">
+						<div class="idx-row__top"><h4>패션 메인</h4><span class="tag rwd">반응형</span></div>
+						<p>PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.</p>
+						<span class="path">main-claude/main_rwd.html</span>
+					</div>
+					<div class="idx-row__btns">
+						<a class="view" href="main-claude/main_rwd.html">화면 보기</a>
+						<a href="https://github.com/boleeten/std-rwd/blob/main/main-claude/main_rwd.html" target="_blank" rel="noopener">코드 보기</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<div class="idx-group">
+			<h3>장바구니 <span class="cnt">4</span></h3>
+			<ul>
+				<li class="idx-row">
+					<div class="idx-row__info">
+						<div class="idx-row__top"><h4>장바구니</h4><span class="tag rwd">반응형</span></div>
+						<p>PC와 모바일을 1024px 하나로 나눈 반응형 장바구니. 프로모션 코드 적용 상태 포함.</p>
+						<span class="path">cart-claude/cart_rwd.html</span>
+					</div>
+					<div class="idx-row__btns">
+						<a class="view" href="cart-claude/cart_rwd.html">화면 보기</a>
+						<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_rwd.html" target="_blank" rel="noopener">코드 보기</a>
+					</div>
+				</li>
+				<li class="idx-row">
+					<div class="idx-row__info">
+						<div class="idx-row__top"><h4>장바구니</h4><span class="tag pc">PC</span></div>
+						<p>실서버 PC 장바구니(odr/cart.html) 구조를 그대로 따른 화면.</p>
+						<span class="path">cart-claude/cart.html</span>
+					</div>
+					<div class="idx-row__btns">
+						<a class="view" href="cart-claude/cart.html">화면 보기</a>
+						<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart.html" target="_blank" rel="noopener">코드 보기</a>
+					</div>
+				</li>
+				<li class="idx-row">
+					<div class="idx-row__info">
+						<div class="idx-row__top"><h4>장바구니 소스 비교</h4><span class="tag pc">PC</span></div>
+						<p>기존 퍼블리싱 소스와 Claude가 만든 장바구니 소스를 나란히 비교한 문서.</p>
+						<span class="path">cart-claude/compare.html</span>
+					</div>
+					<div class="idx-row__btns">
+						<a class="view" href="cart-claude/compare.html">화면 보기</a>
+						<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/compare.html" target="_blank" rel="noopener">코드 보기</a>
+					</div>
+				</li>
+				<li class="idx-row">
+					<div class="idx-row__info">
+						<div class="idx-row__top"><h4>장바구니 초안 v1</h4><span class="tag draft">예전 초안</span></div>
+						<p>실서버 규칙을 적용하기 전 첫 초안. 참고용으로만 남겨 둠.</p>
+						<span class="path">cart-claude/cart_v1.html</span>
+					</div>
+					<div class="idx-row__btns">
+						<a class="view" href="cart-claude/cart_v1.html">화면 보기</a>
+						<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_v1.html" target="_blank" rel="noopener">코드 보기</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<div class="idx-group">
+			<h3>주문 <span class="cnt">0</span></h3>
+			<ul>
+				<li class="idx-empty">아직 만든 화면이 없습니다.</li>
+			</ul>
+		</div>
+		<div class="idx-group">
+			<h3>마이페이지 <span class="cnt">0</span></h3>
+			<ul>
+				<li class="idx-empty">아직 만든 화면이 없습니다.</li>
+			</ul>
+		</div>
 	</div>
 	<!-- // 화면 -->
 
