@@ -73,6 +73,11 @@
 .ced-sheet li b{display:block;font-weight:600}
 .ced-sheet li span{color:#54565b}
 .ced-sheet li em{font-style:normal;color:#b1b3b8}
+.ced-sheet li > div{flex:1;min-width:0}
+.ced-sheet__rm{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-6px -6px 0 0;border:0;border-radius:8px;background:none;color:#74767c;cursor:pointer}
+.ced-sheet__rm svg{width:20px;height:20px}
+.ced-sheet__rm:hover{background:#f8f8fa;color:#ed1c24}
+.ced-sheet__rm:focus-visible{outline:2px solid #486af4;outline-offset:1px}
 .ced-sheet__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ced-sheet__btns button{height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .ced-sheet__btns button.is-primary{border-color:#181a1d;background:#181a1d;color:#fff}

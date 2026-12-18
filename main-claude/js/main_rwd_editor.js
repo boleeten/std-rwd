@@ -334,10 +334,11 @@
 		var html = '<h2>수정 요청 ' + list.length + '개</h2><ol>';
 		list.forEach(function (r) {
 			html += '<li><span class="ced-no">' + r.no + '</span><div><b>' + esc(r.element) + '</b>' +
-				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div></li>';
+				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div>' +
+				'<button type="button" class="ced-sheet__rm" data-no="' + r.no + '" aria-label="' + r.no + '번 빼기">' + ICON.del + '</button></li>';
 		});
 		html += '</ol>';
-		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 번호를 눌러 적거나 빼 주세요.</p>';
+		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 휴지통을 눌러 빼거나, 닫고 번호를 눌러 내용을 적어 주세요.</p>';
 		html += passField();
 		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
 			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
@@ -506,6 +507,11 @@
 
 	sheet.addEventListener('click', function (e) {
 		if (e.target.closest('.ced-sheet__close')) sheet.hidden = true;
+		else if (e.target.closest('.ced-sheet__rm')) {                 // 목록에서 바로 빼기
+			var a = st.anns[+e.target.closest('.ced-sheet__rm').getAttribute('data-no') - 1];
+			if (a) remove(a);
+			if (st.anns.length) openSheet(); else sheet.hidden = true;
+		}
 		else if (e.target.closest('.ced-sheet__go')) send();
 		else if (e.target.closest('.ced-sheet__undo')) undo();
 		else if (e.target.closest('.ced-sheet__save')) openSave();
