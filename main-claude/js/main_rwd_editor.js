@@ -331,7 +331,7 @@
 		if (st.active) deactivate(st.active);
 		var list = requests();
 		var empty = list.filter(function (r) { return !r.text; }).length;
-		var html = '<h2>Claude에게 보낼 내용 ' + list.length + '개</h2><ol>';
+		var html = '<h2>수정 요청 ' + list.length + '개</h2><ol>';
 		list.forEach(function (r) {
 			html += '<li><span class="ced-no">' + r.no + '</span><div><b>' + esc(r.element) + '</b>' +
 				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div></li>';
