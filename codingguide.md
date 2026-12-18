@@ -145,7 +145,6 @@
   - 그래서 태블릿만 따로 떼는 `(min-width:600px) and (max-width:1023px)`는 쓰지 않는다. 모바일이 태블릿과 같으면 5번에 아무것도 쓰지 않아도 된다.
   - 4번·5번은 파일 아래쪽에 이 순서대로 둔다. 순서가 바뀌면 모바일 값이 태블릿 값에 덮인다.
     - 예외: 메인 CSS 위쪽 상품 카드 부분에 `@media (max-width:599px)`가 하나 더 있다(모바일 작은 카드 글자). 태블릿 블록이 카드 글자를 건드리지 않아서 지금은 문제없다. 태블릿 카드 글자를 바꿀 일이 생기면 이 부분을 아래 5번으로 옮긴다.
-  - 앞서 만든 반응형 장바구니(cart_rwd)는 1번 + 3번(1024~1319) + 4번만 있다. 태블릿·모바일 구분(600)은 넣지 않았다.
 - 그래서 디자인도 PC 프레임과 MO 프레임을 따로 준다. 한쪽만 있으면 다른 쪽은 질문한다.
 - 모바일 클래스 규칙은 아직 분석하지 못했다(9장).
 
@@ -153,9 +152,6 @@
 
 | 클래스 | 페이지 | 내용 | 실서버 반영 |
 |---|---|---|---|
-| `promoBx`, `promoBx-form`, `promoBx-tit`, `promoBx-inp`, `promoBx-applied` | 장바구니 | 프로모션 코드 입력 박스와 적용 결과 | ❓ 미반영 (`cart-claude/css/cart_new.css`) |
-| `pay-opt__price .cpn` | 장바구니 | 옵션 가격 아래 적용된 프로모션 이름 | ❓ 미반영 |
-| `.wrap.std-round .promoBx-inp …` | 장바구니 | 라운드 설정일 때 프로모션 입력창·버튼을 붙인 모양 유지 | ❓ 미반영 (`cart-claude/css/cart_new.css`) |
 | `tp-peek` | 메인 | 여러 장이 이어 보이는 큰 배너(`visual-banner tp-peek`), 화면 끝까지 이어지는 상품 줄(`swiper tp-peek`) | ❓ 미반영 (`main-claude/css/main_rwd_new.css`) |
 | `tp-grid`, `tb-only` | 메인 | 줄 맞춤 상품 목록. `tb-only`는 태블릿 3열에서만 보이는 상품 | ❓ 미반영 |
 | `tp-grid-mo` | 메인 | PC는 옆으로 넘기고 모바일은 2열 목록 | ❓ 미반영 |
@@ -535,7 +531,7 @@ overpass.require.load(['cmUI'], function () {
 | `{페이지}_new.css` | `[신규]` 스타일만 | ⭕ SCSS에 옮길 대상 |
 
 - 신규 CSS의 이미지 경로는 실서버에서 `/fo/images/{영역}/`로 바꿔야 한다. 보고에 적는다.
-  (예: `cart_new.css`의 `../img/ico-close-16.svg` → `/fo/images/odr/`)
+  (예: `main_rwd_new.css`의 `../img/ico-heart.svg` → `/fo/images/main/`)
 
 ## 14. Figma에서 코드로 옮길 때
 
