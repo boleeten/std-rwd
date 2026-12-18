@@ -1,6 +1,7 @@
 // [미리보기 전용] 메인 수정 요청 도구의 중간 서버 (Vercel Function)
 // - 페이지(main_rwd_editor.js)가 고른 요소와 요청 문구를 보내면 Claude에게 넘기고, 바뀐 HTML·CSS를 돌려준다
 // - API 키는 이 파일에 없다. Vercel 프로젝트 설정 > Environment Variables 에 ANTHROPIC_API_KEY 로 저장한다
+// - 키가 워크스페이스에 묶이지 않았으면 ANTHROPIC_WORKSPACE_ID(wrkspc_...)도 넣는다
 // - 아무나 호출해 요금이 나가지 않도록 EDIT_PASSCODE(환경 변수)와 같은 값을 보낸 요청만 받는다
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -71,7 +72,12 @@ function json(body, status, headers) {
   return new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json" } });
 }
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+// 워크스페이스에 묶이지 않은 키는 어느 워크스페이스를 쓸지 알려야 한다 (환경 변수 ANTHROPIC_WORKSPACE_ID, wrkspc_...)
+const workspace = process.env.ANTHROPIC_WORKSPACE_ID;
+const client = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+  ...(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {}),
+});
 
 async function handle(req) {
   const h = cors(req.headers.get("origin"));
@@ -124,8 +130,12 @@ async function handle(req) {
   } catch (err) {
     if (err instanceof Anthropic.AuthenticationError) return json({ error: "서버의 API 키가 맞지 않습니다." }, 500, h);
     if (err instanceof Anthropic.RateLimitError) return json({ error: "요청이 많습니다. 잠시 뒤 다시 보내 주세요." }, 429, h);
-    if (err instanceof Anthropic.APIError) return json({ error: `Claude API 오류 (${err.status})` }, 502, h);
+    if (err instanceof Anthropic.APIError) {
+      console.error("Claude API error", err.status, err.message);
+      return json({ error: `Claude API 오류 (${err.status}) ${err.message}`.slice(0, 400) }, 502, h);
+    }
     if (err instanceof SyntaxError) return json({ error: "Claude 결과를 읽지 못했습니다. 다시 보내 주세요." }, 502, h);
+    console.error("server error", err);
     return json({ error: "서버 오류" }, 500, h);
   }
 }
