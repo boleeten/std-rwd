@@ -64,7 +64,7 @@ img{vertical-align:top;border:0}
 .head-top{display:flex;align-items:center;justify-content:space-between;height:64px}
 .head-top .logo img{width:156px;height:46px}
 .head-util{display:flex;gap:20px}
-.head-util a{position:relative;display:block;width:28px;height:28px}
+.head-util a{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px} /* 아이콘 가운데 정렬 (최근 본 상품 아이콘은 21.5px) */
 .head-util .cart b{position:absolute;top:-1px;right:-4px;min-width:18px;height:16px;padding:0 4px;border-radius:8px;font:500 10px/16px Roboto,sans-serif;text-align:center}
 .head-gnb{display:flex;align-items:center;height:54px;gap:28px;font-size:15px;color:#54565b}
 .head-gnb .btn-ctg{width:24px;height:24px}
