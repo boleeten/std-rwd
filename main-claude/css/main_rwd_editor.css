@@ -1,7 +1,7 @@
 @charset "utf-8";
 /* ==========================================================================
-   [미리보기 전용] 코너 수정 요청 도구 (Claude 편집 UI) - 실서버 반영 금지
-   - 메인 코너를 골라 바꿀 내용을 적는 화면. Claude API 연결 전 단계(화면만)
+   [미리보기 전용] Claude 수정 요청 도구 - 실서버 반영 금지
+   - 메인의 요소를 골라 바꿀 내용을 적는 화면. Claude API 연결 전 단계(화면만)
    - js/main_rwd_editor.js 와 짝
    ========================================================================== */
 
@@ -9,11 +9,11 @@
 .ced-layer{position:absolute;left:0;top:0;z-index:1000;width:0;height:0;pointer-events:none;font-family:"Pretendard",sans-serif;letter-spacing:-0.02em}
 .ced-layer[hidden]{display:none}
 
-/* 코너 위에 마우스를 올렸을 때 (고르기 도구) */
+/* 요소 위에 마우스를 올렸을 때 */
 .ced-hover{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.06);pointer-events:none}
 .ced-hover__name{position:absolute;left:-1px;bottom:100%;padding:2px 6px;border-radius:2px 2px 0 0;background:#486af4;color:#fff;font-size:11px;font-weight:600;line-height:16px;white-space:nowrap}
 
-/* 고른 영역 (코너, 사각형) */
+/* 고른 요소 */
 .ced-box{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
 .ced-box.is-active{border-width:2px;background:rgba(72,106,244,.2)}
 
@@ -31,21 +31,6 @@
 
 /* 적어 둔 내용 미리 보기 (말풍선을 닫은 뒤 번호 옆) */
 .ced-memo{position:absolute;max-width:240px;padding:4px 8px;border-radius:6px;background:#181a1d;color:#fff;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
-
-/* 글자 메모 (텍스트 도구) */
-.ced-text{position:absolute;min-width:120px;max-width:280px;padding:6px 10px;border:1px solid #486af4;border-radius:6px;background:#fff;color:#181a1d;font-size:14px;line-height:20px;outline:0;box-shadow:0 2px 8px rgba(24,26,29,.08);pointer-events:auto;white-space:pre-wrap;word-break:break-all}
-.ced-text:empty:before{content:attr(data-placeholder);color:#b1b3b8}
-.ced-text.is-active{box-shadow:0 0 0 2px rgba(72,106,244,.3)}
-
-/* 펜 */
-.ced-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.ced-svg path{fill:none;stroke:#486af4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke;cursor:pointer}
-.ced-svg path.is-active{stroke:#2f5be0;stroke-width:5}
-
-/* 펜·사각형을 그릴 때 페이지 위를 덮는 판 */
-.ced-surface{position:fixed;inset:0;z-index:1001;cursor:crosshair;touch-action:none}
-.ced-surface[hidden]{display:none}
-.ced-draft{position:absolute;border:1px dashed #486af4;background:rgba(72,106,244,.08);pointer-events:none}
 
 /* 아래 도구 막대 */
 .ced-bar{position:fixed;left:50%;bottom:24px;z-index:1002;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);font-family:"Pretendard",sans-serif}
@@ -84,7 +69,6 @@
 /* 편집 중에는 페이지 링크·버튼이 눌리지 않게 손 모양 대신 화살표 */
 html.ced-on .root-main #contents a,
 html.ced-on .root-main #contents button{cursor:default}
-html.ced-on[data-ced-tool="text"] .root-main #contents *{cursor:text}
 
 @media (max-width:599px){
 	.ced-bar{bottom:16px}
