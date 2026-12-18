@@ -65,6 +65,17 @@
 .ced-sheet li em{font-style:normal;color:#b1b3b8}
 .ced-sheet__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ced-sheet__btns button{height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ced-sheet__btns button.is-primary{border-color:#181a1d;background:#181a1d;color:#fff}
+.ced-sheet__btns button:disabled{border-color:#ecedf2;background:#f8f8fa;color:#b1b3b8;cursor:default}
+.ced-sheet__msg{margin-top:12px;font-size:13px;line-height:18px;color:#54565b}
+.ced-sheet__msg.is-error{color:#ed1c24}
+.ced-sheet__pass{display:flex;align-items:center;gap:10px;margin-top:16px}
+.ced-sheet__pass label{flex:none;font-size:14px;font-weight:600}
+.ced-sheet__pass input{flex:1;min-width:0;height:36px;padding:0 12px;border:1px solid #dedee4;border-radius:8px;font:inherit;font-size:14px}
+.ced-sheet__pass input:focus{border-color:#181a1d;outline:0}
+.ced-spin{width:24px;height:24px;margin:20px auto 4px;border:2px solid #ecedf2;border-top-color:#486af4;border-radius:50%;animation:ced-spin .8s linear infinite}
+@keyframes ced-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ced-spin{animation-duration:2.4s}}
 
 /* 편집 중에는 페이지 링크·버튼이 눌리지 않게 손 모양 대신 화살표 */
 html.ced-on .root-main #contents a,

@@ -1,0 +1,9 @@
+{
+  "name": "std-rwd-claude-edit",
+  "private": true,
+  "type": "module",
+  "description": "[미리보기 전용] 메인 수정 요청 도구의 중간 서버 (Vercel). API 키는 Vercel 환경 변수에만 둔다",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

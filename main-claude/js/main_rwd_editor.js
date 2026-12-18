@@ -1,8 +1,9 @@
 /* ==========================================================================
    [미리보기 전용] Claude 수정 요청 도구 - 실서버 반영 금지
    - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 번호를 붙이고 바꿀 내용을 적는다
-   - 지우기 : 고른 요소를 목록에서 뺀다 / 보내기 : 보낼 내용을 확인한다 (API 연결 전이라 실제로 보내지 않음)
-   - 다음 단계(Claude API 연결)에서는 window.cedGetRequests() 가 돌려주는 내용을 보낸다
+   - 지우기 : 고른 요소를 목록에서 뺀다
+   - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
+   - API 키는 이 파일에 없다. 서버 Secrets 에만 있다
    ========================================================================== */
 (function () {
 	'use strict';
@@ -220,6 +221,11 @@
 	});
 
 	/* ---------- 보내기 : 보낼 내용 ---------- */
+	// 중간 서버 주소 (Vercel Function, 코드는 /server). API 키는 서버에만 있고 이 파일에는 없다
+	var ENDPOINT = '__ENDPOINT__';
+	var PASS_KEY = 'ced-pass';
+	var undoStack = [];          // 되돌리기용 : 보낼 때마다 [{ before: 원래 요소, after: [새 요소들], style: 추가 CSS }]
+
 	function requests() {
 		return st.anns.map(function (a, i) {
 			var c = a.target.closest(CORNER);
@@ -229,7 +235,7 @@
 				cornerName: cornerName(c),
 				element: elName(a.target),
 				path: pathOf(a.target),
-				html: a.target.outerHTML.replace(/\s+/g, ' ').slice(0, 2000),
+				html: a.target.outerHTML,
 				text: a.text
 			};
 		});
@@ -237,21 +243,122 @@
 	window.cedGetRequests = requests;
 
 	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+	function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } }
+	function setPass(v) { try { v ? localStorage.setItem(PASS_KEY, v) : localStorage.removeItem(PASS_KEY); } catch (e) {} }
+
+	function sheetBtns(html) { return '<div class="ced-sheet__btns">' + html + '</div>'; }
 	function openSheet() {
 		if (st.active) deactivate(st.active);
 		var list = requests();
-		var html = '<h2>Claude에게 보낼 내용 ' + list.length + '개</h2>' +
-			'<p class="ced-sheet__note">Claude API 연결 전이라 실제로 보내지 않습니다. 연결하면 이 내용이 그대로 전달됩니다.</p><ol>';
+		var empty = list.filter(function (r) { return !r.text; }).length;
+		var html = '<h2>Claude에게 보낼 내용 ' + list.length + '개</h2><ol>';
 		list.forEach(function (r) {
 			html += '<li><span class="ced-no">' + r.no + '</span><div><b>' + esc(r.element) + '</b>' +
 				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div></li>';
 		});
-		html += '</ol><div class="ced-sheet__btns"><button type="button" class="ced-sheet__close">닫기</button></div>';
+		html += '</ol>';
+		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 번호를 눌러 적거나 빼 주세요.</p>';
+		if (!getPass()) {
+			html += '<div class="ced-sheet__pass"><label for="cedPass">암호</label><input type="password" id="cedPass" autocomplete="off" placeholder="서버에 정한 암호"></div>';
+		}
+		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
+			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
 		sheet.innerHTML = html;
 		sheet.hidden = false;
-		sheet.querySelector('.ced-sheet__close').focus();
+		var f = sheet.querySelector('#cedPass') || sheet.querySelector('.ced-sheet__go:not([disabled])') || sheet.querySelector('.ced-sheet__close');
+		f.focus();
 	}
-	sheet.addEventListener('click', function (e) { if (e.target.closest('.ced-sheet__close')) sheet.hidden = true; });
+
+	function showMsg(title, body, btns) {
+		sheet.innerHTML = '<h2>' + title + '</h2>' + body + sheetBtns(btns || '<button type="button" class="ced-sheet__close">닫기</button>');
+		sheet.hidden = false;
+	}
+
+	// Claude가 준 HTML을 요소로 바꾼다 : 스크립트와 on* 속성은 빼고 넣는다
+	function toNodes(html) {
+		var tpl = doc.createElement('template');
+		tpl.innerHTML = String(html).trim();
+		tpl.content.querySelectorAll('script').forEach(function (s) { s.remove(); });
+		tpl.content.querySelectorAll('*').forEach(function (n) {
+			[].slice.call(n.attributes).forEach(function (at) {
+				if (/^on/i.test(at.name) || /^\s*javascript:/i.test(at.value)) n.removeAttribute(at.name);
+			});
+		});
+		return [].slice.call(tpl.content.childNodes);
+	}
+
+	function send() {
+		if (ENDPOINT.indexOf('__') === 0) {
+			showMsg('아직 서버와 연결 전입니다', '<p class="ced-sheet__msg is-error">중간 서버(Vercel) 주소를 넣은 뒤에 보낼 수 있습니다.</p>');
+			return;
+		}
+		var inp = sheet.querySelector('#cedPass');
+		if (inp) { if (!inp.value.trim()) { inp.focus(); return; } setPass(inp.value.trim()); }
+		var list = requests();
+		showMsg('Claude가 고치는 중…', '<p class="ced-sheet__note">' + list.length + '개 요소를 보냈습니다. 1분쯤 걸릴 수 있습니다.</p><div class="ced-spin" aria-hidden="true"></div>', ' ');
+		btnSend.disabled = true;
+
+		fetch(ENDPOINT, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', 'x-edit-pass': getPass() },
+			body: JSON.stringify({ requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, text: r.text }; }) })
+		}).then(function (res) {
+			return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
+		}).then(function (r) {
+			if (r.status === 401) setPass('');
+			if (!r.ok || !r.data.results) throw new Error(r.data.error || ('서버 오류 (' + r.status + ')'));
+			apply(r.data.results);
+		}).catch(function (err) {
+			refreshBar();
+			showMsg('보내지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+		});
+	}
+
+	function apply(results) {
+		var step = { items: [], style: null }, css = '', rows = '';
+		results.forEach(function (res) {
+			var a = st.anns[res.no - 1];
+			if (!a) return;
+			var nodes = toNodes(res.html);
+			var before = a.target;
+			if (nodes.length && res.html.trim() !== before.outerHTML.trim()) {
+				before.replaceWith.apply(before, nodes);
+				step.items.push({ before: before, after: nodes });
+			}
+			if (res.css) css += '/* ' + res.no + '번 */\n' + res.css + '\n';
+			rows += '<li><span class="ced-no">' + res.no + '</span><div><b>' + esc(elName(nodes.filter(function (n) { return n.nodeType === 1; })[0] || before)) + '</b><span>' + esc(res.note) + '</span></div></li>';
+		});
+		if (css) {
+			step.style = el('style', 'ced-applied');
+			step.style.textContent = css;
+			doc.head.appendChild(step.style);
+		}
+		undoStack.push(step);
+		st.anns.slice().forEach(remove);                    // 보낸 번호는 정리
+		placeAll();
+		showMsg('Claude가 바꿨습니다', '<p class="ced-sheet__note">미리보기에만 적용됩니다. 새로고침하면 원래대로 돌아갑니다.</p><ol>' + rows + '</ol>',
+			'<button type="button" class="ced-sheet__undo">되돌리기</button><button type="button" class="ced-sheet__close is-primary">확인</button>');
+		window.cedLastCss = css;                             // 개발자 확인용
+	}
+
+	function undo() {
+		var step = undoStack.pop(); if (!step) return;
+		step.items.forEach(function (it) {
+			var first = it.after[0];
+			if (first && first.parentNode) first.parentNode.insertBefore(it.before, first);
+			it.after.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+		});
+		if (step.style) step.style.remove();
+		sheet.hidden = true;
+		placeAll();
+	}
+
+	sheet.addEventListener('click', function (e) {
+		if (e.target.closest('.ced-sheet__close')) sheet.hidden = true;
+		else if (e.target.closest('.ced-sheet__go')) send();
+		else if (e.target.closest('.ced-sheet__undo')) undo();
+	});
+	sheet.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'cedPass') send(); });
 
 	/* ---------- 화면 크기·가로 넘김이 바뀌면 다시 배치 ---------- */
 	var t;
