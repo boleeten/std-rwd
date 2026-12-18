@@ -27,7 +27,7 @@
 .ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
 
 /* 말풍선 입력 */
-.ced-bubble{position:absolute;display:flex;align-items:center;gap:0 8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
+.ced-bubble{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
 .ced-bubble[hidden]{display:none}
 .ced-bubble__inp{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:inherit;font-size:15px;color:#181a1d}
 .ced-bubble__inp::placeholder{color:#74767c}
