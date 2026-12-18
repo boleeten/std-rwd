@@ -222,7 +222,7 @@
 
 	/* ---------- 보내기 : 보낼 내용 ---------- */
 	// 중간 서버 주소 (Vercel Function, 코드는 /server). API 키는 서버에만 있고 이 파일에는 없다
-	var ENDPOINT = '__ENDPOINT__';
+	var ENDPOINT = 'https://std-rwd-claude-edit.vercel.app/api/claude-edit';
 	var PASS_KEY = 'ced-pass';
 	var undoStack = [];          // 되돌리기용 : 보낼 때마다 [{ before: 원래 요소, after: [새 요소들], style: 추가 CSS }]
 
