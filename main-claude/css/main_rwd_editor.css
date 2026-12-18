@@ -55,7 +55,7 @@
 .ced-bar .ced-more button{height:28px;padding:0 10px;border:1px solid #dedee4;font-size:13px;color:#74767c;letter-spacing:-0.02em}
 .ced-bar .ced-more button:hover{background:#f8f8fa}
 .ced-bar .ced-more button[aria-pressed="true"]{border-color:#181a1d;background:#181a1d;color:#fff;font-weight:600}
-html.ced-on .pv-switch{display:none}   /* 도구가 켜져 있으면 공통 설정은 도구 막대의 "공통 설정"에서 바꾼다 */
+html.ced-on .pv-switch{display:none}   /* 도구가 켜져 있으면 사이트 설정은 도구 막대의 "사이트 설정"에서 바꾼다 */
 .ced-bar button{display:flex;align-items:center;justify-content:center;height:32px;border:0;border-radius:8px;background:none;color:#181a1d;cursor:pointer}
 .ced-bar .ced-tool{width:32px}
 .ced-bar .ced-tool svg{width:20px;height:20px}
