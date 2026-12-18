@@ -45,8 +45,8 @@ img{vertical-align:top;border:0}
 .chk{position:relative;display:inline-flex}
 .chk input{position:absolute;left:0;top:0;width:20px;height:20px;margin:0;opacity:0}
 .chk label{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer}
-.chk label:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/chk-off.svg) no-repeat 50% 50%/12px}
-.wrap[data-point='p-color_0'] .chk input:checked + label:before{border-color:#1a55f9;background-color:#1a55f9;background-image:url(../img/chk-on.svg)}
+.chk label:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/chk-off.svg?v=2) no-repeat 50% 50%/12px}
+.wrap[data-point='p-color_0'] .chk input:checked + label:before{border-color:#1a55f9;background-color:#1a55f9;background-image:url(../img/chk-on.svg?v=2)}
 .chk input:disabled + label{cursor:default}
 .chk input:disabled + label:before{background-color:#f1f1f5}
 .chk input:focus-visible + label:before{outline:2px solid #181a1d;outline-offset:2px}
