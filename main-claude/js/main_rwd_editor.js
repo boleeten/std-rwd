@@ -122,7 +122,7 @@
 		a.no = el('span', 'ced-no', '<span class="ced-no__n"></span>');
 		a.num = a.no.firstChild;
 		a.memo = el('span', 'ced-memo'); a.memo.hidden = true;
-		a.x = el('button', 'ced-x', ICON.close); a.x.type = 'button'; a.x.hidden = true;     // 번호를 누르면 번호 동그라미가 넓어지며 보이는 빼기 버튼
+		a.x = el('button', 'ced-x', ICON.close); a.x.type = 'button'; a.x.hidden = true;     // (번호 뱃지를 쓰지 않아 화면에는 안 보임. 빼기는 도구 막대 휴지통)
 		a.no.appendChild(a.x);
 		a.x.addEventListener('click', function (e) { e.stopPropagation(); remove(a); });
 		a.bubble = el('div', 'ced-bubble',
@@ -140,7 +140,7 @@
 			if (e.key === 'Enter' && !e.isComposing && a.inp.value.trim()) { e.preventDefault(); confirm(a); }
 		});
 		a.ok.addEventListener('click', function () { confirm(a); });
-		layer.appendChild(a.box); layer.appendChild(a.no); layer.appendChild(a.memo); layer.appendChild(a.bubble);
+		layer.appendChild(a.box); layer.appendChild(a.memo); layer.appendChild(a.bubble);   // 번호 뱃지(a.no)는 화면에 넣지 않는다 (한 번에 1개라 번호 불필요)
 		st.anns.push(a); renumber(); place(a); refreshBar();
 		return a;
 	}
@@ -167,7 +167,7 @@
 		var noX = Math.max(4, x - 10), noY = Math.max(4, y - 10);
 		a.box.style.left = px(x); a.box.style.top = px(y); a.box.style.width = px(w); a.box.style.height = px(h);
 		a.no.style.left = px(noX); a.no.style.top = px(noY);
-		a.memo.style.left = px(noX + 26); a.memo.style.top = px(noY);
+		a.memo.style.left = px(noX); a.memo.style.top = px(noY);
 		// 말풍선 : 높은 요소는 안쪽 위, 낮은 요소는 바로 아래
 		var bw = Math.min(300, window.innerWidth - 32);
 		var bx = h > 360 ? x + 16 : x;
@@ -364,11 +364,11 @@
 		var empty = list.filter(function (r) { return !r.text; }).length;
 		var html = '<h2>수정 요청 ' + list.length + '개</h2><ol>';
 		list.forEach(function (r) {
-			html += '<li><span class="ced-no">' + r.no + '</span><div><b>' + esc(r.element) + '</b>' +
+			html += '<li><div><b>' + esc(r.element) + '</b>' +
 				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div></li>';
 		});
 		html += '</ol>';
-		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 닫고 번호를 눌러 내용을 적거나 X로 빼 주세요.</p>';
+		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없습니다. 닫고 고른 요소를 눌러 내용을 적거나, 휴지통 버튼으로 빼 주세요.</p>';
 		html += passField();
 		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
 			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
@@ -454,7 +454,7 @@
 			}
 			if (res.css) step.css += '/* ' + norm(elName(shown)) + ' : ' + norm(a.text).slice(0, 60) + ' */\n' + res.css.trim() + '\n';
 			step.requests.push({ element: (list[res.no - 1] || {}).element || '', text: a.text });
-			rows += '<li><span class="ced-no">' + res.no + '</span><div><b>' + esc(elName(shown)) + '</b><span>' + esc(res.note) + '</span></div></li>';
+			rows += '<li><div><b>' + esc(elName(shown)) + '</b><span>' + esc(res.note) + '</span></div></li>';
 		});
 		if (step.css) {
 			step.style = el('style', 'ced-applied');
@@ -463,7 +463,7 @@
 		}
 		var changed = step.items.length || step.css.trim();
 		if (changed) undoStack.push(step);
-		st.anns.slice().forEach(remove);                    // 보낸 번호는 정리
+		st.anns.slice().forEach(remove);                    // 보낸 요소는 정리
 		placeAll(); refreshBar();
 		if (!changed) {                                      // Claude가 그대로 돌려준 경우 : 저장할 것이 없다
 			showMsg('바뀐 것이 없습니다', '<p class="ced-sheet__note">Claude가 이 요청은 바꾸지 않았습니다. 아래 이유를 확인해 주세요.</p><ol>' + rows + '</ol>');
