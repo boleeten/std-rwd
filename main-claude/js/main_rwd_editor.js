@@ -115,7 +115,7 @@
 		a.bubble = el('div', 'ced-bubble',
 			'<p class="ced-bubble__name"></p>' +
 			'<button type="button" class="ced-bubble__up" aria-label="상위 요소로 넓히기" title="상위 요소로 넓히기"></button>' +
-			'<input type="text" class="ced-bubble__inp" placeholder="Claude에게 변경할 내용을 알려주세요" aria-label="변경할 내용">' +
+			'<input type="text" class="ced-bubble__inp" placeholder="바꿀 내용을 입력하세요" aria-label="변경할 내용">' +
 			'<button type="button" class="ced-bubble__ok" aria-label="적기" disabled></button>');
 		a.bubble.hidden = true;
 		a.inp = a.bubble.querySelector('input'); a.ok = a.bubble.querySelector('.ced-bubble__ok');
