@@ -408,3 +408,8 @@
 	.root-main .swiper.tp-grid-mo .swiper-container > ul{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 7px;width:auto;padding:0}
 	.root-main .swiper.tp-grid-mo .swiper-slide{width:auto}
 }
+
+/* ==== [신규] Claude 수정 저장 2026-12-18 ==== */
+/* 카테고리 바로가기 (바로가기) · "시계" 링크 : 글자를 굵게 */
+/* [신규] 카테고리 바로가기에서 b 로 감싼 글자만 굵게 (리셋 CSS 에서 b 굵기가 풀려 있을 수 있어 직접 지정, 시안 굵은 글자 기준 600) */
+[data-anchor="module_1"] .visual-quick.style-text .visual-txt__tit b{font-weight:600}
