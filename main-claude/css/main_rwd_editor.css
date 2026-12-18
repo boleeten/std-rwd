@@ -21,7 +21,7 @@
 .ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
 
 /* 말풍선 입력 */
-.ced-bubble{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
+.ced-bubble{position:absolute;display:flex;align-items:center;gap:0 8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
 .ced-bubble[hidden]{display:none}
 .ced-bubble__inp{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:inherit;font-size:15px;color:#181a1d}
 .ced-bubble__inp::placeholder{color:#74767c}
@@ -39,8 +39,23 @@
 .ced-memo{position:absolute;max-width:240px;padding:4px 8px;border-radius:6px;background:#181a1d;color:#fff;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
 
 /* 아래 도구 막대 */
-.ced-bar{position:fixed;left:50%;bottom:24px;z-index:1002;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);font-family:"Pretendard",sans-serif}
+.ced-bar{position:fixed;left:50%;bottom:24px;z-index:1002;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);font-family:"Pretendard",sans-serif}
 .ced-bar[hidden]{display:none}
+.ced-bar .ced-menu{gap:2px;margin:0 2px;padding:0 6px 0 10px;font-size:14px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+.ced-bar .ced-menu:hover{background:#f8f8fa}
+.ced-bar .ced-menu svg{width:16px;height:16px;transition:transform .15s}
+.ced-bar .ced-menu[aria-expanded="true"]{background:#ecf1fc;color:#2f5be0}
+.ced-bar .ced-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ced-more{position:absolute;left:-1px;right:-1px;bottom:100%;display:flex;flex-direction:column;gap:4px;padding:10px 10px 8px;border:1px solid #ecedf2;border-bottom:0;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -6px 16px rgba(24,26,29,.08)}
+.ced-more::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:1px;background:#ecedf2}
+.ced-bar.is-more{border-top-left-radius:0;border-top-right-radius:0}
+.ced-more[hidden]{display:none}
+.ced-more .pv-switch__row{display:flex;align-items:center;gap:6px}
+.ced-more .pv-switch__row span{flex:1;font-size:13px;color:#54565b;letter-spacing:-0.02em}
+.ced-bar .ced-more button{height:28px;padding:0 10px;border:1px solid #dedee4;font-size:13px;color:#74767c;letter-spacing:-0.02em}
+.ced-bar .ced-more button:hover{background:#f8f8fa}
+.ced-bar .ced-more button[aria-pressed="true"]{border-color:#181a1d;background:#181a1d;color:#fff;font-weight:600}
+html.ced-on .pv-switch{display:none}   /* 도구가 켜져 있으면 공통 설정은 도구 막대의 "공통 설정"에서 바꾼다 */
 .ced-bar button{display:flex;align-items:center;justify-content:center;height:32px;border:0;border-radius:8px;background:none;color:#181a1d;cursor:pointer}
 .ced-bar .ced-tool{width:32px}
 .ced-bar .ced-tool svg{width:20px;height:20px}
@@ -104,7 +119,6 @@ html.ced-on .root-main #contents button{cursor:default}
 
 @media (max-width:599px){
 	.ced-bar{bottom:16px}
-	html.ced-on .pv-switch{bottom:76px}   /* 미리보기 설정 버튼이 도구 막대에 가리지 않게 */
 	.ced-bubble{width:calc(100vw - 32px)}
 	.ced-sheet{bottom:72px}
 }

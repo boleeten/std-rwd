@@ -27,6 +27,7 @@
 	var ICON = {
 		select: ico('<path class="ced-fill" d="M5 3.5 16.5 9.6l-5.2 1.7-2.2 5.2L5 3.5Z"/>'),
 		del: ico('<path d="M3.5 5.5h13M8 5.5V4h4v1.5M5.5 5.5l.8 10.5h7.4l.8-10.5M8.5 8.5v5M11.5 8.5v5"/>'),
+		chevron: ico('<path d="m6 12 4-4 4 4"/>'),
 		history: ico('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/>'),
 		close: ico('<path d="m5 5 10 10M15 5 5 15"/>')
 	};
@@ -45,7 +46,9 @@
 	var bar = el('div', 'ced-bar');
 	bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Claude 수정 요청 도구');
 	bar.innerHTML =
+		'<div class="ced-more" id="cedMore" role="group" aria-label="공통 설정" hidden></div>' +
 		'<button type="button" class="ced-tool ced-select" aria-label="요소 고르기" aria-pressed="true">' + ICON.select + '</button>' +
+		'<button type="button" class="ced-menu" aria-expanded="false" aria-controls="cedMore">공통 설정' + ICON.chevron + '</button>' +
 		'<button type="button" class="ced-tool ced-del" aria-label="고른 요소 빼기" disabled>' + ICON.del + '</button>' +
 		'<button type="button" class="ced-send" disabled>보내기</button>' +
 		'<button type="button" class="ced-save" hidden>저장</button>' +
@@ -61,6 +64,7 @@
 	doc.body.appendChild(layer); doc.body.appendChild(bar);
 	doc.body.appendChild(openBtn); doc.body.appendChild(sheet);
 
+	var btnMenu = bar.querySelector('.ced-menu'), more = bar.querySelector('.ced-more');
 	var btnDel = bar.querySelector('.ced-del'), btnSend = bar.querySelector('.ced-send'), btnSave = bar.querySelector('.ced-save');
 
 	/* ---------- 요소 정보 ---------- */
@@ -206,6 +210,7 @@
 	/* ---------- 열고 닫기 ---------- */
 	function setOn(on) {
 		st.on = on;
+		if (!on) setMore(false);
 		root.classList.toggle('ced-on', on);
 		layer.hidden = !on; bar.hidden = !on; openBtn.hidden = on; sheet.hidden = true;
 		hover.hidden = true;
@@ -213,12 +218,28 @@
 		try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch (e) {}
 		if (on) placeAll();
 	}
+	/* 공통 설정 (모서리·썸네일 비율·썸네일 막) : 미리보기 스크립트가 만든 설정 줄을 도구 막대 위로 옮겨 펼친다.
+	   도구를 닫으면 원래 자리(.pv-switch)로 돌려 놓는다 */
+	function setMore(open) {
+		var home = doc.querySelector('.pv-switch');
+		if (open) {
+			sheet.hidden = true;
+			if (home) [].slice.call(home.querySelectorAll('.pv-switch__row')).forEach(function (r) { more.appendChild(r); });
+		} else if (home) {
+			[].slice.call(more.querySelectorAll('.pv-switch__row')).forEach(function (r) { home.appendChild(r); });
+		}
+		more.hidden = !open;
+		bar.classList.toggle('is-more', open);
+		btnMenu.setAttribute('aria-expanded', String(open));
+	}
+
 	bar.addEventListener('click', function (e) {
 		var b = e.target.closest('button'); if (!b) return;
 		if (b === btnDel && st.active) remove(st.active);
 		else if (b === btnSend) openSheet();
 		else if (b === btnSave) openSave();
 		else if (b.classList.contains('ced-history')) openHistory();
+		else if (b === btnMenu) setMore(btnMenu.getAttribute('aria-expanded') !== 'true');
 		else if (b.classList.contains('ced-close')) setOn(false);
 	});
 	openBtn.addEventListener('click', function () { setOn(true); });
@@ -347,6 +368,7 @@
 		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
 			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
 		sheet.innerHTML = html;
+		setMore(false);
 		sheet.hidden = false;
 		var f = sheet.querySelector('#cedPass') || sheet.querySelector('.ced-sheet__go:not([disabled])') || sheet.querySelector('.ced-sheet__close');
 		f.focus();
@@ -354,6 +376,7 @@
 
 	function showMsg(title, body, btns) {
 		sheet.innerHTML = '<h2>' + title + '</h2>' + body + sheetBtns(btns || '<button type="button" class="ced-sheet__close">닫기</button>');
+		setMore(false);
 		sheet.hidden = false;
 	}
 
