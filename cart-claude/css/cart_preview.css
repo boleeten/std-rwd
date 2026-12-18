@@ -1,0 +1,235 @@
+@charset "utf-8";
+/* ==========================================================================
+   [미리보기 전용] 실서버에 올리지 마세요.
+   실서버 common.css / odr.css / pay.css 를 흉내 낸 파일입니다.
+   실서버에 반영할 스타일은 cart_new.css 입니다.
+   ========================================================================== */
+
+/* ---------- [공통 대체] reset / 토큰 ---------- */
+:root{
+	--c-text:#181a1d; --c-sub:#54565b; --c-info:#74767c; --c-disable:#b1b3b8;
+	--c-line:#ecedf2; --c-line-deep:#dedee4; --c-line-strong:#37393c;
+	--c-bg-light:#f8f8fa; --c-point:#486af4; --c-point-100:#d9e0fd; --c-point-50:#ecf1fc;
+	--c-error:#ed1c24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;font-family:"Pretendard",sans-serif;color:var(--c-text);font-size:14px;line-height:1.4;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+em,address{font-style:normal}
+b,strong{font-weight:600}
+button{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+input{font:inherit;letter-spacing:inherit;color:inherit}
+img{vertical-align:top;border:0}
+.ir{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.accessibility a{position:absolute;left:-9999px}
+.accessibility a:focus{left:0;top:0;z-index:100;padding:8px;background:#fff}
+
+/* point color (실서버: data-point 테마 클래스) */
+.wrap[data-point='p-color_0'] .sp-tx{color:var(--c-point)}
+.wrap[data-point='p-color_0'] .sp-bg{background:var(--c-point);color:#fff}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;text-align:center;white-space:nowrap}
+.btn.lg{width:100%;height:56px;font-size:16px;font-weight:600}
+.btn.sd{height:36px;padding:0 12px;font-size:13px}
+.btn.xs{height:24px;padding:0 8px;font-size:12px;border-radius:2px;letter-spacing:-0.02em}
+.btn.ln{border:1px solid var(--c-line-deep);background:#fff}
+.btn.xs.ln{border-color:var(--c-line)}
+.btn.ln-point{border:1px solid var(--c-point);background:#fff;color:var(--c-point)}
+
+/* 체크박스 */
+.chk{position:relative;display:inline-flex}
+.chk input{position:absolute;opacity:0;width:20px;height:20px}
+.chk label{position:relative;display:inline-block;min-height:20px;padding-left:28px;cursor:pointer;font-size:14px}
+.chk label:before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;background:url(../img/chk-off.svg) no-repeat 0 0}
+.chk input:checked + label:before{background-image:url(../img/chk-on.svg)}
+.chk input:focus-visible + label:before{outline:2px solid var(--c-point);outline-offset:2px}
+
+/* 수량 */
+.qty{display:inline-flex;align-items:center;width:80px;height:28px;border:1px solid var(--c-line-deep);border-radius:4px;overflow:hidden;background:#fff}
+.qty button{flex:1;height:100%;background:no-repeat center/12px}
+.qty .minus{order:-1}
+.qty .minus{background-image:url(../img/ico-minus.svg)}
+.qty .plus{background-image:url(../img/ico-plus.svg)}
+.qty .input{width:28px;height:100%;border:0;text-align:center;font-size:13px;font-weight:600}
+
+/* 입력창 */
+.ptxt{display:block;height:44px}
+.ptxt input{width:100%;height:44px;padding:0 16px;border:1px solid var(--c-line-deep);border-radius:4px;background:#fff;font-size:14px}
+
+
+/* ---------- [기존 odr.css / pay.css 대체] 장바구니 ---------- */
+.root-odr .contents{padding-bottom:160px}
+.odr-wrap{display:flex;align-items:flex-start;gap:60px;width:1240px;margin:40px auto 0}
+.odr-cont{flex:none;width:866px;display:flex;flex-direction:column;gap:60px}
+.odr-fixed{position:sticky;top:20px;flex:none;width:314px}
+.odr-fixed-contain{display:flex;flex-direction:column;gap:12px}
+
+.odr-head{display:flex;align-items:center;justify-content:space-between;height:47px;padding-top:8px}
+.odr-head__title h2{font-size:28px;font-weight:600;letter-spacing:-0.02em}
+.odr-head__process{display:flex;gap:6px;font-size:15px;font-weight:600;color:var(--c-disable)}
+.odr-head__process dd{display:flex;align-items:center;gap:6px}
+.odr-head__process dd + dd:before{content:"";width:16px;height:16px;background:url(../img/ico-arrow-16.svg) no-repeat}
+.odr-head__process dd[aria-current]{color:var(--c-text)}
+
+.cart-all{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--c-line-strong)}
+.cart-all label b{font-weight:600}
+.cart-all__btn{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:var(--c-info)}
+.cart-all__btn li + li:before{content:"";display:inline-block;width:1px;height:12px;margin-right:8px;background:rgba(24,26,29,.08);vertical-align:-1px}
+
+.cart-group{margin-top:32px}
+.cart-group > li{display:flex;flex-direction:column;gap:32px}
+.cart-item{display:flex;flex-direction:column;gap:20px}
+
+.pay-gds{display:flex;gap:20px}
+/* 상품 썸네일 : 실서버 common.css 처럼 .gdImg 에 비율(1:1)을 준다. 모서리·3:4·회색 막은 맨 아래 공통 설정 */
+.gdImg{overflow:hidden;position:relative;aspect-ratio:1/1}
+.gdImg>a{display:block;width:100%;height:100%}
+.gdImg .img{position:relative;display:block;width:100%;height:100%}
+.gdImg .img img{display:block;width:100%;height:100%;object-fit:cover}
+.pay-gds .gdImg{flex:none;width:88px}
+.pay-gds .gdInfo{display:flex;flex-direction:column;gap:8px}
+.pay-gds .gdsTitle{display:flex;flex-direction:column;gap:2px}
+.pay-gds .gdsTitle-brd{font-weight:600}
+
+.pay-opt{display:flex;align-items:center}
+.pay-opt__info{width:359px;display:grid;grid-template-columns:20px 1fr;column-gap:8px;row-gap:8px}
+.pay-opt__info .chk{grid-column:1/3}
+.pay-opt__info .chk label{padding-left:28px}
+.pay-opt__info .chk label{color:#000}
+.pay-opt__info .opt-btn,.pay-opt__info .opt-etc{grid-column:2}
+.opt-btn button{font-size:14px;line-height:1.3;color:var(--c-info);border-bottom:1px solid var(--c-info)}
+.opt-etc{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:14px;color:var(--c-sub)}
+.opt-etc__gift{display:flex;align-items:flex-start;gap:6px}
+.opt-etc__gift:last-child{align-items:center}
+.opt-etc__gift em{flex:none;display:inline-flex;align-items:center;padding:2px 4px;border:1px solid var(--c-line);border-radius:2px;font-size:12px;background:#fff}
+.opt-etc__gift .img-bt{width:24px;height:24px;background:url(../img/ico-photo.svg) no-repeat center/24px}
+
+.pay-opt__qty,.pay-opt__price,.pay-opt__quick{flex:none;width:157px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pay-opt__qty{gap:4px}
+.qty-tip{padding:2px 6px;border-radius:4px;background:var(--c-point-100);font-size:12px}
+.pay-opt__price{padding:0 8px;text-align:center}
+.pay-opt__price .txt{font-size:13px;color:var(--c-info)}
+.pay-opt__price .gdsPrice-prc b{font-size:16px;font-weight:600;margin-right:1px}
+.pay-opt__quick .btn{width:94px}
+.pay-opt__del button{display:block;width:20px;height:20px;background:url(../img/ico-close-20.svg) no-repeat}
+
+.pay-btm-cost{padding:24px 32px;border-radius:4px;background:var(--c-bg-light)}
+.pay-btm-cost .row{display:flex;justify-content:center;align-items:center;gap:4px}
+.pay-btm-cost .row span b{font-weight:400;margin-left:3px}
+.pay-btm-cost .row strong{font-size:14px;font-weight:600;margin-right:1px}
+.pay-btm-cost .row i{font-style:normal}
+
+.ntcLst span{position:relative;display:block;padding-left:12px;font-size:14px;color:var(--c-sub)}
+.ntcLst span + span{margin-top:4px}
+.ntcLst span:before{content:"";position:absolute;left:0;top:0;width:10px;height:20px;background:url(../img/ico-bullet.svg) no-repeat}
+.cart-noti{margin-top:60px}
+
+.odr-product h3{margin-bottom:20px;font-size:20px;font-weight:600;line-height:1.3}
+.gdsList-wrap{display:flex;gap:8px}
+.gdsList-wrap > li{width:211px;display:flex;flex-direction:column;gap:18px}
+.sp-wish{position:absolute;top:12px;right:12px;width:32px;height:32px;background:url(../img/ico-heart.svg) no-repeat center}
+.gdsList .gdInfo{padding-right:28px}
+.gdsList .gdInfo > a{display:flex;flex-direction:column}
+.gdsList .gdsTitle{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.gdsList .gdsTitle-brd{font-weight:600}
+.gdsList .gdsTitle-title{margin-bottom:8px;color:var(--c-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gdsList .gdsPrice{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-bottom:12px}
+.gdsList .gdsPrice-rm,.gdsList .gdsPrice-prc b{font-size:16px;font-weight:600}
+.gdsList .gdsPrice-prc{display:inline-flex;align-items:center;gap:2px}
+.gdsList .gdsPrice-ori b{font-weight:400;font-size:14px;color:var(--c-info);text-decoration:line-through}
+.gdsTags{display:flex;gap:4px;margin-bottom:8px}
+.gdsTags em{display:inline-flex;align-items:center;height:18px;padding:0 4px;border:1px solid var(--c-line);border-radius:2px;font-size:11px;color:var(--c-sub)}
+.gdsEtc-st{display:flex;align-items:center;gap:3px;font-size:12px;line-height:1.3;color:var(--c-sub);letter-spacing:0}
+.gdsEtc-st:before{content:"";width:16px;height:16px;margin-right:-1px;background:url(../img/ico-star.svg) no-repeat}
+
+.btn.sd.ln.sp{height:36px;border:1px solid var(--c-point);background:#fff;color:var(--c-point);font-size:13px;padding:0 12px}
+.btn.pg{width:100%;height:56px;font-size:16px;font-weight:600}
+.btn.pg.sp{background:var(--c-point);color:#fff}
+.btn.pg.ln{border:1px solid var(--c-line-deep);background:#fff}
+
+.payBx{padding:32px 24px 28px;border:1px solid var(--c-line);border-radius:4px;background:#fff}
+.payBx-price dt{margin-bottom:32px;font-size:20px;font-weight:600;line-height:1.3}
+.payBx-price dd{display:flex;align-items:center;justify-content:space-between}
+.payBx-price dd + dd{margin-top:10px}
+.payBx-price .prc b{font-size:14px;font-weight:400;line-height:1.3;margin-right:1px}
+.payBx-price .prc.rd{color:var(--c-error)}
+.payBx-price dd.total{height:28px;margin-top:40px;position:relative}
+.payBx-price dd.total:before{content:"";position:absolute;left:0;right:0;top:-20px;border-top:1px solid var(--c-line)}
+.payBx-price dd.total .tit{font-size:16px;line-height:1.3}
+.payBx-price dd.total .tit b{font-weight:600}
+.payBx-price dd.total .prc{font-size:16px}
+.payBx-price dd.total .prc b{font-size:20px;font-weight:600;line-height:1.4;margin-right:2px}
+.payBx-price dd.save{margin-top:4px;color:var(--c-info)}
+.payBx-btns{display:flex;flex-direction:column;gap:8px;margin-top:32px}
+
+/* ---------- [공통 대체] HEADER ---------- */
+.header{background:#fff}
+.head-wrap{width:1420px;margin:0 auto}
+.head-top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.head-top .logo img{width:156px;height:46px}
+.head-util{display:flex;gap:20px}
+.head-util a{position:relative;display:block;width:28px;height:28px}
+.head-util .cart b{position:absolute;top:-1px;right:-4px;min-width:18px;height:16px;padding:0 4px;border-radius:8px;font:500 10px/16px Roboto,sans-serif;text-align:center}
+.head-gnb{display:flex;align-items:center;height:54px;gap:28px;font-size:15px;color:var(--c-sub)}
+.head-gnb .btn-ctg{width:24px;height:24px}
+.gnb,.gnb-shop{display:flex;gap:28px}
+.gnb-shop{margin-left:auto}
+
+/* ---------- [공통 대체] FOOTER ---------- */
+.footer{border-top:1px solid var(--c-line);padding-bottom:120px}
+.footer-wrap{width:1420px;margin:0 auto}
+.foot-menu{display:flex;align-items:center;gap:24px;height:70px;font-weight:600}
+.foot-menu li + li:before{content:"";display:inline-block;width:1px;height:10px;margin-right:24px;background:rgba(24,26,29,.08);vertical-align:0}
+.foot-info{display:flex;justify-content:space-between;margin-top:16px}
+.foot-company .name{display:block;margin-bottom:20px;font-size:24px}
+.foot-company address p,.foot-company .copy{font-size:13px;color:var(--c-sub)}
+.foot-company address p + p,.foot-company .copy{margin-top:8px}
+.foot-company address span + span:before{content:"";display:inline-block;width:1px;height:10px;margin:0 12px;background:rgba(24,26,29,.08)}
+.btn-arrow{display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--c-text);line-height:1.3}
+.btn-arrow:after{content:"";width:12px;height:12px;background:url(../img/ico-arrow-12.svg) no-repeat}
+.foot-cs{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.cs-tel{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 4px;width:260px}
+.cs-tel dt{font-size:20px;font-weight:600}
+.cs-tel .num{font-size:24px;font-weight:500}
+.cs-tel .time{width:100%;margin-top:4px;font-size:13px;color:var(--c-info)}
+.cs-btn{display:flex;gap:6px;margin-top:12px}
+.app{display:flex;align-items:center;gap:12px;margin-top:24px}
+.app p{display:flex;flex-direction:column;font-size:13px;color:var(--c-info)}
+.app p b{font-size:15px;color:var(--c-text)}
+.app img{width:60px;height:60px;mix-blend-mode:multiply}
+.sns{display:flex;gap:16px;margin-top:24px}
+.sns a{position:relative;display:block;width:24px;height:24px}
+.sns a img{width:24px;height:24px}
+.sns .yt img + img{position:absolute;left:2px;top:5px;width:20.44px;height:14.3px}
+
+/* ---------- [실서버 흉내] .wrap 공통 설정 : 실서버 common.css 의 std-round / std-rectangle / std-dim 중 이 화면에 있는 것 ---------- */
+.wrap.std-rectangle .gdImg{aspect-ratio:3/4}
+.wrap.std-dim .gdImg .img:after{content:'';display:block;position:absolute;z-index:2;inset:0;background:rgba(24,26,29,0.03)}
+.wrap.std-round .gdsList .gdImg{border-radius:28px}
+.wrap.std-round .pay-gds .gdImg{border-radius:12px}
+.wrap.std-round .btn{border-radius:10px}
+.wrap.std-round .btn.sd{border-radius:8px}
+.wrap.std-round .btn.xs{border-radius:6px} /* 미리보기의 xs = 실서버 ssd */
+.wrap.std-round .ptxt input{border-radius:10px}
+.wrap.std-round .qty{border-radius:8px}
+.wrap.std-round .qty.sd{border-radius:6px}
+
+/* ---------- [실서버 변경 예정 흉내] Figma 높이 (2026-12-16 결정, styleguide.md 12장)
+   실서버 공통 btn / ptxt / chk 높이를 퍼블리셔가 SCSS 에서 바꾸기 전까지 이 화면에서만 미리 보여 준다.
+   이 블록은 cart_new.css 로 옮기지 않는다 : 공통 부품이라 SCSS 원본에서 고쳐야 한다. ---------- */
+.btn{height:42px}                         /* 실서버 기본 44 → Figma Medium 42 */
+.btn.lg,.btn.pg{height:54px}              /* 실서버 pg 56 → Figma X Large 54 */
+.btn.xs{height:26px}                      /* 실서버 ssd 24 → Figma Tiny 26 (미리보기의 xs = 실서버 ssd) */
+.ptxt{height:42px}
+.ptxt input{height:42px}                  /* 실서버 ptxt 44 → Figma Medium 42 */
+.chk.sd input{width:18px;height:18px;top:1px}
+.chk.sd label:before{top:1px;width:18px;height:18px;background-size:18px 18px} /* 실서버 chk sd 20 → Figma 18 */
+
+/* ---------- [미리보기 전용] 공통 설정 전환 버튼 (js/cart_preview.js) ---------- */
+.pv-switch{position:fixed;left:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;background:#181a1d;color:#fff;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.pv-switch button{height:28px;padding:0 10px;border:1px solid #54565b;border-radius:4px;color:#b1b3b8}
+.pv-switch button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#181a1d;font-weight:600}
+.pv-switch__row{display:flex;align-items:center;gap:8px}
+.pv-switch__row span{width:80px}

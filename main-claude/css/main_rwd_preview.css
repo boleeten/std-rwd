@@ -1,0 +1,193 @@
+@charset "utf-8";
+/* ==========================================================================
+   [미리보기 전용] 실서버에 올리지 마세요.
+   실서버 common.css / main.css 와 공통 헤더·푸터를 흉내 낸 파일입니다.
+   (장바구니 미리보기 cart-claude/css 에서 필요한 부분만 복사)
+   실서버에 반영할 스타일은 main_rwd_new.css 입니다.
+   ========================================================================== */
+
+/* ---------- [공통 대체] reset / 토큰 ---------- */
+:root{
+	--c-text:#181a1d; --c-sub:#54565b; --c-info:#74767c; --c-disable:#b1b3b8;
+	--c-line:#ecedf2; --c-line-deep:#dedee4; --c-line-strong:#37393c;
+	--c-bg-light:#f8f8fa; --c-point:#486af4; --c-point-100:#d9e0fd; --c-point-50:#ecf1fc;
+	--c-error:#ed1c24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;font-family:"Pretendard",sans-serif;color:var(--c-text);font-size:14px;line-height:1.4;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+em,address{font-style:normal}
+b,strong{font-weight:600}
+button{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+input{font:inherit;letter-spacing:inherit;color:inherit}
+img{vertical-align:top;border:0}
+.ir{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.accessibility a{position:absolute;left:-9999px}
+.accessibility a:focus{left:0;top:0;z-index:100;padding:8px;background:#fff}
+
+/* point color (실서버: data-point 테마 클래스) */
+.wrap[data-point='p-color_0'] .sp-tx{color:var(--c-point)}
+.wrap[data-point='p-color_0'] .sp-bg{background:var(--c-point);color:#fff}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;text-align:center;white-space:nowrap}
+.btn.lg{width:100%;height:56px;font-size:16px;font-weight:600}
+.btn.sd{height:36px;padding:0 12px;font-size:13px}
+.btn.xs{height:24px;padding:0 8px;font-size:12px;border-radius:2px;letter-spacing:-0.02em}
+.btn.ln{border:1px solid var(--c-line-deep);background:#fff}
+.btn.xs.ln{border-color:var(--c-line)}
+.btn.mg{height:48px;padding:0 16px;font-size:15px;font-weight:600} /* 실서버 mg 48 */
+
+
+/* ---------- [공통 대체] HEADER ---------- */
+.header{background:#fff}
+.head-wrap{width:1420px;margin:0 auto}
+.head-top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.head-top .logo img{width:156px;height:46px}
+.head-util{display:flex;gap:20px}
+.head-util a{position:relative;display:block;width:28px;height:28px}
+.head-util .cart b{position:absolute;top:-1px;right:-4px;min-width:18px;height:16px;padding:0 4px;border-radius:8px;font:500 10px/16px Roboto,sans-serif;text-align:center}
+.head-gnb{display:flex;align-items:center;height:54px;gap:28px;font-size:15px;color:var(--c-sub)}
+.head-gnb .btn-ctg{width:24px;height:24px}
+.gnb,.gnb-shop{display:flex;gap:28px}
+.gnb-shop{margin-left:auto}
+
+/* ---------- [공통 대체] FOOTER ---------- */
+.footer{border-top:1px solid var(--c-line);padding-bottom:120px}
+.footer-wrap{width:1420px;margin:0 auto}
+.foot-menu{display:flex;align-items:center;gap:24px;height:70px;font-weight:600}
+.foot-menu li + li:before{content:"";display:inline-block;width:1px;height:10px;margin-right:24px;background:rgba(24,26,29,.08);vertical-align:0}
+.foot-info{display:flex;justify-content:space-between;margin-top:16px}
+.foot-company .name{display:block;margin-bottom:20px;font-size:24px}
+.foot-company address p,.foot-company .copy{font-size:13px;color:var(--c-sub)}
+.foot-company address p + p,.foot-company .copy{margin-top:8px}
+.foot-company address span + span:before{content:"";display:inline-block;width:1px;height:10px;margin:0 12px;background:rgba(24,26,29,.08)}
+.btn-arrow{display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--c-text);line-height:1.3}
+.btn-arrow:after{content:"";width:12px;height:12px;background:url(../../cart-claude/img/ico-arrow-12.svg) no-repeat}
+.foot-cs{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.cs-tel{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 4px;width:260px}
+.cs-tel dt{font-size:20px;font-weight:600}
+.cs-tel .num{font-size:24px;font-weight:500}
+.cs-tel .time{width:100%;margin-top:4px;font-size:13px;color:var(--c-info)}
+.cs-btn{display:flex;gap:6px;margin-top:12px}
+.app{display:flex;align-items:center;gap:12px;margin-top:24px}
+.app p{display:flex;flex-direction:column;font-size:13px;color:var(--c-info)}
+.app p b{font-size:15px;color:var(--c-text)}
+.app img{width:60px;height:60px;mix-blend-mode:multiply}
+.sns{display:flex;gap:16px;margin-top:24px}
+.sns a{position:relative;display:block;width:24px;height:24px}
+.sns a img{width:24px;height:24px}
+.sns .yt img + img{position:absolute;left:2px;top:5px;width:20.44px;height:14.3px}
+
+/* ---------- [실서버 흉내] 메인 모듈 틀 (실서버 main.css 값) ---------- */
+.contents{overflow:hidden}
+.mnBx-wrap{max-width:1468px;padding:0 24px;margin:0 auto}
+.mnBx-wrap.wide{width:100%;max-width:100%;padding:0}
+.mnBx-title{position:relative;padding:12px 0 32px}
+.mnBx-title h3{font-size:32px;font-weight:600;line-height:140%}
+.mnBx-title .module-title{display:none}
+.mnPannel{display:none}
+.mnPannel.active-pannel{display:block}
+
+/* ---------- [실서버 흉내] .wrap 공통 설정 ---------- */
+.gdImg{position:relative;overflow:hidden;aspect-ratio:1/1}
+.wrap.std-rectangle .gdImg{aspect-ratio:3/4}
+.wrap.std-dim .gdImg .img:after{content:'';display:block;position:absolute;z-index:2;inset:0;background:rgba(24,26,29,0.03)}
+/* 라운드 : 실서버 main.css 의 std-round 값 */
+.wrap.std-round .btn{border-radius:10px}
+.wrap.std-round .gdsList .gdImg{border-radius:28px}
+.wrap.std-round .gdsList.ssd .gdImg{border-radius:16px}
+.wrap.std-round .visual-banner .visual-img{border-radius:32px}
+.wrap.std-round .visual-band .swiper-container{border-radius:20px}
+.wrap.std-round .visual-quick.style-text .visual-img{border-radius:16px}
+.wrap.std-round .mnTabs.gtTabs[data-style='line'] button{border-radius:8px}
+
+/* ---------- [미리보기 전용] 공통 설정 전환 버튼 (js/cart_preview.js) ---------- */
+.pv-switch{position:fixed;left:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;background:#181a1d;color:#fff;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.pv-switch button{height:28px;padding:0 10px;border:1px solid #54565b;border-radius:4px;color:#b1b3b8}
+.pv-switch button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#181a1d;font-weight:600}
+.pv-switch__row{display:flex;align-items:center;gap:8px}
+.pv-switch__row span{width:80px}
+
+/* ---------- 미리보기 헤더/푸터 반응형 (cart_rwd_preview.css 복사) ---------- */
+.pc-only{display:block}
+.mo-only{display:none}
+@media (max-width:1023px){
+	.pc-only{display:none !important}
+	.mo-only{display:block}
+}
+/* PC 헤더/푸터도 폭에 맞춰 줄어들게 (미리보기용. 실서버는 공통 헤더/푸터를 따름) */
+@media (min-width:1024px){
+	.head-wrap,.footer-wrap{width:auto;max-width:1420px}
+}
+@media (min-width:1024px) and (max-width:1499px){
+	.head-wrap,.footer-wrap{padding:0 40px;max-width:1500px}
+}
+@media (min-width:1024px) and (max-width:1319px){
+	.head-gnb,.gnb,.gnb-shop{gap:16px}
+	.head-gnb{font-size:14px;white-space:nowrap}
+}
+
+@media (max-width:1023px){
+	/* 모바일 헤더 */
+	.mo-head{position:relative;height:48px;text-align:center}
+	.mo-head__tit{font-size:18px;line-height:50px;letter-spacing:-0.02em}
+	.mo-head a{position:absolute;top:10px;width:28px;height:28px}
+	.mo-head__back{left:16px}
+	.mo-head__home{right:16px}
+
+	/* 모바일 푸터 */
+	.footer{padding-bottom:0;border-top:0}
+	.mo-foot{padding:30px 20px 126px;background:#f8f8fa;font-size:12px;line-height:1.3;color:#74767c}
+	.mo-foot__menu{display:flex;gap:16px;font-weight:600;color:#181a1d}
+	.mo-foot__menu li + li:before{content:"";display:inline-block;width:1px;height:12px;margin-right:16px;background:rgba(24,26,29,.08);vertical-align:-2px}
+	.mo-foot__btn{display:flex;align-items:center;gap:4px;margin-top:20px;font-size:12px;font-weight:600;line-height:1.3;color:#181a1d}
+	.mo-foot__btn[aria-expanded="false"] img{transform:rotate(180deg)}
+	.mo-foot__info{margin-top:12px}
+	.mo-foot__info p + p{margin-top:4px}
+	.mo-foot__info p a{display:inline-flex;align-items:center;gap:1px;margin-left:8px;color:#181a1d}
+	.mo-foot__link{display:flex;gap:8px;margin-top:20px}
+	.mo-foot__link a{display:block;border-bottom:1px solid #74767c}
+	.mo-foot__link b{color:#181a1d}
+	.mo-foot__sns{display:flex;gap:12px;margin-top:20px}
+	.mo-foot__copy{margin-top:20px;font-size:11px;letter-spacing:0}
+}
+@media (max-width:1023px){
+	/* 메인 모바일 헤더 (MO_Main_Gnb) */
+	.mo-head.type-main{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 12px 0 16px}
+	.mo-head.type-main a{position:relative;top:auto;left:auto;right:auto;width:auto;height:auto}
+	.mo-head.type-main .mo-head__menu{width:24px;height:24px}
+	.mo-head.type-main .mo-head__logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0}
+	.mo-head.type-main .mo-head__logo img{width:91.5px;height:13.7px}
+	.mo-head__util{display:flex;gap:16px}
+	.mo-head.type-main .mo-head__util a{position:relative;display:block;width:24px;height:24px}
+	.mo-head__util .bag{position:relative;display:block;width:24px;height:24px}
+	.mo-head__util .bag img{position:absolute;left:50%;transform:translateX(-50%)}
+	.mo-head__util .bag img:first-child{bottom:2px}
+	.mo-head__util .bag img + img{top:2px}
+	.mo-head__util .cart b{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font-size:11px;line-height:18px;text-align:center}
+}
+
+/* ---------- [미리보기 전용] 가로 넘김 흉내 (js/main_rwd_preview.js 가 is-scroll, bleed 를 붙인다) ----------
+   실서버는 Swiper 3.4.2(data-slider)가 움직이므로 이 부분은 옮기지 않는다. */
+.root-main .is-scroll{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.root-main .is-scroll::-webkit-scrollbar{display:none}
+.root-main .is-scroll > ul{display:flex;width:max-content}
+.root-main .is-scroll > ul > li{flex:none}
+@media (min-width:1024px){
+	/* 칸 폭을 % 로 나누는 목록은 목록 폭을 화면 폭에 맞춘다 */
+	.root-main .visual-quick.style-text .is-scroll > ul,
+	.root-main .visual-banner.expand-gds .is-scroll > ul,
+	.root-main .visual-shorts .is-scroll > ul,
+	.root-main .swiper.tp-grid-mo .is-scroll > ul{width:100%}
+}
+@media (max-width:1023px){
+	/* 화면 끝까지 이어 보이게 */
+	.root-main .bleed{margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+	.root-main .bleed > ul{padding-right:20px}
+}
+@media (max-width:599px){
+	.root-main .bleed{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+	.root-main .bleed > ul{padding-right:16px}
+}

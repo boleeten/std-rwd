@@ -1,0 +1,30 @@
+@charset "utf-8";
+/* ==========================================================================
+   [신규] 장바구니 프로모션 코드 - 실서버 SCSS(odr / pay)에 추가할 스타일
+   입력창 모양은 실서버 공통 .ptxt 를 그대로 사용하고, 여기서는 배치만 잡습니다.
+   ========================================================================== */
+
+/* 옵션 가격 하단 : 적용된 프로모션 이름 */
+.pay-opt__price .cpn{font-size:13px}
+
+/* 프로모션 코드 박스 (payBx 위) */
+.promoBx{border:1px solid #ecedf2;border-radius:4px;background:#fff;overflow:hidden}
+.promoBx-form{padding:20px 24px}
+.promoBx-tit{display:block;margin-bottom:12px;font-size:16px;font-weight:600}
+.promoBx-inp{display:flex}
+.promoBx-inp .ptxt{flex:1;min-width:0}
+.promoBx-inp .ptxt input{border-right:0;border-radius:4px 0 0 4px}
+.promoBx-inp .btn{flex:none;height:42px;padding:0 16px;border-radius:0 4px 4px 0}
+.promoBx-inp .btn em{font-size:14px;font-weight:400}
+.promoBx-inp .btn:disabled{color:#b1b3b8;background:#f8f8fa}
+
+/* 적용 결과 */
+.promoBx-applied{display:flex;gap:8px;padding:12px 20px 12px 24px;background:#ecf1fc;font-size:14px;color:#54565b}
+.promoBx-applied p{flex:1}
+.promoBx-applied p b{display:block;margin-bottom:2px;font-weight:600;color:#181a1d}
+.promoBx-applied .del{flex:none;width:16px;height:16px;background:url(../img/ico-close-16.svg) no-repeat}
+
+/* [신규] 모서리 라운드 설정(.wrap.std-round)일 때 입력창과 버튼을 붙인 모양 유지
+   실서버 .wrap.std-round .ptxt input / .btn 이 네 모서리를 모두 둥글게 덮기 때문 */
+.wrap.std-round .promoBx-inp .ptxt input{border-radius:10px 0 0 10px}
+.wrap.std-round .promoBx-inp .btn{border-radius:0 10px 10px 0}

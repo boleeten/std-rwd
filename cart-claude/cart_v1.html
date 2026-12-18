@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>STANDARD_V3 | 장바구니</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/cart_v1.css" type="text/css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+<!-- WRAP -->
+<div class="wrap" data-point="p-color_0">
+	<div id="accessibility" class="accessibility">
+		<a href="#contents">본문 바로가기</a>
+	</div>
+
+	<!-- CONTAINER -->
+	<div class="container">
+
+		<!-- HEADER : 실서버는 incHeader.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="header" class="header">
+			<div class="head-wrap">
+				<div class="head-top">
+					<h1 class="logo"><a href="#"><img src="img/logo.svg" alt="PIONNET"></a></h1>
+					<ul class="head-util">
+						<li><a href="#"><img src="img/ico-search.svg" alt=""><span class="ir">검색</span></a></li>
+						<li><a href="#"><img src="img/ico-login.svg" alt=""><span class="ir">로그인</span></a></li>
+						<li><a href="#"><img src="img/ico-mypage.svg" alt=""><span class="ir">마이페이지</span></a></li>
+						<li class="cart"><a href="#" aria-current="page"><img src="img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em>12</b></a></li>
+						<li><a href="#"><img src="img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></a></li>
+					</ul>
+				</div>
+				<div class="head-gnb">
+					<button type="button" class="btn-ctg" aria-haspopup="true"><img src="img/ico-category.svg" alt=""><span class="ir">전체 카테고리</span></button>
+					<ul class="gnb">
+						<li><a href="#">대카테고리1</a></li>
+						<li><a href="#">대카테고리2</a></li>
+						<li><a href="#">대카테고리3</a></li>
+						<li><a href="#">대카테고리4</a></li>
+						<li><a href="#">대카테고리5</a></li>
+						<li><a href="#">대카테고리6</a></li>
+						<li><a href="#">대카테고리7</a></li>
+						<li><a href="#">대카테고리8</a></li>
+					</ul>
+					<ul class="gnb-shop">
+						<li><a href="#">기획전</a></li>
+						<li><a href="#">이벤트</a></li>
+						<li><a href="#">SALE</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- // HEADER -->
+
+		<!-- CONTENT -->
+		<div id="contents" class="contents" role="main">
+			<div class="crt-wrap">
+
+				<!-- 좌측 : 장바구니 목록 -->
+				<div class="crt-cont">
+					<div class="crt-head">
+						<h2 class="crt-head__title">장바구니</h2>
+						<ol class="crt-step">
+							<li aria-current="step">01 장바구니</li>
+							<li>02 주문결제</li>
+							<li>03 주문완료</li>
+						</ol>
+					</div>
+
+					<div class="crt-list">
+						<div class="crt-ctrl">
+							<span class="chk">
+								<input type="checkbox" id="chk_all">
+								<label for="chk_all"><span><b>전체선택</b> (<b class="crt-ctrl__cnt">15</b>/20)</span></label>
+							</span>
+							<div class="crt-ctrl__btn">
+								<button type="button">선택삭제</button>
+								<button type="button">품절삭제</button>
+							</div>
+						</div>
+
+						<!-- 배송그룹 -->
+						<div class="crt-group">
+							<ul class="crt-items">
+								<li class="crt-item">
+									<!-- 상품정보 -->
+									<div class="crt-gds">
+										<a href="#" class="crt-gds__img"><img src="img/gds.jpg" alt=""></a>
+										<div class="crt-gds__info">
+											<a href="#" class="gdsTitle">
+												<span class="gdsTitle-brd">EMPORIO ARMANI</span>
+												<span class="gdsTitle-title">혼마골프여성 SS 벨트 롱 자켓 HWGX302B825 WH</span>
+											</a>
+											<p class="crt-gds__day"><em class="sp-tx">2023.06.14</em> 출고예정</p>
+										</div>
+									</div>
+									<!-- // 상품정보 -->
+
+									<!-- 옵션 (옵션 단위 반복) -->
+									<div class="crt-opt">
+										<div class="crt-opt__info">
+											<span class="chk">
+												<input type="checkbox" id="chk_opt_0" class="chk-item" checked>
+												<label for="chk_opt_0">블루 / 사이즈 :XL</label>
+											</span>
+											<button type="button" class="btn-txt" aria-haspopup="dialog">옵션변경</button>
+											<ul class="crt-opt__etc">
+												<li>
+													<em class="tag">각인</em>
+													<p>각인메세지와 폰트를 이렇게 적어서 기록됩니다.<br>각인시에는 뒤부분에도 각인됩니다.</p>
+												</li>
+												<li>
+													<em class="tag">사은품</em>
+													<p>모자 - 카키브라운</p>
+													<button type="button" class="btn-photo" aria-haspopup="dialog"><img src="img/ico-photo.svg" alt=""><span class="ir">사은품 이미지 보기</span></button>
+												</li>
+											</ul>
+										</div>
+
+										<div class="crt-opt__qty">
+											<span class="qty">
+												<button type="button" class="minus"><span class="ir">수량 빼기</span></button>
+												<input type="text" class="input" value="2" inputmode="numeric" aria-label="수량">
+												<button type="button" class="plus"><span class="ir">수량 더하기</span></button>
+											</span>
+											<span class="qty-tip">3개 구매시 1개 무료</span>
+										</div>
+
+										<div class="crt-opt__price">
+											<em>쿠폰적용가</em>
+											<span class="prc"><b>27,000</b>원</span>
+											<span class="cpn sp-tx">{26SUMMER} 적용</span>
+										</div>
+
+										<div class="crt-opt__buy">
+											<button type="button" class="btn sd ln-point">바로구매</button>
+										</div>
+
+										<button type="button" class="crt-opt__del"><span class="ir">옵션 삭제</span></button>
+									</div>
+									<!-- // 옵션 -->
+								</li>
+							</ul>
+
+							<!-- 배송그룹 합계 -->
+							<div class="crt-group__sum">
+								<span>상품금액 138,000원 + 배송비 5,000원 - 할인 5,000원</span>
+								<span class="eq">=</span>
+								<span class="total"><b>88,000</b>원</span>
+							</div>
+						</div>
+						<!-- // 배송그룹 -->
+					</div>
+
+					<!-- 유의사항 -->
+					<ul class="bul-list">
+						<li>장바구니에 담긴 상품은 30일간 보관 되며, 이후 자동으로 삭제 됩니다.</li>
+						<li>장바구니에 최대 100개까지 상품을 담을 수 있습니다.</li>
+						<li>쿠폰은 [주문/결제] 페이지에서 적용됩니다.</li>
+					</ul>
+
+					<!-- 추천 인기상품 -->
+					<div class="crt-rcmd">
+						<h3 class="crt-rcmd__title">추천 인기상품</h3>
+						<ul class="gds-list n4">
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/gds.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩"></span></a>
+									<button type="button" class="sp-wish" aria-pressed="false"><span class="ir">찜하기</span></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">BURBERRY</span>
+											<span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인율</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b>원</span>
+											<del class="gdsPrice-ori"><em class="ir">정상가</em>200,000</del>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><em class="star"><b class="ir">별점</b>5.0</em> <em>(334)<b class="ir">리뷰</b></em></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/gds.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩"></span></a>
+									<button type="button" class="sp-wish" aria-pressed="false"><span class="ir">찜하기</span></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">BURBERRY</span>
+											<span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인율</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b>원</span>
+											<del class="gdsPrice-ori"><em class="ir">정상가</em>200,000</del>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><em class="star"><b class="ir">별점</b>5.0</em> <em>(334)<b class="ir">리뷰</b></em></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/gds.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩"></span></a>
+									<button type="button" class="sp-wish" aria-pressed="false"><span class="ir">찜하기</span></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">BURBERRY</span>
+											<span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인율</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b>원</span>
+											<del class="gdsPrice-ori"><em class="ir">정상가</em>200,000</del>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><em class="star"><b class="ir">별점</b>5.0</em> <em>(334)<b class="ir">리뷰</b></em></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/gds.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩"></span></a>
+									<button type="button" class="sp-wish" aria-pressed="false"><span class="ir">찜하기</span></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">BURBERRY</span>
+											<span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인율</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b>원</span>
+											<del class="gdsPrice-ori"><em class="ir">정상가</em>200,000</del>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><em class="star"><b class="ir">별점</b>5.0</em> <em>(334)<b class="ir">리뷰</b></em></span>
+									</a>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!-- // 추천 인기상품 -->
+				</div>
+				<!-- // 좌측 -->
+
+				<!-- 우측 : 결제정보 (스크롤 고정) -->
+				<div class="crt-aside">
+					<div class="crt-box crt-promo">
+						<div class="crt-promo__form">
+							<label for="promo_code" class="crt-box__title">프로모션 코드</label>
+							<div class="inp-btn">
+								<input type="text" id="promo_code" class="input" placeholder="프로모션 코드 입력" value="- 0,000원 할인">
+								<button type="button" class="btn" disabled>적용</button>
+							</div>
+						</div>
+						<!-- 적용시 노출 -->
+						<div class="crt-promo__applied">
+							<p><b>{26SUMMER} 적용</b>{30}% 할인 혜택으로 최대 {10,000}원 할인</p>
+							<button type="button" class="del"><span class="ir">프로모션 코드 적용 취소</span></button>
+						</div>
+					</div>
+
+					<div class="crt-box crt-sum">
+						<h3 class="crt-box__title">최종 결제금액</h3>
+						<dl class="crt-sum__list">
+							<div><dt>상품금액</dt><dd><b>32,000</b>원</dd></div>
+							<div><dt>각인비</dt><dd><b>10,000</b>원</dd></div>
+							<div><dt>배송비</dt><dd><b>5,000</b>원</dd></div>
+							<div class="dc"><dt>할인금액</dt><dd><b>-2,000</b>원</dd></div>
+						</dl>
+						<dl class="crt-sum__total">
+							<div><dt>총 3개</dt><dd class="sp-tx"><b>230,000</b>원</dd></div>
+							<div class="point"><dt>적립예정금액</dt><dd><b>5,000</b>원</dd></div>
+						</dl>
+						<div class="crt-sum__btn">
+							<button type="button" class="btn lg sp-bg">구매하기</button>
+							<button type="button" class="btn lg ln">선물하기</button>
+						</div>
+					</div>
+				</div>
+				<!-- // 우측 -->
+
+			</div>
+		</div>
+		<!-- // CONTENT -->
+
+		<!-- FOOTER : 실서버는 incFooter.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="footer" class="footer">
+			<div class="footer-wrap">
+				<ul class="foot-menu">
+					<li><a href="#">회사소개</a></li>
+					<li><a href="#"><b>개인정보처리방침</b></a></li>
+					<li><a href="#">영상정보처리기기운영 관리방침</a></li>
+					<li><a href="#">이용약관</a></li>
+					<li><a href="#">청소년보호방침</a></li>
+					<li><a href="#">입점/제휴문의</a></li>
+					<li><a href="#">대량구매</a></li>
+				</ul>
+				<div class="foot-info">
+					<div class="foot-company">
+						<strong class="name">파이언넷(주)</strong>
+						<address>
+							<p><span>대표이사: 홍길동</span><span>(우)06115 서울특별시 강서구 마곡동로 36, 파이언넷사옥</span></p>
+							<p><span>사업자등록번호 : 123-45-67890</span><span>통신판매업신고 : XXXX-12345호</span><span><a href="#" class="btn-arrow">사업자정보확인</a></span></p>
+							<p>개인정보보호책임자 : 홍길동</p>
+							<p>이메일: webmaster@pionnet.com</p>
+						</address>
+						<p class="copy">Copyright ⓒ PIONNET ALL RIGHTS RESERVED.</p>
+					</div>
+					<div class="foot-cs">
+						<dl class="cs-tel">
+							<dt>고객센터</dt>
+							<dd class="num">1234-5678</dd>
+							<dd class="time">오전 9시~오후 6시(토요일, 공휴일 휴무)</dd>
+						</dl>
+						<div class="cs-btn">
+							<a href="#" class="btn xs ln">1:1 문의</a>
+							<a href="#" class="btn xs ln">자주 묻는 질문</a>
+						</div>
+						<div class="app">
+							<p><b>APP 다운로드</b>스마트폰 QR코드 스캔</p>
+							<img src="img/qr.png" alt="앱 다운로드 QR코드">
+						</div>
+						<ul class="sns">
+							<li><a href="#"><img src="img/sns-1.svg" alt="인스타그램"></a></li>
+							<li><a href="#"><img src="img/sns-2.svg" alt="페이스북"></a></li>
+							<li><a href="#"><img src="img/sns-3.svg" alt="카카오톡"></a></li>
+							<li><a href="#" class="yt"><img src="img/sns-4-bg.svg" alt=""><img src="img/sns-4.svg" alt="유튜브"></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- // FOOTER -->
+
+	</div>
+	<!-- // CONTAINER -->
+</div>
+<!-- // WRAP -->
+
+<script src="js/cart_v1.js"></script>
+</body>
+</html>

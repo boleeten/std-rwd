@@ -1,0 +1,54 @@
+@charset "utf-8";
+/* ==========================================================================
+   [미리보기 전용] 실서버에 올리지 마세요.
+   cart_preview.css 에 더해, 모바일 헤더/푸터와 공통 요소를 흉내 낸 파일입니다.
+   실서버에 반영할 스타일은 cart_rwd_new.css 입니다.
+   ========================================================================== */
+
+/* 상품 이미지 모서리 : 실서버 기본이 사각이고, 라운드는 .wrap.std-round 설정을 따름 (cart_preview.css 맨 아래) */
+
+/* 공통 버튼 : 색 지정이 없으면 진회색 채움 */
+.btn.sd:not(.ln){background:#37393c;color:#fff}
+
+/* PC 헤더/푸터도 폭에 맞춰 줄어들게 (미리보기용. 실서버는 공통 헤더/푸터를 따름) */
+@media (min-width:1024px){
+	.head-wrap,.footer-wrap{width:auto;max-width:1420px}
+}
+@media (min-width:1024px) and (max-width:1499px){
+	.head-wrap,.footer-wrap{padding:0 40px;max-width:1500px}
+}
+@media (min-width:1024px) and (max-width:1319px){
+	.head-gnb,.gnb,.gnb-shop{gap:16px}
+	.head-gnb{font-size:14px;white-space:nowrap}
+}
+
+@media (max-width:1023px){
+	/* 모바일 헤더 */
+	.mo-head{position:relative;height:48px;text-align:center}
+	.mo-head__tit{font-size:18px;line-height:50px;letter-spacing:-0.02em}
+	.mo-head a{position:absolute;top:10px;width:28px;height:28px}
+	.mo-head__back{left:16px}
+	.mo-head__home{right:16px}
+
+	/* 모바일 푸터 */
+	.footer{padding-bottom:0;border-top:0}
+	.mo-foot{padding:30px 20px 126px;background:#f8f8fa;font-size:12px;line-height:1.3;color:#74767c}
+	.mo-foot__menu{display:flex;gap:16px;font-weight:600;color:#181a1d}
+	.mo-foot__menu li + li:before{content:"";display:inline-block;width:1px;height:12px;margin-right:16px;background:rgba(24,26,29,.08);vertical-align:-2px}
+	.mo-foot__btn{display:flex;align-items:center;gap:4px;margin-top:20px;font-size:12px;font-weight:600;line-height:1.3;color:#181a1d}
+	.mo-foot__btn[aria-expanded="false"] img{transform:rotate(180deg)}
+	.mo-foot__info{margin-top:12px}
+	.mo-foot__info p + p{margin-top:4px}
+	.mo-foot__info p a{display:inline-flex;align-items:center;gap:1px;margin-left:8px;color:#181a1d}
+	.mo-foot__link{display:flex;gap:8px;margin-top:20px}
+	.mo-foot__link a{display:block;border-bottom:1px solid #74767c}
+	.mo-foot__link b{color:#181a1d}
+	.mo-foot__sns{display:flex;gap:12px;margin-top:20px}
+	.mo-foot__copy{margin-top:20px;font-size:11px;letter-spacing:0}
+
+	/* 예시 상품 이미지 여백 (Figma 예시 이미지 전용) */
+	.gdsList .gdImg .img img{position:absolute;inset:0;margin:auto}
+	.gdsList-wrap > li:nth-child(1) .img img{width:62.79%;height:72%;top:0}
+	.gdsList-wrap > li:nth-child(2) .img img{width:80.71%;height:80.71%}
+	.gdsList-wrap > li:nth-child(3) .img img{width:59.73%;height:74.67%}
+}

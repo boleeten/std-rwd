@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>STANDARD_V3 | 메인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/main_rwd_preview.css" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, main, standard.css) -->
+<link rel="stylesheet" href="css/main_rwd_new.css" type="text/css"><!-- [신규] main.scss 에 반영 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+<!-- WRAP -->
+<div class="wrap std-rectangle std-dim" data-point="p-color_0" data-cont="base"><!-- std-rectangle(3:4), std-dim : 시안 기준. 실서버는 관리자 설정 -->
+	<div id="accessibility" class="accessibility">
+		<a href="#contents">본문 바로가기</a>
+	</div>
+
+	<!-- CONTAINER -->
+	<div class="container root-main">
+
+		<!-- HEADER : 실서버는 incHeader.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="header" class="header">
+			<!-- 모바일 메인 헤더 (미리보기용) -->
+			<div class="mo-head type-main mo-only">
+				<button type="button" class="mo-head__menu" aria-haspopup="dialog"><img src="img/mo-ico-menu.svg" alt=""><span class="ir">전체 메뉴</span></button>
+				<h1 class="mo-head__logo"><a href="#"><img src="img/mo-logo.svg" alt="PIONNET"></a></h1>
+				<ul class="mo-head__util">
+					<li><a href="#"><img src="img/mo-ico-search.svg" alt=""><span class="ir">검색</span></a></li>
+					<li class="cart"><a href="#"><span class="bag"><img src="img/mo-bag-body.svg" alt=""><img src="img/mo-bag-handle.svg" alt=""></span><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em>12</b></a></li>
+				</ul>
+			</div>
+			<!-- // 모바일 메인 헤더 -->
+			<div class="head-wrap pc-only">
+				<div class="head-top">
+					<h1 class="logo"><a href="#"><img src="../cart-claude/img/logo.svg" alt="PIONNET"></a></h1>
+					<ul class="head-util">
+						<li><a href="#"><img src="../cart-claude/img/ico-search.svg" alt=""><span class="ir">검색</span></a></li>
+						<li><a href="#"><img src="../cart-claude/img/ico-login.svg" alt=""><span class="ir">로그인</span></a></li>
+						<li><a href="#"><img src="../cart-claude/img/ico-mypage.svg" alt=""><span class="ir">마이페이지</span></a></li>
+						<li class="cart"><a href="#"><img src="../cart-claude/img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em>12</b></a></li>
+						<li><a href="#"><img src="../cart-claude/img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></a></li>
+					</ul>
+				</div>
+				<div class="head-gnb">
+					<button type="button" class="btn-ctg" aria-haspopup="true"><img src="../cart-claude/img/ico-category.svg" alt=""><span class="ir">전체 카테고리</span></button>
+					<ul class="gnb">
+						<li><a href="#">대카테고리1</a></li>
+						<li><a href="#">대카테고리2</a></li>
+						<li><a href="#">대카테고리3</a></li>
+						<li><a href="#">대카테고리4</a></li>
+						<li><a href="#">대카테고리5</a></li>
+						<li><a href="#">대카테고리6</a></li>
+						<li><a href="#">대카테고리7</a></li>
+						<li><a href="#">대카테고리8</a></li>
+					</ul>
+					<ul class="gnb-shop">
+						<li><a href="#">기획전</a></li>
+						<li><a href="#">이벤트</a></li>
+						<li><a href="#">SALE</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- // HEADER -->
+
+		<!-- CONTENT -->
+		<div id="contents" class="contents" role="main">
+			<h2 class="ir">메인</h2>
+			<!-- 메인 배너 (자율배너 Swiper) -->
+			<div class="area_lv1" data-anchor="module_0">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title" style="display:none;">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>메인 배너 (자율배너 Swiper)</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">메인 배너 (자율배너 Swiper)</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap wide">
+							<div class="visual-banner tp-peek"><!-- [신규] tp-peek : 여러 장이 이어 보이는 큰 배너 -->
+								<div class="swiper" data-slider='{"auto":true,"delay":3000,"speed":800,"view":"auto"}'>
+									<div class="swiper-container">
+										<ul>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_1.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">KUHO PLUS</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">마법 같은 홀리데이<br>위시리스트 모음</span>
+															<span class="visual-txt__sub">베스트 어워즈 15% 쿠폰 혜택</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_2.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">DESCENTE</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">SEASON OFF<br>세가지의 시선</span>
+															<span class="visual-txt__sub">데상트의 브랜드 스토리</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_3.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">MAISON KITSUNE</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">기다려온 순간<br>반가운 혜택</span>
+															<span class="visual-txt__sub">26 F/W 시즌오프 최대 30% 할인</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_4.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">SNOWPEAK APPAREL</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">따듯함을 준비하는<br>48시간의 여정</span>
+															<span class="visual-txt__sub">최대 75% 혜택 48시간 특가</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_5.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">BIRKENSTOCK</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">설레는 첫걸음<br>버켄스탁 구두</span>
+															<span class="visual-txt__sub">26 F/W 시즌오프 최대 30% 할인</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_6.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">BIRKENSTOCK</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">설레는 첫걸음<br>버켄스탁 구두</span>
+															<span class="visual-txt__sub">격이 다른 편안함 버켄스탁 구두 론칭</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_7.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">MAISON KITSUNE</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">기다려온 순간<br>반가운 혜택</span>
+															<span class="visual-txt__sub">26 F/W 시즌오프 최대 30% 할인</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_8.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">BIRKENSTOCK</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">설레는 첫걸음<br>버켄스탁 구두</span>
+															<span class="visual-txt__sub">격이 다른 편안함 버켄스</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/hero_9.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="center" data-size="medium">
+															<span class="visual-txt__brd">BIRKENSTOCK</span><!-- [신규] 브랜드명 줄 -->
+															<span class="visual-txt__tit">설레는 첫걸음<br>버켄스탁 구두</span>
+															<span class="visual-txt__sub">26 F/W 시즌오프 최대 30% 할인</span>
+														</span>
+													</a>
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="swiper-control">
+										<div class="indicator-bar" aria-hidden="true"><span></span></div><!-- [신규] 진행 막대 -->
+										<div class="btn-swipe">
+											<button type="button" class="swiper-button-prev" aria-label="이전"></button>
+											<button type="button" class="swiper-button-next" aria-label="다음"></button>
+										</div>
+										<div class="indicator">
+											<div class="indicator-wrap">
+												<span class="pg_num ir"><em class="now" role="status">1</em>/<em class="total">9</em></span>
+												<span class="auto">
+													<button type="button" class="play" aria-label="재생"></button>
+													<button type="button" class="stop" aria-label="정지"></button>
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 메인 배너 (자율배너 Swiper) -->
+			<!-- 카테고리 바로가기 (바로가기) -->
+			<div class="area_lv1" data-anchor="module_1">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title" style="display:none;">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>카테고리 바로가기 (바로가기)</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">카테고리 바로가기 (바로가기)</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="visual-quick style-text" data-ratio="default">
+								<div class="swiper" data-slider='{"view":"auto"}'>
+									<div class="swiper-inner">
+										<div class="swiper-container">
+											<ul>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_1.jpg" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">여성패션</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_2.jpg" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">남성패션</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_3.jpg" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">가방</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_4.png" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">시계</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_5.png" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">스킨케어</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_6.png" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">헤어케어</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_7.jpg" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">남성케어</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_8.png" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">캐주얼</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_9.png" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">패션잡화</span>
+															</span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-wrap">
+														<a href="#">
+															<span class="visual-img"><img src="img/ctg_10.jpg" alt=""></span>
+															<span class="visual-txt" data-pos="out" data-color="black" data-vtc="top" data-hrz="center" data-size="small">
+																<span class="visual-txt__tit">모자</span>
+															</span>
+														</a>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 카테고리 바로가기 (바로가기) -->
+			<!-- MD 추천 (Swiper 그룹 쇼핑상품) -->
+			<div class="area_lv1" data-anchor="module_2">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>MD가 추천하는 아이템</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">MD가 추천하는 아이템</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="gtTabs mnTabs" id="mnTabs_2" data-tabs='{"panel":"mnt2-pannel_"}' data-style="line" data-hrz="left">
+								<div class="tablist">
+									<button type="button" id="mnt2_0" role="tab" aria-controls="mnt2-pannel_0" aria-selected="true"><em>전체</em></button>
+									<button type="button" id="mnt2_1" role="tab" aria-controls="mnt2-pannel_1" aria-selected="false"><em>아우터</em></button>
+									<button type="button" id="mnt2_2" role="tab" aria-controls="mnt2-pannel_2" aria-selected="false"><em>니트/티셔츠</em></button>
+									<button type="button" id="mnt2_3" role="tab" aria-controls="mnt2-pannel_3" aria-selected="false"><em>가전/가구</em></button>
+									<button type="button" id="mnt2_4" role="tab" aria-controls="mnt2-pannel_4" aria-selected="false"><em>하의</em></button>
+									<button type="button" id="mnt2_5" role="tab" aria-controls="mnt2-pannel_5" aria-selected="false"><em>원피스</em></button>
+									<button type="button" id="mnt2_6" role="tab" aria-controls="mnt2-pannel_6" aria-selected="false"><em>블라우스</em></button>
+									<button type="button" id="mnt2_7" role="tab" aria-controls="mnt2-pannel_7" aria-selected="false"><em>셔츠</em></button>
+									<button type="button" id="mnt2_8" role="tab" aria-controls="mnt2-pannel_8" aria-selected="false"><em>슈즈</em></button>
+									<button type="button" id="mnt2_9" role="tab" aria-controls="mnt2-pannel_9" aria-selected="false"><em>가방</em></button>
+									<button type="button" id="mnt2_10" role="tab" aria-controls="mnt2-pannel_10" aria-selected="false"><em>악세서리</em></button>
+									<button type="button" id="mnt2_11" role="tab" aria-controls="mnt2-pannel_11" aria-selected="false"><em>홈/언더웨어</em></button>
+								</div>
+							</div>
+							<div class="mnPannel active-pannel" id="mnt2-pannel_0" role="tabpanel" aria-labelledby="mnt2_0">
+								<div class="swiper tp-peek" data-slider='{"view":"auto","speed":800}'><!-- [신규] tp-peek : 화면 끝까지 상품이 보이는 슬라이드 -->
+									<div class="swiper-inner">
+										<div class="swiper-container gdsList" data-text="base">
+											<ul>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_1.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_3.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_5.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_md_6.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="mnPannel" id="mnt2-pannel_1" role="tabpanel" aria-labelledby="mnt2_1"></div><!-- 탭2 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_2" role="tabpanel" aria-labelledby="mnt2_2"></div><!-- 탭3 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_3" role="tabpanel" aria-labelledby="mnt2_3"></div><!-- 탭4 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_4" role="tabpanel" aria-labelledby="mnt2_4"></div><!-- 탭5 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_5" role="tabpanel" aria-labelledby="mnt2_5"></div><!-- 탭6 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_6" role="tabpanel" aria-labelledby="mnt2_6"></div><!-- 탭7 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_7" role="tabpanel" aria-labelledby="mnt2_7"></div><!-- 탭8 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_8" role="tabpanel" aria-labelledby="mnt2_8"></div><!-- 탭9 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_9" role="tabpanel" aria-labelledby="mnt2_9"></div><!-- 탭10 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_10" role="tabpanel" aria-labelledby="mnt2_10"></div><!-- 탭11 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt2-pannel_11" role="tabpanel" aria-labelledby="mnt2_11"></div><!-- 탭12 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// MD 추천 (Swiper 그룹 쇼핑상품) -->
+			<!-- 브랜드 특가 (기획전 상품형) -->
+			<div class="area_lv1" data-anchor="module_3">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>3일 연말 특가 브랜드 모음</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">3일 연말 특가 브랜드 모음</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="visual-banner expand-gds n3" data-ratio="vtc">
+								<div class="swiper" data-slider='{"view":"auto","speed":800}'>
+									<div class="swiper-container">
+										<ul>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/deal_bn_1.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="center" data-hrz="center" data-size="medium">
+															<span class="visual-txt__logo"><img src="img/logo-escada.svg" alt="ESCADA"></span><!-- [신규] 브랜드 로고 -->
+															<span class="visual-txt__tit">나를 빛나게 해 줄 필요한 순간<br>완벽한 큐레이션 모음</span>
+														</span>
+													</a>
+												</div>
+												<div class="gdsList ssd">
+													<ul class="gdsList-wrap">
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_2.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/deal_bn_2.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="center" data-hrz="center" data-size="medium">
+															<span class="visual-txt__logo"><img src="img/logo-prada.svg" alt="PRADA"></span><!-- [신규] 브랜드 로고 -->
+															<span class="visual-txt__tit">자유로운 감성을 담은<br>고품격 브랜드 패션</span>
+														</span>
+													</a>
+												</div>
+												<div class="gdsList ssd">
+													<ul class="gdsList-wrap">
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap">
+													<a href="#">
+														<span class="visual-img"><img src="img/deal_bn_3.jpg" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="center" data-hrz="center" data-size="medium">
+															<span class="visual-txt__logo"><img src="img/logo-dior.svg" alt="Christian Dior"></span><!-- [신규] 브랜드 로고 -->
+															<span class="visual-txt__tit">경이로운 모든 순간<br>글로벌 트렌드로</span>
+														</span>
+													</a>
+												</div>
+												<div class="gdsList ssd">
+													<ul class="gdsList-wrap">
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_5.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+														<li>
+															<div class="gdImg">
+																<a href="#"><span class="img"><img src="img/gds_deal_6.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+															</div>
+															<div class="gdInfo">
+																<a href="#">
+																	<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																	<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																</a>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="swiper-control">
+										<div class="btn-swipe">
+											<button type="button" class="swiper-button-prev" aria-label="이전"></button>
+											<button type="button" class="swiper-button-next" aria-label="다음"></button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 브랜드 특가 (기획전 상품형) -->
+			<!-- 띠배너 1 -->
+			<div class="area_lv1" data-anchor="module_4">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title" style="display:none;">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>띠배너 1</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">띠배너 1</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="visual-band" data-thick="slim">
+								<div class="swiper" data-slider='{"auto":true,"delay":3000,"speed":800}'>
+									<div class="swiper-container">
+										<ul>
+											<li class="swiper-slide">
+												<div class="visual-wrap" style="background-color:#dbd1c5"><!-- 배경색 : 관리자 등록 값 -->
+													<a href="#">
+														<span class="visual-img"><img src="img/band_1.png" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="black" data-vtc="center" data-hrz="left" data-size="medium">
+															<span class="visual-txt__tit">11월의 특별한 첫구매 혜택</span>
+															<span class="visual-txt__sub">스페셜 20% 쿠폰 + 5천 캐시백</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap" style="background-color:#37383a"><!-- 배경색 : 관리자 등록 값 -->
+													<a href="#">
+														<span class="visual-img"><img src="img/band_2.png" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="center" data-hrz="left" data-size="medium">
+															<span class="visual-txt__tit">11월의 특별한 첫구매 혜택</span>
+															<span class="visual-txt__sub">스페셜 20% 쿠폰 + 5천 캐시백</span>
+														</span>
+													</a>
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="swiper-control">
+										<div class="indicator">
+											<div class="indicator-wrap">
+												<span class="pg_num"><em class="now" role="status">1</em>/<em class="total">2</em></span>
+												<span class="auto">
+													<button type="button" class="play" aria-label="재생"></button>
+													<button type="button" class="stop" aria-label="정지"></button>
+												</span>
+											</div>
+										</div>
+										<div class="indicator-dot" aria-hidden="true"><span class="on"></span><span></span></div><!-- [신규] 모바일 점 표시 -->
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 띠배너 1 -->
+			<!-- 장바구니 인기 (쇼핑상품 목록형) -->
+			<div class="area_lv1" data-anchor="module_5">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>현재 장바구니에<br>가장 많이 담겨있는 상품</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">현재 장바구니에가장 많이 담겨있는 상품</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="gdsList tp-grid" data-text="base"><!-- [신규] tp-grid : 줄 맞춤 목록 -->
+								<ul class="gdsList-wrap">
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>1</b></span><span class="img"><img src="img/gds_cart_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>2</b></span><span class="img"><img src="img/gds_cart_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>3</b></span><span class="img"><img src="img/gds_cart_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>4</b></span><span class="img"><img src="img/gds_cart_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>5</b></span><span class="img"><img src="img/gds_cart_5.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>6</b></span><span class="img"><img src="img/gds_cart_6.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>7</b></span><span class="img"><img src="img/gds_cart_7.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li>
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>8</b></span><span class="img"><img src="img/gds_cart_8.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+									<li class="tb-only"><!-- [신규] tb-only : 태블릿 3열에서만 보이는 상품 -->
+										<div class="gdImg">
+											<a href="#"><span class="best"><em class="ir">베스트</em><b>9</b></span><span class="img"><img src="img/gds_cart_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+											<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+										</div>
+										<div class="gdInfo">
+											<a href="#">
+												<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+												<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+												<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+												<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+											</a>
+										</div>
+									</li>
+								</ul>
+							</div>
+							<div class="btn-more"><!-- [신규] 더보기 버튼 영역 -->
+								<button type="button" class="btn mg ln"><em><span class="pc-txt">장바구니 상품 더보기</span><span class="mo-txt">상품 더보기</span></em></button>
+							</div>
+							<div class="swiper-control">
+								<div class="btn-swipe">
+									<button type="button" class="swiper-button-prev" aria-label="이전"></button>
+									<button type="button" class="swiper-button-next" aria-label="다음"></button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 장바구니 인기 (쇼핑상품 목록형) -->
+			<!-- 패션 스타일 (영상 상품형) [신규] -->
+			<div class="area_lv1" data-anchor="module_6">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>오늘 제일 잘 나가는<br>패션 스타일</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">오늘 제일 잘 나가는패션 스타일</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="gtTabs mnTabs tp-thumb" id="mnTabs_4" data-tabs='{"panel":"mnt4-pannel_"}' data-style="line" data-hrz="left"><!-- [신규] tp-thumb : 썸네일 칩 탭 (알약형, styleguide 6-1) -->
+								<div class="tablist">
+									<button type="button" id="mnt4_0" role="tab" aria-controls="mnt4-pannel_0" aria-selected="true"><span class="thumb"><img src="img/avatar_1.png" alt=""></span><em>모든 패션</em></button>
+									<button type="button" id="mnt4_1" role="tab" aria-controls="mnt4-pannel_1" aria-selected="false"><span class="thumb"><img src="img/avatar_2.png" alt=""></span><em>니트원피스</em></button>
+									<button type="button" id="mnt4_2" role="tab" aria-controls="mnt4-pannel_2" aria-selected="false"><span class="thumb"><img src="img/avatar_3.png" alt=""></span><em>모던</em></button>
+									<button type="button" id="mnt4_3" role="tab" aria-controls="mnt4-pannel_3" aria-selected="false"><span class="thumb"><img src="img/avatar_4.png" alt=""></span><em>데일리룩</em></button>
+									<button type="button" id="mnt4_4" role="tab" aria-controls="mnt4-pannel_4" aria-selected="false"><span class="thumb"><img src="img/avatar_5.png" alt=""></span><em>겨울원피스</em></button>
+									<button type="button" id="mnt4_5" role="tab" aria-controls="mnt4-pannel_5" aria-selected="false"><span class="thumb"><img src="img/avatar_6.png" alt=""></span><em>미니멀</em></button>
+									<button type="button" id="mnt4_6" role="tab" aria-controls="mnt4-pannel_6" aria-selected="false"><span class="thumb"><img src="img/avatar_7.png" alt=""></span><em>환절기룩</em></button>
+									<button type="button" id="mnt4_7" role="tab" aria-controls="mnt4-pannel_7" aria-selected="false"><span class="thumb"><img src="img/avatar_8.png" alt=""></span><em>퍼코트</em></button>
+									<button type="button" id="mnt4_8" role="tab" aria-controls="mnt4-pannel_8" aria-selected="false"><span class="thumb"><img src="img/avatar_9.png" alt=""></span><em>클래식</em></button>
+									<button type="button" id="mnt4_9" role="tab" aria-controls="mnt4-pannel_9" aria-selected="false"><span class="thumb"><img src="img/avatar_10.png" alt=""></span><em>여성 클리어런스</em></button>
+								</div>
+							</div>
+							<div class="mnPannel active-pannel" id="mnt4-pannel_0" role="tabpanel" aria-labelledby="mnt4_0">
+								<div class="visual-shorts"><!-- [신규] 영상 + 상품 카드 -->
+									<div class="swiper" data-slider='{"view":"auto"}'>
+										<div class="swiper-container">
+											<ul>
+												<li class="swiper-slide">
+													<div class="visual-shorts__media">
+														<img src="img/style_bn_1.jpg" alt="">
+														<button type="button" class="btPlay" aria-label="비디오 재생"></button>
+													</div>
+													<div class="gdsList ssd">
+														<ul class="gdsList-wrap">
+															<li>
+																<div class="gdImg">
+																	<a href="#"><span class="img"><img src="img/gds_style_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																	<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																</div>
+																<div class="gdInfo">
+																	<a href="#">
+																		<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																		<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																	</a>
+																</div>
+															</li>
+														</ul>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-shorts__media">
+														<img src="img/style_bn_2.jpg" alt="">
+														<button type="button" class="btPlay" aria-label="비디오 재생"></button>
+													</div>
+													<div class="gdsList ssd">
+														<ul class="gdsList-wrap">
+															<li>
+																<div class="gdImg">
+																	<a href="#"><span class="img"><img src="img/gds_style_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																	<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																</div>
+																<div class="gdInfo">
+																	<a href="#">
+																		<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																		<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																	</a>
+																</div>
+															</li>
+														</ul>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-shorts__media">
+														<img src="img/style_bn_3.jpg" alt="">
+														<button type="button" class="btPlay" aria-label="비디오 재생"></button>
+													</div>
+													<div class="gdsList ssd">
+														<ul class="gdsList-wrap">
+															<li>
+																<div class="gdImg">
+																	<a href="#"><span class="img"><img src="img/gds_style_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																	<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																</div>
+																<div class="gdInfo">
+																	<a href="#">
+																		<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																		<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																	</a>
+																</div>
+															</li>
+														</ul>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="visual-shorts__media">
+														<img src="img/style_bn_4.jpg" alt="">
+														<button type="button" class="btPlay" aria-label="비디오 재생"></button>
+													</div>
+													<div class="gdsList ssd">
+														<ul class="gdsList-wrap">
+															<li>
+																<div class="gdImg">
+																	<a href="#"><span class="img"><img src="img/gds_style_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																	<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																</div>
+																<div class="gdInfo">
+																	<a href="#">
+																		<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																		<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																	</a>
+																</div>
+															</li>
+														</ul>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="mnPannel" id="mnt4-pannel_1" role="tabpanel" aria-labelledby="mnt4_1"></div><!-- 탭2 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_2" role="tabpanel" aria-labelledby="mnt4_2"></div><!-- 탭3 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_3" role="tabpanel" aria-labelledby="mnt4_3"></div><!-- 탭4 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_4" role="tabpanel" aria-labelledby="mnt4_4"></div><!-- 탭5 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_5" role="tabpanel" aria-labelledby="mnt4_5"></div><!-- 탭6 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_6" role="tabpanel" aria-labelledby="mnt4_6"></div><!-- 탭7 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_7" role="tabpanel" aria-labelledby="mnt4_7"></div><!-- 탭8 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_8" role="tabpanel" aria-labelledby="mnt4_8"></div><!-- 탭9 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt4-pannel_9" role="tabpanel" aria-labelledby="mnt4_9"></div><!-- 탭10 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="btn-more"><!-- [신규] 더보기 버튼 영역 -->
+								<button type="button" class="btn mg ln"><em>패션 스타일 더보기</em></button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 패션 스타일 (영상 상품형) [신규] -->
+			<!-- 품절 임박 (Swiper 그룹 쇼핑상품, 글자 탭) -->
+			<div class="area_lv1" data-anchor="module_7">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>실시간 인기<br>품절 임박 아이템</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">실시간 인기품절 임박 아이템</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="gtTabs mnTabs tp-side" id="mnTabs_7" data-tabs='{"panel":"mnt7-pannel_"}' data-style="text" data-hrz="left"><!-- [신규] tp-side : PC에서 글자 탭을 제목 줄 오른쪽에 -->
+								<div class="tablist">
+									<button type="button" id="mnt7_0" role="tab" aria-controls="mnt7-pannel_0" aria-selected="true"><em>르메메</em></button>
+									<button type="button" id="mnt7_1" role="tab" aria-controls="mnt7-pannel_1" aria-selected="false"><em>파사드패턴</em></button>
+									<button type="button" id="mnt7_2" role="tab" aria-controls="mnt7-pannel_2" aria-selected="false"><em>마인드브릿지</em></button>
+									<button type="button" id="mnt7_3" role="tab" aria-controls="mnt7-pannel_3" aria-selected="false"><em>메무아</em></button>
+									<button type="button" id="mnt7_4" role="tab" aria-controls="mnt7-pannel_4" aria-selected="false"><em>시슬리</em></button>
+									<button type="button" id="mnt7_5" role="tab" aria-controls="mnt7-pannel_5" aria-selected="false"><em>이바나헬싱키</em></button>
+								</div>
+							</div>
+							<div class="mnPannel active-pannel" id="mnt7-pannel_0" role="tabpanel" aria-labelledby="mnt7_0">
+								<div class="swiper tp-peek" data-slider='{"view":"auto","speed":800}'><!-- [신규] tp-peek : 화면 끝까지 상품이 보이는 슬라이드 -->
+									<div class="swiper-inner">
+										<div class="swiper-container gdsList" data-text="base">
+											<ul>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_5.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+												<li class="swiper-slide">
+													<div class="gdImg">
+														<a href="#"><span class="img"><img src="img/gds_sold_6.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+														<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+													</div>
+													<div class="gdInfo">
+														<a href="#">
+															<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+															<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														</a>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="mnPannel" id="mnt7-pannel_1" role="tabpanel" aria-labelledby="mnt7_1"></div><!-- 탭2 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt7-pannel_2" role="tabpanel" aria-labelledby="mnt7_2"></div><!-- 탭3 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt7-pannel_3" role="tabpanel" aria-labelledby="mnt7_3"></div><!-- 탭4 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt7-pannel_4" role="tabpanel" aria-labelledby="mnt7_4"></div><!-- 탭5 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+							<div class="mnPannel" id="mnt7-pannel_5" role="tabpanel" aria-labelledby="mnt7_5"></div><!-- 탭6 내용 : 첫 번째 탭과 같은 구조 (개발에서 데이터 연결) -->
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 품절 임박 (Swiper 그룹 쇼핑상품, 글자 탭) -->
+			<!-- 띠배너 2 -->
+			<div class="area_lv1" data-anchor="module_8">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title" style="display:none;">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>띠배너 2</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">띠배너 2</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="visual-band" data-thick="slim">
+								<div class="swiper" data-slider='{"auto":true,"delay":3000,"speed":800}'>
+									<div class="swiper-container">
+										<ul>
+											<li class="swiper-slide">
+												<div class="visual-wrap" style="background-color:#37383a"><!-- 배경색 : 관리자 등록 값 -->
+													<a href="#">
+														<span class="visual-img"><img src="img/band_2.png" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="white" data-vtc="center" data-hrz="left" data-size="medium">
+															<span class="visual-txt__tit">11월의 특별한 첫구매 혜택</span>
+															<span class="visual-txt__sub">스페셜 20% 쿠폰 + 5천 캐시백</span>
+														</span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="visual-wrap" style="background-color:#dbd1c5"><!-- 배경색 : 관리자 등록 값 -->
+													<a href="#">
+														<span class="visual-img"><img src="img/band_1.png" alt=""></span>
+														<span class="visual-txt" data-pos="in" data-color="black" data-vtc="center" data-hrz="left" data-size="medium">
+															<span class="visual-txt__tit">11월의 특별한 첫구매 혜택</span>
+															<span class="visual-txt__sub">스페셜 20% 쿠폰 + 5천 캐시백</span>
+														</span>
+													</a>
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="swiper-control">
+										<div class="indicator">
+											<div class="indicator-wrap">
+												<span class="pg_num"><em class="now" role="status">1</em>/<em class="total">2</em></span>
+												<span class="auto">
+													<button type="button" class="play" aria-label="재생"></button>
+													<button type="button" class="stop" aria-label="정지"></button>
+												</span>
+											</div>
+										</div>
+										<div class="indicator-dot" aria-hidden="true"><span class="on"></span><span></span></div><!-- [신규] 모바일 점 표시 -->
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 띠배너 2 -->
+			<!-- 브랜드 추천 (기획전 단일형) -->
+			<div class="area_lv1" data-anchor="module_9">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>이런 브랜드 어때요?</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">이런 브랜드 어때요?</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="visual-banner expand-single" data-ratio="hrz">
+								<ul>
+									<li>
+										<div class="expand-single__left">
+											<div class="visual-wrap">
+												<a href="#">
+													<span class="visual-img"><img src="img/plan_1.jpg" alt=""></span>
+													<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="left" data-size="medium">
+														<span class="visual-txt__tit">따듯함을 준비하는<br>48시간의 여정</span>
+														<span class="visual-txt__sub">오늘까지 70% OFF 최대 할인</span>
+													</span>
+												</a>
+											</div>
+										</div>
+										<div class="expand-single__right">
+											<div class="swiper" data-slider='{"view":3,"group":3}'>
+												<div class="swiper-inner">
+													<div class="swiper-container gdsList n3" data-text="base">
+														<ul>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+														</ul>
+													</div>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li>
+										<div class="expand-single__left">
+											<div class="visual-wrap">
+												<a href="#">
+													<span class="visual-img"><img src="img/plan_2.jpg" alt=""></span>
+													<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="left" data-size="medium">
+														<span class="visual-txt__tit">따듯함을 준비하는<br>48시간의 여정</span>
+														<span class="visual-txt__sub">오늘까지 70% OFF 최대 할인</span>
+													</span>
+												</a>
+											</div>
+										</div>
+										<div class="expand-single__right">
+											<div class="swiper" data-slider='{"view":3,"group":3}'>
+												<div class="swiper-inner">
+													<div class="swiper-container gdsList n3" data-text="base">
+														<ul>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_5.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_6.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+														</ul>
+													</div>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li>
+										<div class="expand-single__left">
+											<div class="visual-wrap">
+												<a href="#">
+													<span class="visual-img"><img src="img/plan_3.jpg" alt=""></span>
+													<span class="visual-txt" data-pos="in" data-color="white" data-vtc="bottom" data-hrz="left" data-size="medium">
+														<span class="visual-txt__tit">따듯함을 준비하는<br>48시간의 여정</span>
+														<span class="visual-txt__sub">오늘까지 70% OFF 최대 할인</span>
+													</span>
+												</a>
+											</div>
+										</div>
+										<div class="expand-single__right">
+											<div class="swiper" data-slider='{"view":3,"group":3}'>
+												<div class="swiper-inner">
+													<div class="swiper-container gdsList n3" data-text="base">
+														<ul>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_7.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_8.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+																<li class="swiper-slide">
+																	<div class="gdImg">
+																		<a href="#"><span class="img"><img src="img/gds_plan_9.jpg" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+																		<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+																	</div>
+																	<div class="gdInfo">
+																		<a href="#">
+																			<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+																			<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span></span>
+																		</a>
+																	</div>
+																</li>
+														</ul>
+													</div>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+								<div class="swiper-control">
+									<div class="btn-swipe">
+										<button type="button" class="swiper-button-prev" aria-label="이전"></button>
+										<button type="button" class="swiper-button-next" aria-label="다음"></button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 브랜드 추천 (기획전 단일형) -->
+			<!-- 단독 상품 (쇼핑상품 Swiper) -->
+			<div class="area_lv1" data-anchor="module_10">
+				<div class="mnBx" data-bg="false">
+					<div class="mnBx-title">
+						<div class="mnBx-wrap">
+							<div class="mnBx-title__head">
+								<h3>오직여기서만<br>만날 수 있는 특별함</h3>
+							</div>
+							<div class="module-title"><textarea rows="1" cols="1" spellcheck="false">오직여기서만만날 수 있는 특별함</textarea></div><!-- 관리자 편집 UI (화면에 안 보임) -->
+						</div>
+					</div>
+					<div class="mnBx-cont">
+						<div class="mnBx-wrap">
+							<div class="swiper tp-grid-mo" data-slider='{"view":"auto","speed":800}'><!-- [신규] tp-grid-mo : 모바일에서는 2열 목록 -->
+								<div class="swiper-inner">
+									<div class="swiper-container gdsList" data-text="base">
+										<ul>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_3.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_4.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_1.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+											<li class="swiper-slide">
+												<div class="gdImg">
+													<a href="#"><span class="img"><img src="img/gds_only_2.png" alt="BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클"></span></a>
+													<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+												</div>
+												<div class="gdInfo">
+													<a href="#">
+														<span class="gdsTitle"><span class="gdsTitle-brd">BURBERRY</span><span class="gdsTitle-title">BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span></span>
+														<span class="gdsPrice"><span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span><span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span><span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span></span>
+														<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+														<span class="gdsEtc"><span class="gdsEtc-st"><em><b class="ir">별점</b>5.0</em><em><b class="ir">리뷰</b>(334)</em></span></span>
+													</a>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+								<div class="swiper-control">
+									<div class="btn-swipe">
+										<button type="button" class="swiper-button-prev" aria-label="이전"></button>
+										<button type="button" class="swiper-button-next" aria-label="다음"></button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--// 단독 상품 (쇼핑상품 Swiper) -->
+		</div>
+		<script type="text/javascript">
+			/* 실서버 : 공통 설정 → 메인 설정 순서로 부른다 (미리보기에서는 js/main_rwd_preview.js 가 대신 움직임) */
+			if (window.overpass && overpass.require) {
+				overpass.require.load(['/fo/js/common/config.js'], function() {
+					overpass.require.load(['/fo/js/main/config.js'], function() {})
+				})
+			}
+		</script>
+		<!-- // CONTENT -->
+
+		<!-- FOOTER : 실서버는 incFooter.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="footer" class="footer">
+			<!-- 모바일 푸터 (미리보기용) -->
+			<div class="mo-foot mo-only">
+				<ul class="mo-foot__menu">
+					<li><a href="#">회사소개</a></li>
+					<li><a href="#">브랜드소개</a></li>
+					<li><a href="#">고객센터</a></li>
+					<li><a href="#">공지사항</a></li>
+				</ul>
+				<button type="button" class="mo-foot__btn" aria-expanded="true" aria-controls="mo-foot-info">파이언넷(주)<img src="../cart-claude/img/mo-arrow-top.svg" alt=""></button>
+				<div class="mo-foot__info" id="mo-foot-info">
+					<address>
+						<p>대표이사 : 홍길동</p>
+						<p>(우)06115 서울특별시 강서구 마곡동로 36, 파이언넷사옥</p>
+						<p>사업자등록번호: 123-45-67890</p>
+						<p>통신판매업등록번호 : 서울 강남대로궁 - 4364호<a href="#">사업자정보확인<img src="../cart-claude/img/mo-arrow-right.svg" alt=""></a></p>
+						<p>개인정보관리책임자 : 홍길동 webmaster@pionnet.com</p>
+					</address>
+					<ul class="mo-foot__link">
+						<li><a href="#">이용약관</a></li>
+						<li><a href="#"><b>개인정보처리방침</b></a></li>
+						<li><a href="#">청소년보호방침</a></li>
+					</ul>
+					<ul class="mo-foot__sns">
+						<li><a href="#"><img src="../cart-claude/img/mo-sns-insta.svg" alt="인스타그램"></a></li>
+						<li><a href="#"><img src="../cart-claude/img/mo-sns-facebook.svg" alt="페이스북"></a></li>
+						<li><a href="#"><img src="../cart-claude/img/mo-sns-kakao.svg" alt="카카오톡"></a></li>
+						<li><a href="#"><img src="../cart-claude/img/mo-sns-youtube.svg" alt="유튜브"></a></li>
+						<li><a href="#"><img src="../cart-claude/img/mo-sns-x.svg" alt="엑스"></a></li>
+					</ul>
+				</div>
+				<p class="mo-foot__copy">Copyright ⓒ PIONNET ALL RIGHTS RESERVED.</p>
+			</div>
+			<!-- // 모바일 푸터 -->
+			<div class="footer-wrap pc-only">
+				<ul class="foot-menu">
+					<li><a href="#">회사소개</a></li>
+					<li><a href="#"><b>개인정보처리방침</b></a></li>
+					<li><a href="#">영상정보처리기기운영 관리방침</a></li>
+					<li><a href="#">이용약관</a></li>
+					<li><a href="#">청소년보호방침</a></li>
+					<li><a href="#">입점/제휴문의</a></li>
+					<li><a href="#">대량구매</a></li>
+				</ul>
+				<div class="foot-info">
+					<div class="foot-company">
+						<strong class="name">파이언넷(주)</strong>
+						<address>
+							<p><span>대표이사: 홍길동</span><span>(우)06115 서울특별시 강서구 마곡동로 36, 파이언넷사옥</span></p>
+							<p><span>사업자등록번호 : 123-45-67890</span><span>통신판매업신고 : XXXX-12345호</span><span><a href="#" class="btn-arrow">사업자정보확인</a></span></p>
+							<p>개인정보보호책임자 : 홍길동</p>
+							<p>이메일: webmaster@pionnet.com</p>
+						</address>
+						<p class="copy">Copyright ⓒ PIONNET ALL RIGHTS RESERVED.</p>
+					</div>
+					<div class="foot-cs">
+						<dl class="cs-tel">
+							<dt>고객센터</dt>
+							<dd class="num">1234-5678</dd>
+							<dd class="time">오전 9시~오후 6시(토요일, 공휴일 휴무)</dd>
+						</dl>
+						<div class="cs-btn">
+							<a href="#" class="btn xs ln">1:1 문의</a>
+							<a href="#" class="btn xs ln">자주 묻는 질문</a>
+						</div>
+						<div class="app">
+							<p><b>APP 다운로드</b>스마트폰 QR코드 스캔</p>
+							<img src="../cart-claude/img/qr.png" alt="앱 다운로드 QR코드">
+						</div>
+						<ul class="sns">
+							<li><a href="#"><img src="../cart-claude/img/sns-1.svg" alt="인스타그램"></a></li>
+							<li><a href="#"><img src="../cart-claude/img/sns-2.svg" alt="페이스북"></a></li>
+							<li><a href="#"><img src="../cart-claude/img/sns-3.svg" alt="카카오톡"></a></li>
+							<li><a href="#" class="yt"><img src="../cart-claude/img/sns-4-bg.svg" alt=""><img src="../cart-claude/img/sns-4.svg" alt="유튜브"></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- // FOOTER -->
+
+	</div>
+	<!-- // CONTAINER -->
+</div>
+<!-- // WRAP -->
+
+<script src="js/main_rwd_preview.js"></script><!-- 미리보기 전용 : 실서버 반영 금지 -->
+</body>
+</html>
