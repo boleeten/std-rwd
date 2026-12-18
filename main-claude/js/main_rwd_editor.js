@@ -1,6 +1,6 @@
 /* ==========================================================================
    [미리보기 전용] Claude 수정 요청 도구 - 실서버 반영 금지
-   - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 번호를 붙이고 바꿀 내용을 적는다
+   - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 바꿀 내용을 적는다. 한 번에 1개만 (다른 요소를 고르면 앞의 것은 빠진다)
    - 지우기 : 고른 요소를 목록에서 뺀다
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
    - 저장 : 적용한 수정을 GitHub 저장소의 main_rwd.html, main_rwd_new.css 에 커밋한다 (/server/api/save.js)
@@ -255,6 +255,8 @@
 		var t = pick(e.target);
 		if (!t) { if (st.active) deactivate(st.active); return; }
 		var had = st.anns.filter(function (a) { return a.target === t; })[0];
+		// 한 번에 1개만 : 다른 요소를 고르면 앞에 고른 요소(적은 내용 포함)는 빠진다
+		if (!had) st.anns.slice().forEach(remove);
 		activate(had || makeAnn(t));
 	}, true);
 
