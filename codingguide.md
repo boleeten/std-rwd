@@ -444,7 +444,7 @@
 | `is-scroll`, `bleed` | `main_rwd_preview.js`가 붙임 | Swiper 대신 가로 스크롤로 비슷하게 움직이게 함 |
 | 라운드/비율/막 바꾸기 버튼(`pv-switch`) | preview css·js | 사이트 설정을 시험하는 용도 |
 | 모바일 헤더·푸터(`mo-head type-main`, `mo-foot`), `pc-only` / `mo-only` | preview css | 헤더·푸터는 공통 파일이 넣는다 |
-| Claude 수정 요청 도구(`ced-*`: 아래 도구 막대, 번호, 말풍선) | `main_rwd_editor.css`·`main_rwd_editor.js` | 요소(링크·버튼·제목·이미지·영역)를 골라 바꿀 내용을 적는 도구. 도구는 고르기·빼기·보내기·닫기만 둔다(펜·도형·글자는 쓰지 않기로 함, 2026-12-18). 보내기는 중간 서버 `/server/api/claude-edit.js`(Vercel 프로젝트 `std-rwd-claude-edit`, 주소 `https://std-rwd-claude-edit.vercel.app/api/claude-edit`)를 거쳐 Claude에게 가고, 받은 HTML·CSS는 미리보기에만 적용된다(새로고침하면 원래대로, 되돌리기 있음). API 키와 암호는 Vercel 환경 변수 `ANTHROPIC_API_KEY`, `EDIT_PASSCODE`에만 둔다. |
+| Claude 수정 요청 도구(`ced-*`: 아래 도구 막대, 번호, 말풍선) | `main_rwd_editor.css`·`main_rwd_editor.js` | 요소(링크·버튼·제목·이미지·영역)를 골라 바꿀 내용을 적는 도구. 도구는 고르기·빼기·보내기·닫기만 둔다(펜·도형·글자는 쓰지 않기로 함, 2026-12-18). 보내기는 중간 서버 `/server/api/claude-edit.js`(Vercel 프로젝트 `std-rwd-claude-edit`, 주소 `https://std-rwd-claude-edit.vercel.app/api/claude-edit`)를 거쳐 Claude에게 가고, 받은 HTML·CSS는 미리보기에만 적용된다(새로고침하면 원래대로, 되돌리기 있음). API 키·암호·워크스페이스 ID는 Vercel 환경 변수 `ANTHROPIC_API_KEY`, `EDIT_PASSCODE`, `ANTHROPIC_WORKSPACE_ID`에만 둔다. Claude는 고른 요소 하나만 바꾸므로, 형제·부모까지 바꿔야 하는 요청은 말풍선의 ↑(상위 요소로 넓히기)로 범위를 넓혀 보낸다. |
 
 - 실서버에 옮길 것은 `main_rwd_new.css`(→ `main.scss`)와 HTML의 `#contents` 안뿐이다. 이미지 경로 `../img/`는 `/fo/images/main/`으로 바꾼다.
 

@@ -71,6 +71,10 @@
 	}
 	function cornerName(c) {
 		if (!c) return '페이지';
+		if (!c.hasAttribute('data-ced-name')) c.setAttribute('data-ced-name', cornerLabel(c));   // 처음 이름을 기억 (수정 뒤에도 같은 이름)
+		return c.getAttribute('data-ced-name');
+	}
+	function cornerLabel(c) {
 		var h = c.querySelector('.mnBx-title__head h3');
 		if (h && h.textContent.trim()) return h.textContent.replace(/\s+/g, ' ').trim();
 		if (c.querySelector('.visual-banner.tp-peek')) return '메인 배너';
@@ -109,10 +113,14 @@
 		a.no = el('span', 'ced-no');
 		a.memo = el('span', 'ced-memo'); a.memo.hidden = true;
 		a.bubble = el('div', 'ced-bubble',
+			'<p class="ced-bubble__name"></p>' +
+			'<button type="button" class="ced-bubble__up" aria-label="상위 요소로 넓히기" title="상위 요소로 넓히기"></button>' +
 			'<input type="text" class="ced-bubble__inp" placeholder="Claude에게 변경할 내용을 알려주세요" aria-label="변경할 내용">' +
 			'<button type="button" class="ced-bubble__ok" aria-label="적기" disabled></button>');
 		a.bubble.hidden = true;
-		a.inp = a.bubble.querySelector('input'); a.ok = a.bubble.querySelector('button');
+		a.inp = a.bubble.querySelector('input'); a.ok = a.bubble.querySelector('.ced-bubble__ok');
+		a.up = a.bubble.querySelector('.ced-bubble__up'); a.name = a.bubble.querySelector('.ced-bubble__name');
+		a.up.addEventListener('click', function () { widen(a); });
 		[a.box, a.no, a.memo].forEach(function (n) { n.addEventListener('click', function (e) { e.stopPropagation(); activate(a); }); });
 		a.inp.addEventListener('input', function () { a.ok.disabled = !a.inp.value.trim(); });
 		a.inp.addEventListener('keydown', function (e) {
@@ -122,6 +130,21 @@
 		layer.appendChild(a.box); layer.appendChild(a.no); layer.appendChild(a.memo); layer.appendChild(a.bubble);
 		st.anns.push(a); renumber(); place(a); refreshBar();
 		return a;
+	}
+
+	// 고른 범위를 한 단계 위(부모)로 넓힌다. 코너 전체가 끝
+	function widen(a) {
+		var p = a.target.parentElement;
+		if (!p || !p.closest(CORNER)) return;
+		var dup = st.anns.filter(function (x) { return x !== a && x.target === p; })[0];
+		if (dup) { remove(a); activate(dup); return; }
+		a.target = p;
+		place(a); nameBubble(a);
+		a.inp.focus();
+	}
+	function nameBubble(a) {
+		a.name.textContent = elName(a.target);
+		a.up.disabled = a.target === a.target.closest(CORNER);
 	}
 
 	/* ---------- 배치 ---------- */
@@ -148,6 +171,7 @@
 		st.active = a;
 		a.box.classList.add('is-active');
 		a.bubble.hidden = false; a.memo.hidden = true;
+		nameBubble(a);
 		a.inp.value = a.text; a.ok.disabled = !a.text;
 		setTimeout(function () { a.inp.focus(); }, 0);
 		refreshBar();
@@ -236,11 +260,21 @@
 				element: elName(a.target),
 				path: pathOf(a.target),
 				html: a.target.outerHTML,
+				parent: parentOutline(a.target),
 				text: a.text
 			};
 		});
 	}
 	window.cedGetRequests = requests;
+
+	// 부모 구조 참고용 : 부모 태그와 형제들의 여는 태그만 (고른 요소 자리는 <!-- 고른 요소 --> 로 표시)
+	function parentOutline(n) {
+		var p = n.parentElement;
+		if (!p || !p.closest(CORNER)) return '';
+		var open = function (e) { return e.outerHTML.slice(0, e.outerHTML.indexOf('>') + 1); };
+		var kids = [].map.call(p.children, function (k) { return k === n ? '  <!-- 고른 요소 -->' : '  ' + open(k) + '…'; });
+		return (open(p) + '\n' + kids.join('\n') + '\n</' + p.tagName.toLowerCase() + '>').slice(0, 3000);
+	}
 
 	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } }
@@ -301,7 +335,7 @@
 		fetch(ENDPOINT, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', 'x-edit-pass': getPass() },
-			body: JSON.stringify({ requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, text: r.text }; }) })
+			body: JSON.stringify({ requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, parent: r.parent, text: r.text }; }) })
 		}).then(function (res) {
 			return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
 		}).then(function (r) {
@@ -330,7 +364,7 @@
 		});
 		if (css) {
 			step.style = el('style', 'ced-applied');
-			step.style.textContent = css;
+			step.style.textContent = fixUrls(css);
 			doc.head.appendChild(step.style);
 		}
 		undoStack.push(step);
@@ -341,7 +375,16 @@
 		window.cedLastCss = css;                             // 개발자 확인용
 	}
 
-	function undo() {
+	// Claude는 CSS 파일(css/) 기준 경로(../img/...)로 쓴다. 페이지에 바로 넣으면 기준이 바뀌므로 절대 주소로 고친다
+	function fixUrls(css) {
+		var base = new URL('css/', location.href);
+		return css.replace(/url\((['"]?)([^'")]+)\1\)/g, function (m, q, path) {
+			if (/^(data:|https?:|\/)/.test(path)) return m;
+			return 'url(' + q + new URL(path, base).href + q + ')';
+		});
+	}
+
+		function undo() {
 		var step = undoStack.pop(); if (!step) return;
 		step.items.forEach(function (it) {
 			var first = it.after[0];

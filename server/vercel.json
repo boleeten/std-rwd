@@ -1,5 +1,5 @@
 {
   "functions": {
-    "api/claude-edit.js": { "maxDuration": 120 }
+    "api/claude-edit.js": { "maxDuration": 300 }
   }
 }

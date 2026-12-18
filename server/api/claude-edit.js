@@ -24,6 +24,7 @@ const SYSTEM = `너는 쇼핑몰 STANDARD V3의 퍼블리셔다. 디자이너가
 - 반응형: PC 기본, @media (max-width:1023px) 태블릿, @media (max-width:599px) 모바일.
 - html 에는 고른 요소 하나를 대신할 HTML 전체(outerHTML)를 넣는다. 바꿀 필요가 없으면 받은 HTML을 그대로 넣는다.
 - css 에는 추가할 CSS만 넣는다. 없으면 빈 문자열.
+- 부모 구조는 참고용이다. 바꿀 수 있는 것은 고른 요소 하나뿐이다. 요청을 제대로 하려면 고른 요소 바깥(형제·부모)을 바꿔야 하면, 제목 태그 안에 링크를 넣는 식으로 억지로 안에 넣지 말고 html 은 받은 그대로 두고 note 에 "상위 요소로 넓혀서 다시 보내 주세요"라고 쓴다.
 - note 에는 무엇을 바꿨는지 디자이너가 알아볼 수 있게 한국어 한두 문장으로 쓴다. 요청을 따를 수 없으면 html 은 받은 그대로 두고 이유를 note 에 쓴다.`;
 
 const SCHEMA = {
@@ -100,7 +101,8 @@ async function handle(req) {
 
   const css = await siteCss();
   const task = list.map((r) =>
-    `### ${r.no}번\n요소: ${r.element}\n위치: ${r.path}\n바꿀 내용: ${r.text}\n현재 HTML:\n${r.html}`
+    `### ${r.no}번\n요소: ${r.element}\n위치: ${r.path}\n바꿀 내용: ${r.text}\n현재 HTML:\n${r.html}` +
+    (typeof r.parent === "string" && r.parent ? `\n부모 구조(참고용, 바꿀 수 없음):\n${r.parent.slice(0, 3000)}` : "")
   ).join("\n\n");
 
   try {

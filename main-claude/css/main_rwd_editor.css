@@ -21,12 +21,18 @@
 .ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
 
 /* 말풍선 입력 */
-.ced-bubble{position:absolute;display:flex;align-items:center;gap:8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
+.ced-bubble{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;width:300px;max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border:1px solid #ecedf2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(24,26,29,.12);pointer-events:auto}
 .ced-bubble[hidden]{display:none}
 .ced-bubble__inp{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:inherit;font-size:15px;color:#181a1d}
 .ced-bubble__inp::placeholder{color:#74767c}
 .ced-bubble__ok{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23181A1D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E") no-repeat center/20px;cursor:pointer}
 .ced-bubble__ok:hover{background-color:#f8f8fa}
+.ced-bubble__name{flex:0 0 100%;padding:4px 0 0;font-size:12px;line-height:16px;color:#74767c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ced-bubble__up{order:3;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23181A1D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M10 15.5v-11M5.5 9 10 4.5 14.5 9'/%3E%3C/svg%3E") no-repeat center/20px;cursor:pointer}
+.ced-bubble__up:hover{background-color:#f8f8fa}
+.ced-bubble__up:disabled{opacity:.3;cursor:default}
+.ced-bubble__inp{order:2}
+.ced-bubble__ok{order:4}
 .ced-bubble__ok:disabled{opacity:.3;cursor:default}
 
 /* 적어 둔 내용 미리 보기 (말풍선을 닫은 뒤 번호 옆) */
