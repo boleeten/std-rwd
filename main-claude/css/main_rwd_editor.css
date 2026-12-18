@@ -16,11 +16,12 @@
 /* 고른 요소 */
 .ced-box{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
 .ced-box.is-active{border-width:2px;background:rgba(72,106,244,.2)}
-.ced-x{position:absolute;display:flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:10px;background:#181a1d;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
+.ced-no.is-active{gap:2px;padding:0 3px 0 7px}
+.ced-x{display:flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
 .ced-x[hidden]{display:none}
 .ced-x svg{width:12px;height:12px;stroke-width:2}
-.ced-x:hover{background:#ed1c24}
-.ced-x:focus-visible{outline:2px solid #486af4;outline-offset:2px}
+.ced-x:hover{background:rgba(255,255,255,.25)}
+.ced-x:focus-visible{outline:2px solid #fff;outline-offset:0}
 
 /* 번호 */
 .ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
