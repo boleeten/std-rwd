@@ -121,6 +121,8 @@
 		a.box = el('div', 'ced-box');
 		a.no = el('span', 'ced-no');
 		a.memo = el('span', 'ced-memo'); a.memo.hidden = true;
+		a.x = el('button', 'ced-x', ICON.close); a.x.type = 'button'; a.x.hidden = true;     // 번호를 누르면 보이는 빼기 버튼
+		a.x.addEventListener('click', function (e) { e.stopPropagation(); remove(a); });
 		a.bubble = el('div', 'ced-bubble',
 			'<p class="ced-bubble__name"></p>' +
 			'<button type="button" class="ced-bubble__up" aria-label="상위 요소로 넓히기" title="상위 요소로 넓히기"></button>' +
@@ -136,7 +138,7 @@
 			if (e.key === 'Enter' && !e.isComposing && a.inp.value.trim()) { e.preventDefault(); confirm(a); }
 		});
 		a.ok.addEventListener('click', function () { confirm(a); });
-		layer.appendChild(a.box); layer.appendChild(a.no); layer.appendChild(a.memo); layer.appendChild(a.bubble);
+		layer.appendChild(a.box); layer.appendChild(a.no); layer.appendChild(a.x); layer.appendChild(a.memo); layer.appendChild(a.bubble);
 		st.anns.push(a); renumber(); place(a); refreshBar();
 		return a;
 	}
@@ -164,6 +166,7 @@
 		a.box.style.left = px(x); a.box.style.top = px(y); a.box.style.width = px(w); a.box.style.height = px(h);
 		a.no.style.left = px(noX); a.no.style.top = px(noY);
 		a.memo.style.left = px(noX + 26); a.memo.style.top = px(noY);
+		a.x.style.left = px(noX + a.no.offsetWidth + 4); a.x.style.top = px(noY);
 		// 말풍선 : 높은 요소는 안쪽 위, 낮은 요소는 바로 아래
 		var bw = Math.min(300, window.innerWidth - 32);
 		var bx = h > 360 ? x + 16 : x;
@@ -172,14 +175,14 @@
 		a.bubble.style.left = px(bx); a.bubble.style.top = px(by);
 	}
 	function placeAll() { st.anns.forEach(place); }
-	function renumber() { st.anns.forEach(function (a, i) { a.no.textContent = i + 1; }); }
+	function renumber() { st.anns.forEach(function (a, i) { a.no.textContent = i + 1; a.x.setAttribute('aria-label', (i + 1) + '번 빼기'); }); }
 
 	/* ---------- 고르기 / 적기 / 빼기 ---------- */
 	function activate(a) {
 		if (st.active && st.active !== a) deactivate(st.active);
 		st.active = a;
 		a.box.classList.add('is-active');
-		a.bubble.hidden = false; a.memo.hidden = true;
+		a.bubble.hidden = false; a.memo.hidden = true; a.x.hidden = false;
 		nameBubble(a);
 		a.inp.value = a.text; a.ok.disabled = !a.text;
 		setTimeout(function () { a.inp.focus(); }, 0);
@@ -187,14 +190,14 @@
 	}
 	function deactivate(a) {
 		a.box.classList.remove('is-active');
-		a.bubble.hidden = true;
+		a.bubble.hidden = true; a.x.hidden = true;
 		a.memo.textContent = a.text; a.memo.hidden = !a.text;
 		if (st.active === a) st.active = null;
 		refreshBar();
 	}
 	function confirm(a) { a.text = a.inp.value.trim(); deactivate(a); }
 	function remove(a) {
-		['box', 'no', 'memo', 'bubble'].forEach(function (k) { if (a[k].parentNode) a[k].parentNode.removeChild(a[k]); });
+		['box', 'no', 'x', 'memo', 'bubble'].forEach(function (k) { if (a[k].parentNode) a[k].parentNode.removeChild(a[k]); });
 		st.anns = st.anns.filter(function (x) { return x !== a; });
 		if (st.active === a) st.active = null;
 		renumber(); refreshBar();
@@ -359,11 +362,10 @@
 		var html = '<h2>수정 요청 ' + list.length + '개</h2><ol>';
 		list.forEach(function (r) {
 			html += '<li><span class="ced-no">' + r.no + '</span><div><b>' + esc(r.element) + '</b>' +
-				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div>' +
-				'<button type="button" class="ced-sheet__rm" data-no="' + r.no + '" aria-label="' + r.no + '번 빼기">' + ICON.del + '</button></li>';
+				(r.text ? '<span>' + esc(r.text) + '</span>' : '<em>적은 내용 없음</em>') + '</div></li>';
 		});
 		html += '</ol>';
-		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 휴지통을 눌러 빼거나, 닫고 번호를 눌러 내용을 적어 주세요.</p>';
+		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 닫고 번호를 눌러 내용을 적거나 X로 빼 주세요.</p>';
 		html += passField();
 		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
 			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
@@ -590,11 +592,6 @@
 
 	sheet.addEventListener('click', function (e) {
 		if (e.target.closest('.ced-sheet__close')) sheet.hidden = true;
-		else if (e.target.closest('.ced-sheet__rm')) {                 // 목록에서 바로 빼기
-			var a = st.anns[+e.target.closest('.ced-sheet__rm').getAttribute('data-no') - 1];
-			if (a) remove(a);
-			if (st.anns.length) openSheet(); else sheet.hidden = true;
-		}
 		else if (e.target.closest('.ced-sheet__go')) send();
 		else if (e.target.closest('.ced-sheet__undo')) undo();
 		else if (e.target.closest('.ced-sheet__save')) openSave();

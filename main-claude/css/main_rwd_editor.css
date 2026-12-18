@@ -16,6 +16,11 @@
 /* 고른 요소 */
 .ced-box{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
 .ced-box.is-active{border-width:2px;background:rgba(72,106,244,.2)}
+.ced-x{position:absolute;display:flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:10px;background:#181a1d;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
+.ced-x[hidden]{display:none}
+.ced-x svg{width:12px;height:12px;stroke-width:2}
+.ced-x:hover{background:#ed1c24}
+.ced-x:focus-visible{outline:2px solid #486af4;outline-offset:2px}
 
 /* 번호 */
 .ced-no{position:absolute;display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2f5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;box-shadow:0 0 0 2px #fff;pointer-events:auto;cursor:pointer}
@@ -95,10 +100,6 @@ html .pv-switch{display:none}   /* 예전 검은 설정 패널은 숨김 : 사�
 .ced-sheet li span{color:#54565b}
 .ced-sheet li em{font-style:normal;color:#b1b3b8}
 .ced-sheet li > div{flex:1;min-width:0}
-.ced-sheet__rm{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-6px -6px 0 0;border:0;border-radius:8px;background:none;color:#74767c;cursor:pointer}
-.ced-sheet__rm svg{width:20px;height:20px}
-.ced-sheet__rm:hover{background:#f8f8fa;color:#ed1c24}
-.ced-sheet__rm:focus-visible{outline:2px solid #486af4;outline-offset:1px}
 .ced-sheet__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ced-sheet__btns button{height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .ced-sheet__btns button.is-primary{border-color:#181a1d;background:#181a1d;color:#fff}
