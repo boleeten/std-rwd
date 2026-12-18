@@ -1,16 +1,112 @@
 @charset "utf-8";
 /* ==========================================================================
    [미리보기 전용] 실서버에 올리지 마세요.
-   cart_preview.css 에 더해, 모바일 헤더/푸터와 공통 요소를 흉내 낸 파일입니다.
+   실서버 common.css / odr.css / pay.css 의 공통 부품(버튼, 체크박스, 수량)과
+   공통 헤더·푸터를 흉내 낸 파일입니다.
    실서버에 반영할 스타일은 cart_rwd_new.css 입니다.
+   버튼·수량 높이는 Figma 값(styleguide.md 12장)으로 흉내 냈습니다.
    ========================================================================== */
 
-/* 상품 이미지 모서리 : 실서버 기본이 사각이고, 라운드는 .wrap.std-round 설정을 따름 (cart_preview.css 맨 아래) */
+/* ---------- [공통 대체] reset ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;font-family:"Pretendard",sans-serif;color:#181a1d;font-size:14px;line-height:1.4;letter-spacing:-0.025em;-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+em,address{font-style:normal}
+b,strong{font-weight:600}
+h2,h3{font-weight:600}
+button{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+input{font:inherit;letter-spacing:inherit;color:inherit}
+img{vertical-align:top;border:0}
+[hidden]{display:none !important}
+.ir{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.accessibility a{position:absolute;left:-9999px}
+.accessibility a:focus{left:0;top:0;z-index:100;padding:8px;background:#fff}
 
-/* 공통 버튼 : 색 지정이 없으면 진회색 채움 */
-.btn.sd:not(.ln){background:#37393c;color:#fff}
+/* point color : 실서버는 data-point 테마. 이 시안(Figma)의 브랜드색 #1A55F9 로 흉내 */
+.wrap[data-point='p-color_0'] .sp-tx{color:#1a55f9}
+.wrap[data-point='p-color_0'] .sp-bg,
+.wrap[data-point='p-color_0'] .sp-bgc{background-color:#1a55f9;color:#fff}
 
-/* PC 헤더/푸터도 폭에 맞춰 줄어들게 (미리보기용. 실서버는 공통 헤더/푸터를 따름) */
+/* ---------- [공통 대체] 버튼 (Figma 높이) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 16px;border-radius:4px;background:#37393c;color:#fff;font-size:15px;font-weight:600;line-height:22px;text-align:center;white-space:nowrap}
+.btn.pg{height:54px;font-size:16px;line-height:24px}  /* Figma X Large 54 (실서버 56) */
+.btn.mg{height:48px;font-size:15px}                   /* Large 48 */
+.btn.sd{height:36px;padding:0 12px;font-size:14px;font-weight:500;line-height:20px} /* Regular 36 */
+.btn.xs{height:24px;padding:0 8px;font-size:12px;font-weight:400;border-radius:2px}
+.btn.ln{border:1px solid #dedee4;background:#fff;color:#181a1d}
+.btn.sp{border:0}
+.wrap[data-point='p-color_0'] .btn.sp{background:#1a55f9;color:#fff}
+.wrap[data-point='p-color_0'] .btn.ln.sp{border:1px solid #1a55f9;background:#fff;color:#1a55f9}
+.btn.xs.ln{border-color:#ecedf2}
+.wrap.std-round .btn{border-radius:10px}
+
+/* ---------- [공통 대체] 체크박스 chk sd (Figma 20) ---------- */
+.chk{position:relative;display:inline-flex}
+.chk input{position:absolute;left:0;top:0;width:20px;height:20px;margin:0;opacity:0}
+.chk label{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer}
+.chk label:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/chk-off.svg) no-repeat 50% 50%/12px}
+.wrap[data-point='p-color_0'] .chk input:checked + label:before{border-color:#1a55f9;background-color:#1a55f9;background-image:url(../img/chk-on.svg)}
+.chk input:disabled + label{cursor:default}
+.chk input:disabled + label:before{background-color:#f1f1f5}
+.chk input:focus-visible + label:before{outline:2px solid #181a1d;outline-offset:2px}
+
+/* ---------- [공통 대체] 수량 qty ---------- */
+.qty{display:inline-flex;vertical-align:top}
+.qty .input{order:2;flex:1;min-width:0;border:1px solid #dedee4;border-width:1px 0;border-radius:0;text-align:center;font-size:13px;font-weight:500;line-height:18px;outline:0}
+.qty .minus,.qty .plus{flex:none;border:1px solid #dedee4;background:#fff no-repeat 50% 50%/12px}
+.qty .minus{order:1;border-radius:4px 0 0 4px;background-image:url(../img/minus.svg)}
+.qty .plus{order:3;border-radius:0 4px 4px 0;background-image:url(../img/plus.svg)}
+
+/* ---------- [공통 대체] HEADER ---------- */
+.header{background:#fff}
+.head-wrap{width:1420px;margin:0 auto}
+.head-top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.head-top .logo img{width:156px;height:46px}
+.head-util{display:flex;gap:20px}
+.head-util a{position:relative;display:block;width:28px;height:28px}
+.head-util .cart b{position:absolute;top:-1px;right:-4px;min-width:18px;height:16px;padding:0 4px;border-radius:8px;font:500 10px/16px Roboto,sans-serif;text-align:center}
+.head-gnb{display:flex;align-items:center;height:54px;gap:28px;font-size:15px;color:#54565b}
+.head-gnb .btn-ctg{width:24px;height:24px}
+.gnb,.gnb-shop{display:flex;gap:28px}
+.gnb-shop{margin-left:auto}
+
+/* ---------- [공통 대체] FOOTER ---------- */
+.footer{border-top:1px solid #ecedf2;padding-bottom:120px}
+.footer-wrap{width:1420px;margin:0 auto}
+.foot-menu{display:flex;align-items:center;gap:24px;height:70px;font-weight:600}
+.foot-menu li + li:before{content:"";display:inline-block;width:1px;height:10px;margin-right:24px;background:rgba(24,26,29,.08);vertical-align:0}
+.foot-info{display:flex;justify-content:space-between;margin-top:16px}
+.foot-company .name{display:block;margin-bottom:20px;font-size:24px}
+.foot-company address p,.foot-company .copy{font-size:13px;color:#54565b}
+.foot-company address p + p,.foot-company .copy{margin-top:8px}
+.foot-company address span + span:before{content:"";display:inline-block;width:1px;height:10px;margin:0 12px;background:rgba(24,26,29,.08)}
+.btn-arrow{display:inline-flex;align-items:center;gap:2px;font-weight:600;color:#181a1d;line-height:1.3}
+.btn-arrow:after{content:"";width:12px;height:12px;background:url(../img/ico-arrow-12.svg) no-repeat}
+.foot-cs{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.cs-tel{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 4px;width:260px}
+.cs-tel dt{font-size:20px;font-weight:600}
+.cs-tel .num{font-size:24px;font-weight:500}
+.cs-tel .time{width:100%;margin-top:4px;font-size:13px;color:#74767c}
+.cs-btn{display:flex;gap:6px;margin-top:12px}
+.app{display:flex;align-items:center;gap:12px;margin-top:24px}
+.app p{display:flex;flex-direction:column;font-size:13px;color:#74767c}
+.app p b{font-size:15px;color:#181a1d}
+.app img{width:60px;height:60px;mix-blend-mode:multiply}
+.sns{display:flex;gap:16px;margin-top:24px}
+.sns a{position:relative;display:block;width:24px;height:24px}
+.sns a img{width:24px;height:24px}
+.sns .yt img + img{position:absolute;left:2px;top:5px;width:20.44px;height:14.3px}
+
+/* ---------- [실서버 흉내] .wrap 공통 설정 ---------- */
+.gdImg{position:relative;overflow:hidden}
+.gdImg .img{display:block;position:relative;width:100%;height:100%}
+.gdImg .img img{width:100%;height:100%;object-fit:cover}
+.wrap.std-dim .gdImg .img:after{content:'';display:block;position:absolute;z-index:2;inset:0;background:rgba(24,26,29,0.03)}
+
+/* ---------- 헤더·푸터 반응형 (미리보기용. 실서버는 공통 헤더/푸터를 따름) ---------- */
+.pc-only{display:block}
+.mo-only{display:none}
 @media (min-width:1024px){
 	.head-wrap,.footer-wrap{width:auto;max-width:1420px}
 }
@@ -21,13 +117,15 @@
 	.head-gnb,.gnb,.gnb-shop{gap:16px}
 	.head-gnb{font-size:14px;white-space:nowrap}
 }
-
 @media (max-width:1023px){
-	/* 모바일 헤더 */
+	.pc-only{display:none !important}
+	.mo-only{display:block}
+
+	/* 태블릿·모바일 헤더 (GNB_Sub) */
 	.mo-head{position:relative;height:48px;text-align:center}
-	.mo-head__tit{font-size:18px;line-height:50px;letter-spacing:-0.02em}
-	.mo-head a{position:absolute;top:10px;width:28px;height:28px}
-	.mo-head__back{left:16px}
+	.mo-head__tit{font-size:18px;font-weight:600;line-height:48px;letter-spacing:-0.025em}
+	.mo-head a{position:absolute;top:12px;width:24px;height:24px}
+	.mo-head__back{left:12px}
 	.mo-head__home{right:16px}
 
 	/* 모바일 푸터 */
@@ -45,10 +143,4 @@
 	.mo-foot__link b{color:#181a1d}
 	.mo-foot__sns{display:flex;gap:12px;margin-top:20px}
 	.mo-foot__copy{margin-top:20px;font-size:11px;letter-spacing:0}
-
-	/* 예시 상품 이미지 여백 (Figma 예시 이미지 전용) */
-	.gdsList .gdImg .img img{position:absolute;inset:0;margin:auto}
-	.gdsList-wrap > li:nth-child(1) .img img{width:62.79%;height:72%;top:0}
-	.gdsList-wrap > li:nth-child(2) .img img{width:80.71%;height:80.71%}
-	.gdsList-wrap > li:nth-child(3) .img img{width:59.73%;height:74.67%}
 }

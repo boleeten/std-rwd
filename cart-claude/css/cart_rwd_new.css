@@ -1,190 +1,285 @@
 @charset "utf-8";
 /* ==========================================================================
-   [신규] 장바구니 반응형 - 실서버 SCSS(odr / pay)에 추가할 스타일
-   1. 공통   2. PC   2-1. PC 줄어드는 구간(1024~1319px)   3. 모바일(1023px 이하)
-   이미지 경로는 실서버에서 /fo/images/odr/ 로 바꿔야 합니다.
+   [신규] 반응형 장바구니 (Figma: [반응형] 장바구니_주문서 / 장바구니_상품담겨있을때)
+   odr.scss 에 반영. 클래스 이름은 실서버 장바구니(odr-*, cart-*, pay-*, payBx)를 그대로 쓰고
+   값만 새 시안에 맞췄다. 새로 만든 클래스는 [신규] 로 표시.
+   화면 폭 : PC 1024 이상 / 태블릿 600~1023 / 모바일 599 이하
+   색 : 포인트색이 필요한 곳은 sp-tx, sp-bg 클래스(테마)를 쓴다.
    ========================================================================== */
 
-/* ---------- 1. 공통 : 기기별 노출 ---------- */
-.mo-only{display:none !important}
-
-/* ---------- 2. PC ---------- */
-/* 제목 옆에 진행단계 */
-.odr-head{justify-content:flex-start;gap:20px}
-
-/* 옵션 가격 하단 : 적용된 프로모션 이름 */
-.pay-opt__price .cpn{font-size:13px}
-
-/* 프로모션 코드 박스 (payBx 위) */
-.promoBx{border:1px solid #ecedf2;border-radius:4px;background:#fff;overflow:hidden}
-.promoBx-form{padding:20px 24px}
-.promoBx-tit{display:block;margin-bottom:12px;font-size:16px;font-weight:600;line-height:24px}
-.promoBx-inp{display:flex}
-.promoBx-inp .ptxt{flex:1;min-width:0}
-.promoBx-inp .btn{flex:none;height:42px;padding:0 12px;border-radius:4px}
-.promoBx-inp .btn em{font-size:15px;font-weight:500}
-.promoBx-inp .btn:disabled{color:#b1b3b8;background:#ecedf2}
-.promoBx-applied{display:flex;gap:8px;padding:12px 20px 12px 24px;background:#ecf1fc;font-size:14px;color:#54565b}
-.promoBx-applied p{flex:1}
-.promoBx-applied p b{display:block;margin-bottom:2px;font-weight:600;color:#181a1d}
-.promoBx-applied .del{flex:none;width:16px;height:16px;background:url(../img/ico-close-16-dark.svg) no-repeat}
-
-/* ---------- 2-1. PC 줄어드는 구간 : 왼쪽 본문만 줄고 오른쪽 결제금액(314px)은 유지 ---------- */
+/* ---------- 틀 (PC) : 왼쪽 목록 + 오른쪽 결제금액(420) ---------- */
+.root-odr .contents{padding-bottom:120px}
+.odr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:60px;align-items:start;max-width:1420px;margin:40px auto 0}
+.odr-cont{display:contents}
+.odr-head{grid-column:1 / -1;grid-row:1}
+.cart-bnr{display:none}
+.odr-base{grid-column:1;grid-row:2}
+.cart-noti{grid-column:1;grid-row:3;margin-top:48px}
+.odr-product{grid-column:1;grid-row:4;margin-top:48px}
+.odr-fixed{grid-column:2;grid-row:2 / 5;align-self:stretch}
+.odr-fixed-contain{position:sticky;top:20px}
+@media (min-width:1024px) and (max-width:1499px){
+	.odr-wrap{padding:0 40px;max-width:1500px}
+}
 @media (min-width:1024px) and (max-width:1319px){
-	.odr-wrap{width:auto;margin:40px 40px 0}
-	.odr-cont{flex:1 1 0;width:auto;min-width:0}
-
-	/* 옵션 한 줄 : 칸 비율대로 줄어듦 */
-	.pay-opt__info{flex:0 1 359px;width:auto;min-width:0}
-	.pay-opt__qty,.pay-opt__price,.pay-opt__quick{flex:0 1 157px;width:auto;min-width:104px}
-	.pay-opt__price{padding:0}
-	.pay-opt__del{flex:none;margin-left:auto}
-	.qty-tip,.pay-opt__price .cpn{white-space:nowrap}
-
-	/* 추천상품 : 4개가 같은 비율로 줄어듦 */
-	.gdsList-wrap > li{flex:1 1 0;width:auto;min-width:0}
-	/* 썸네일 비율은 실서버 .gdImg(1:1, std-rectangle 이면 3:4)를 따른다 */
-	.gdsList .gdInfo{padding-right:8px}
+	.odr-wrap{grid-template-columns:minmax(0,1fr) 340px;column-gap:40px}
 }
 
-/* ---------- 3. 모바일 ---------- */
+/* ---------- 제목과 단계 ---------- */
+.odr-head{display:flex;align-items:center;justify-content:space-between;height:47px;padding-top:8px;margin-bottom:24px}
+.odr-head__title h2{font-size:28px;line-height:40px;letter-spacing:-0.025em}
+.odr-head__process{display:flex;align-items:center;gap:4px}
+.odr-head__process dd{font-size:14px;line-height:20px;color:#b1b3b8}
+.odr-head__process dd + dd:before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;background:url(../img/step-arrow.svg) no-repeat;vertical-align:-3px}
+.odr-head__process dd[aria-current]{font-weight:600;color:#181a1d}
+
+/* ---------- 전체선택 ---------- */
+.cart-all{display:flex;align-items:center;justify-content:space-between;padding:23px 0 24px;border-top:1px solid #dedee4}
+.cart-all .chk label{font-size:15px;font-weight:600;line-height:22px}
+.cart-all__btn{display:flex;align-items:center;gap:8px}
+.cart-all__btn li + li:before{content:"";display:inline-block;width:1px;height:12px;margin-right:8px;background:#ecedf2;vertical-align:-1px}
+.cart-all__btn button{font-size:15px;line-height:22px;color:#74767c}
+
+/* ---------- 배송그룹 ---------- */
+.cart-group > li{padding-top:8px}
+.cart-group > li + li{margin-top:24px}
+.cart-group > li:after{content:"";display:block;height:12px;background:#f8f8fa}
+
+/* 상품 */
+.pay-gds{display:grid;grid-template-columns:126px minmax(0,1fr) auto;column-gap:20px;align-items:start}
+.pay-gds .gdImg{width:126px;height:126px;border-radius:4px;grid-row:1 / 3}
+.pay-gds .gdsTitle{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:24px}
+.pay-gds .gdsTitle-brd{font-weight:600}
+.pay-gds .day{margin-top:8px;font-size:15px;line-height:22px}
+.pay-gds .gds-cpn{margin-left:-4px}/* [신규] 쿠폰받기 : 아이콘 + 글자 */
+.pay-gds .gds-cpn:before{content:"";width:16px;height:16px;background:url(../img/coupon.svg) no-repeat}
+
+/* 옵션 */
+.pay-opt{position:relative;padding:24px 0}
+.pay-opt + .pay-opt{border-top:1px solid #ecedf2}
+.pay-opt__info{display:flex;align-items:flex-start;min-height:24px;padding-right:44px}
+.pay-opt__info .chk label{flex-wrap:wrap;gap:0;font-size:15px;line-height:22px}
+.pay-opt__info .chk label span + span:before{content:"";display:inline-block;width:1px;height:14px;margin:0 6px;background:#ecedf2;vertical-align:-2px}
+.pay-opt__info .chk label:before{margin-right:8px}
+.pay-opt__state{display:inline-block;padding:2px 6px;border-radius:2px;background:#37393c;color:#fff;font-size:13px;line-height:18px;margin-right:8px}/* [신규] 일시품절 표시 */
+.pay-opt.soldout .pay-opt__info .chk label span{color:#b1b3b8}
+.pay-opt__del{position:absolute;top:23px;right:0}
+.pay-opt__del button{display:block;width:24px;height:24px;background:url(../img/close-24.svg) no-repeat 50% 50%/24px}
+/* [신규] 예약·사은품 안내 */
+.pay-opt__etc{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-left:28px;font-size:15px;line-height:22px}
+.pay-opt__etc .rsv b{margin-right:8px;color:#7300e8}
+.pay-opt__etc .gift{display:flex;align-items:center;gap:10px}
+.pay-opt__etc .chip{flex:none;padding:3px 6px;border-radius:2px;background:#f8f8fa;color:#54565b;font-size:12px;font-weight:500;line-height:16px}
+.pay-opt__etc .img-bt{flex:none;width:20px;height:20px;margin-left:-6px;background:url(../img/image.svg) no-repeat}
+/* [신규] 수량 + 가격 */
+.pay-opt__row{display:flex;align-items:center;justify-content:space-between;gap:20px;height:46px;margin-top:16px;padding-left:28px}
+.qty.sm{width:104px;height:32px}/* [신규] 수량 32 */
+.qty.sm .minus,.qty.sm .plus{width:32px;height:32px}
+.pay-opt__price{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px}
+.pay-opt__price .txt{font-size:14px;line-height:20px}
+.pay-opt__price .gdsPrice-prc{display:flex;align-items:center;gap:1px}
+.pay-opt__price .gdsPrice-prc b{font-size:20px;line-height:28px}
+.pay-opt__price .gdsPrice-prc em{font-size:16px;line-height:24px}
+/* [신규] 버튼 묶음 */
+.pay-opt__btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-left:28px}
+.pay-opt__btns .btn{flex:1 1 0;min-width:0}
+.pay-opt__btns .btn.full{flex-basis:100%}
+
+/* 배송그룹 합계 */
+.pay-btm-cost{display:grid;grid-template-columns:minmax(0,1fr) 16px;grid-template-rows:23px;column-gap:4px;padding:27px 0 40px;border-top:1px solid #37393c}
+.pay-btm-cost > *{grid-column:1}
+.pay-btm-cost__head{display:contents}
+.pay-btm-cost__head .tit{grid-column:1;grid-row:1;align-self:center;font-size:16px;line-height:24px}
+.pay-btm-cost__head .prc{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:center;gap:1px;font-size:18px;line-height:26px}
+.pay-btm-cost__head .prc b{font-size:20px;line-height:28px}
+.pay-btm-cost__tog{grid-column:2;grid-row:1;align-self:center;width:16px;height:16px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/acc-down.svg) no-repeat 50% 50%/12px}
+.pay-btm-cost__tog[aria-expanded="true"]{background-image:url(../img/acc-up.svg)}
+.pay-btm-cost__free{margin-top:6px;font-size:15px;line-height:22px;color:#74767c;text-align:right}/* [신규] */
+.pay-btm-cost__more{justify-self:end;margin-top:8px;font-size:14px;line-height:20px;color:#37393c;text-decoration:underline;text-underline-position:from-font}/* [신규] */
+.pay-btm-cost__detail{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:12px;border-radius:4px;background:#f8f8fa;font-size:15px;line-height:22px}
+.pay-btm-cost__detail div{display:flex;justify-content:space-between;gap:16px}
+.pay-btm-cost__detail dt{color:#74767c}
+.pay-btm-cost__detail dd b{font-weight:400}
+
+/* ---------- 유의사항 ---------- */
+.ntcLst{display:flex;flex-direction:column;gap:4px}
+.ntcLst span{position:relative;padding-left:12px;font-size:14px;line-height:20px;color:#54565b}
+.ntcLst span:before{content:"";position:absolute;left:0;top:0;width:10px;height:20px;background:url(../img/dot-pc.svg) no-repeat}
+
+/* ---------- 추천상품 ---------- */
+.odr-product h3{margin-bottom:20px;font-size:20px;line-height:28px;letter-spacing:-0.025em}
+.odr-product .gdsList-wrap > li{position:relative}
+.odr-product .gdsList-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.odr-product .gdImg{aspect-ratio:1 / 1;border-radius:4px}
+.odr-product .sp-wish{position:absolute;z-index:3;top:12px;right:12px;width:28px;height:28px;background:url(../img/heart.svg) no-repeat}
+.odr-product .gdInfo{margin-top:16px;padding-right:24px}
+.odr-product .gdInfo > a{display:flex;flex-direction:column}
+.odr-product .gdsTitle{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px}
+.odr-product .gdsTitle-brd{font-weight:500}
+.odr-product .gdsTitle-title{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#54565b}
+.odr-product .gdsPrice{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:8px}
+.odr-product .gdsPrice-rm{font-size:16px;font-weight:600;line-height:24px}
+.odr-product .gdsPrice-rm b{font-weight:600}
+.odr-product .gdsPrice-prc{display:flex;align-items:center;gap:1px}
+.odr-product .gdsPrice-prc b{font-size:16px;line-height:24px}
+.odr-product .gdsPrice-prc em:not(.ir){font-size:14px;line-height:20px}
+.odr-product .gdsPrice-ori{font-size:14px;line-height:20px;color:#74767c;text-decoration:line-through}
+.odr-product .gdsPrice-ori b{font-weight:400}
+.odr-product .gdsTags{display:flex;gap:4px;margin-top:12px}
+.odr-product .gdsTags em{padding:2px 4px;border:1px solid #dedee4;border-radius:2px;background:#fff;color:#54565b;font-size:11px;font-weight:500;line-height:14px}
+.odr-product .gdsEtc{margin-top:8px}
+.odr-product .gdsEtc-st{display:flex;align-items:center;gap:2px;font-size:12px;line-height:16px;color:#74767c}
+.odr-product .gdsEtc-st:before{content:"";width:12px;height:12px;margin-right:2px;background:url(../img/star.svg) no-repeat}
+
+/* ---------- 결제금액 (PC) ---------- */
+.payBx{padding:32px 24px 28px;border:1px solid #37393c;background:#fff}
+.payBx .mo-txt{display:none}
+.payBx-price{display:flex;flex-direction:column;gap:10px}
+.payBx-price dt{margin-bottom:10px;font-size:20px;font-weight:600;line-height:1.3}
+.payBx-price dd{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;line-height:22px}
+.payBx-price .prc{display:flex;align-items:center;gap:1px;white-space:nowrap}
+.payBx-price .prc b{font-size:16px;font-weight:400;line-height:24px}
+.payBx-price .prc.rd{color:#ef4646}
+.payBx-price dd.total{margin-top:10px;padding-top:20px;border-top:1px solid #ecedf2;font-size:18px;font-weight:600;line-height:26px}
+.payBx-price dd.total .prc b{font-size:20px;font-weight:600;line-height:28px}
+.payBx-price dd.save{margin-top:-6px}
+.payBx-btns{display:flex;flex-direction:column;gap:8px;margin-top:32px}
+.payBx-btns .btn{width:100%}
+.payBx-float{display:none}
+
+/* ==========================================================================
+   태블릿·모바일 (1023 이하) : 한 줄, 결제금액은 목록 아래
+   ========================================================================== */
 @media (max-width:1023px){
-	.mo-only{display:revert !important}
-	.pc-only{display:none !important}
-
-	/* 틀 : PC 2단 -> 1단, 순서 [목록 > 결제금액 > 유의사항 > 추천상품] */
-	.root-odr .contents{padding-bottom:60px}
-	.odr-wrap{flex-direction:column;align-items:stretch;gap:0;width:100%;margin:0}
-	.odr-cont,.odr-base{display:contents}
+	.root-odr .contents{padding-bottom:0}
+	.odr-wrap{display:flex;flex-direction:column;align-items:stretch;max-width:none;margin:0}
 	.odr-head{display:none}
-	.odr-fixed{order:1;position:static;width:auto}
-	.odr-fixed-contain{display:block}
-	.cart-noti{order:2}
-	.odr-product{order:3;min-width:0}
+	.cart-bnr{order:1}
+	.odr-base{order:2}
+	.odr-fixed{order:3;border-top:6px solid #f8f8fa}
+	.cart-noti{order:4;margin-top:0;padding:32px 16px;border-top:6px solid #f8f8fa}
+	.odr-product{order:5;margin-top:0;padding:32px 0 60px;border-top:6px solid #f8f8fa}
+	.odr-fixed-contain{position:static}
 
-	/* 배송구분 탭 */
-	.cart-tabs.mo-only{display:flex !important}
-	.cart-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;height:54px;border-bottom:1px solid rgba(24,26,29,.05);font-size:15px;color:#74767c} /* 높이 Figma 밑줄 탭 54 (2026-12-16 결정) */
-	.cart-tabs button em{font-size:14px}
-	.cart-tabs button[aria-selected="true"]{border-bottom:2px solid #181a1d;font-weight:600;color:#181a1d}
+	.cart-all{padding:24px 16px;border-top:0}
+	.cart-group > li{padding:20px 16px 0}
+	.cart-group > li + li{margin-top:0}
+	.cart-group > li:after{height:6px;margin:0 -16px}
 
-	/* 띠배너 */
-	.cart-bnr a{position:relative;display:block;height:90px;background:#d4beec;overflow:hidden}
-	.cart-bnr img{position:absolute;left:50%;top:-11px;width:291px;height:auto;margin-left:-102px}
-	.cart-bnr__txt{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:12px;line-height:16px;color:#fff}
-	.cart-bnr__txt b{display:block;margin-bottom:2px;font-size:16px;font-weight:400;line-height:24px}
+	/* 결제금액 : 목록 아래 */
+	.payBx{padding:32px 16px 28px;border:0}
+	.payBx .pc-txt{display:none}
+	.payBx .mo-txt{display:inline}
+	.payBx-price dt{margin-bottom:6px;font-size:18px;line-height:26px}
+	.payBx-price dt em{font-size:15px;font-weight:400;color:#74767c}
+	.payBx-price dd.total{font-size:16px;line-height:24px}
+	.payBx-btns{flex-direction:row-reverse;margin-top:24px}
+	.payBx-btns .btn{flex:1 1 0;height:48px;font-size:15px;line-height:22px}/* Figma : 이 폭에서 Large 48 */
 
-	/* 전체선택 */
-	.cart-all{padding:18px 16px;border-bottom:0;background:#f8f8fa}
-	.cart-all label em{font-style:normal}
+	.odr-product h3{margin:0 16px 20px}
+	.odr-product .gdsList{padding:0 16px}
+}
 
-	/* 목록 */
-	.cart-group{margin-top:0}
-	.cart-group > li{gap:0}
-	.cart-item{gap:24px;padding:20px 16px 24px}
-	.cart-item + .cart-item{border-top:1px solid rgba(24,26,29,.05)}
+/* ==========================================================================
+   모바일 (599 이하)
+   ========================================================================== */
+@media (max-width:599px){
+	/* [신규] 띠배너 */
+	.cart-bnr{display:block}
+	.cart-bnr a{position:relative;display:block;height:90px;overflow:hidden;background:#d4beec}
+	.cart-bnr img{position:absolute;right:0;top:-11px;height:116px}
+	.cart-bnr__txt{position:absolute;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:16px;color:#fff}
+	.cart-bnr__txt b{font-size:16px;font-weight:500;line-height:24px}
 
-	/* 상품정보 */
-	.pay-gds{gap:14px}
-	.pay-gds .gdImg{width:80px}
-	.pay-gds .gdInfo{flex:1;min-width:0;justify-content:space-between;gap:4px;font-size:13px;line-height:18px}
-	.pay-gds .gdsTitle{padding-right:16px}
-	.pay-gds .gdsTitle-title{color:#54565b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-	.pay-gds .day{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
-	.gds-cpn{height:32px;padding:0 8px;border-radius:2px;gap:2px;font-size:12px}
-	.gds-cpn:after{content:"";width:12px;height:12px;background:url(../img/mo-coupon.svg) no-repeat}
+	.cart-all{padding:16px}
+	.cart-all .chk label{font-size:14px;line-height:20px}
+	.cart-all .chk label:before{margin-top:0}
+	.cart-all__btn button{font-size:14px;line-height:20px}
 
-	/* 옵션 : 옵션명 > 상세 > 수량/가격 > 버튼(삭제, 옵션변경, 바로구매) */
-	.pay-opt{flex-wrap:wrap;align-items:flex-start;gap:16px 6px;padding-left:28px}
-	.pay-opt + .pay-opt{position:relative;padding-top:44px;margin-top:-24px}
-	.pay-opt + .pay-opt:before{content:"";position:absolute;left:0;right:0;top:19px;border-top:1px solid rgba(24,26,29,.05)}
-	.pay-opt__info{display:contents}
-	.pay-opt__info .chk{order:1;width:calc(100% + 28px);margin-left:-28px}
-	.pay-opt__info .chk label{color:#181a1d}
-	.pay-opt__info .chk label span + span:before{content:"";display:inline-block;width:1px;height:14px;margin:0 6px;background:#ecedf2;vertical-align:-2px}
+	/* 상품 */
+	.cart-group > li{padding-top:20px}
+	.pay-gds{grid-template-columns:88px minmax(0,1fr);column-gap:12px}
+	.pay-gds .gdImg{width:88px;height:88px}
+	.pay-gds .gdInfo{padding-right:16px}
+	.pay-gds .gdsTitle{font-size:14px;line-height:20px}
+	.pay-gds .day{font-size:14px;line-height:20px}
+	.pay-gds .gds-cpn{grid-column:2;justify-self:start;height:32px;margin:8px 0 0;font-size:13px;line-height:18px}/* Figma Small 32 */
+	.pay-gds .gds-cpn:before{display:none}
 
-	.opt-etc{order:2;width:100%;margin-top:0;font-size:13px;line-height:18px}
-	.opt-etc__gift{display:block;line-height:19px}
-	.opt-etc__gift em{margin-right:6px;padding:1px 4px;font-size:11px;line-height:14px;vertical-align:top;color:#74767c}
-	.opt-etc__gift .img-bt{width:20px;height:20px;margin-left:6px;background:url(../img/mo-photo.svg) no-repeat;vertical-align:top}
-	.opt-etc__stock{display:flex;align-items:center;gap:2px;font-size:12px;line-height:16px;color:#ed1c24}
-	.opt-etc__stock:before{content:"";width:16px;height:16px;background:url(../img/mo-notice.svg) no-repeat}
-	.opt-etc__txt{color:#181a1d}
+	/* 옵션 */
+	.pay-opt{padding:24px 0}
+	.pay-gds + .pay-opt{padding-top:16px}
+	.cart-item .pay-opt:last-child{padding-bottom:20px}
+	.pay-opt__info{padding-right:36px}
+	.pay-opt__info .chk label{font-size:14px;line-height:20px}
+	.pay-opt__info .chk label:before{border-radius:2px}
+	.pay-opt__del{top:25px}
+	.pay-gds + .pay-opt .pay-opt__del{top:17px}
+	.pay-opt__del button{width:20px;height:20px;background-image:url(../img/close-20.svg);background-size:20px}
+	.pay-opt__etc{margin-top:16px;font-size:13px;line-height:18px}
+	.pay-opt__etc .gift{gap:8px}
+	.pay-opt__etc .gift > span{min-width:0}
+	.pay-opt__etc .img-bt{margin-left:-4px}
+	.pay-opt__row{gap:8px;height:32px}
+	.pay-opt__price .txt{font-size:12px;line-height:16px}
+	.pay-opt__price .gdsPrice-prc b{font-size:15px;line-height:22px}
+	.pay-opt__price .gdsPrice-prc em{font-size:14px;line-height:20px}
+	.pay-opt__btns{gap:6px}
+	.pay-opt__btns .btn{height:36px;padding:0 12px;font-size:14px;font-weight:500;line-height:20px}/* Figma : 이 폭에서 Regular 36 */
 
-	.pay-opt__qty{order:3;width:auto;align-items:flex-start}
-	.pay-opt__price{order:3;flex:1 1 calc(100% - 126px);flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:0 4px;width:auto;min-height:28px;padding:0}
-	.pay-opt__price .txt{font-size:12px}
-	.pay-opt__price .gdsPrice-prc{font-size:13px}
-
-	.pay-opt__del{order:4}
-	.pay-opt .opt-btn{order:5}
-	.pay-opt__quick,.pay-opt__alim{order:6}
-	.pay-opt__rcm{order:7;width:100%;margin-top:-9px}
-	.pay-opt__del,.pay-opt .opt-btn,.pay-opt__quick,.pay-opt__alim{flex:1 1 30%;width:auto;white-space:nowrap}
-	.pay-opt__del button,.opt-btn button{width:100%;height:36px;border:1px solid #dedee4;border-radius:4px;background:#fff;font-size:13px;font-weight:500;line-height:1.4;color:#181a1d}
-	.pay-opt__quick .btn,.pay-opt__alim .btn,.pay-opt__rcm .btn{width:100%;font-weight:500}
-
-	/* 품절 옵션 */
-	.pay-opt.soldout .chk label,.pay-opt__state{color:#b1b3b8}
-	.pay-opt__state{order:3;width:100%;font-size:15px;font-weight:600;line-height:22px}
-
-	/* 묶음 합계 */
-	.pay-btm-cost{padding:24px 16px;border-top:1px solid rgba(24,26,29,.08);border-radius:0;background:#fff}
-	.pay-btm-cost .row{flex-direction:column;align-items:stretch;gap:0}
-	.pay-btm-cost .row i{display:none}
-	.pay-btm-cost .row span{display:flex;align-items:center;gap:1px;padding:3px 12px;background:#f8f8fa;font-size:12px;line-height:20px}
-	.pay-btm-cost .row span:first-child{padding-top:12px;border-radius:4px 4px 0 0;}
-	.pay-btm-cost .row span:nth-last-of-type(2){padding-bottom:12px;border-radius:0 0 4px 4px}
-	.pay-btm-cost .row span b{margin-left:auto;font-size:14px}
-	.pay-btm-cost .row span em{font-size:13px;color:#74767c}
-	.pay-btm-cost .row .total{order:-1;height:23px;margin-bottom:16px;padding:0;background:none;font-size:13px}
-	.pay-btm-cost .row .total em{font-size:14px;font-weight:600;color:#181a1d}
-	.pay-btm-cost .row .total strong{margin:0 0 0 auto;font-size:16px}
+	/* 배송그룹 합계 */
+	.pay-btm-cost{padding:24px 0}
+	.pay-btm-cost__head .tit{font-size:15px;line-height:22px}
+	.pay-btm-cost__head .prc{font-size:14px;line-height:20px;font-weight:400}
+	.pay-btm-cost__head .prc b{font-size:15px;line-height:22px}
+	.pay-btm-cost__free{margin-top:2px;font-size:13px;line-height:18px}
+	.pay-btm-cost__more{font-size:13px;line-height:18px}
+	.pay-btm-cost__detail dt{color:#54565b}
+	.pay-btm-cost__detail dd{font-size:14px;line-height:20px}
 
 	/* 결제금액 */
-	.payBx{padding:20px 16px 0;border:0;border-top:6px solid #f8f8fa;border-radius:0}
-	.payBx-price dt{margin-bottom:16px;font-size:16px;line-height:24px}
-	.payBx-price dt span{margin-left:-2px;font-size:14px;font-weight:400;color:#74767c}
-	.payBx-price dd{line-height:20px}
-	.payBx-price dd + dd{margin-top:8px}
+	.payBx{padding:20px 16px}
+	.payBx-price{gap:8px}
+	.payBx-price dt{margin-bottom:8px;font-size:16px;line-height:24px}
+	.payBx-price dt em{font-size:14px;line-height:20px}
 	.payBx-price dd .tit{color:#54565b}
-	.payBx-price dd.total{margin-top:41px}
-	.payBx-price dd.total:before{top:-17px;border-top-color:rgba(24,26,29,.05)}
+	.payBx-price .prc{font-size:14px;line-height:1.3}
+	.payBx-price .prc b{font-size:14px;line-height:1.3}
+	.payBx-price dd.total{margin-top:16px;padding-top:24px;font-size:15px;line-height:22px}
 	.payBx-price dd.total .tit{color:#181a1d}
 	.payBx-price dd.total .prc{font-size:15px;font-weight:600}
-	.payBx-price dd.save{margin-top:8px}
-	.payBx-price dd.save .tit{color:#74767c}
-	.payBx-btns{flex-direction:row-reverse;margin-top:24px}
-	.payBx-btns .btn{flex:1;width:auto;height:54px} /* Figma X Large 54 (2026-12-16 결정) */
+	.payBx-price dd.total .prc b{font-size:20px;line-height:28px}
+	.payBx-price dd.save{margin-top:-2px}
 
 	/* 유의사항 */
-	.cart-noti{margin-top:0;padding:40px 16px;border-bottom:6px solid #f8f8fa}
-	.cart-noti__tit{font-size:14px;line-height:17px}
-	.cart-noti__tit.mo-only{display:block !important;margin-bottom:10px}
-	.ntcLst span{padding-left:6px;font-size:13px;line-height:18px}
-	.ntcLst span.mo-only{display:block !important}
-	.ntcLst span + span{margin-top:6px}
-	.ntcLst span.pc-only + span{margin-top:0}
-	.ntcLst span:before{width:2px;height:16px;background-image:url(../img/mo-dot.svg)}
+	.ntcLst{gap:6px}
+	.ntcLst span{padding-left:6px}
+	.ntcLst span:before{width:2px;background-image:url(../img/dot-mo.svg)}
 
-	/* 추천상품 : 가로 스크롤 */
-	.odr-product{padding-top:32px}
-	.odr-product h3{margin-bottom:16px;padding:0 16px;font-size:16px;line-height:24px}
-	.gdsList-wrap{position:relative;gap:7px;padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-	.gdsList-wrap::-webkit-scrollbar{display:none}
-	.gdsList-wrap > li{flex:none;width:150px;gap:14px}
-	.gdsList .gdImg{width:150px}
-	.sp-wish{top:4px;right:4px;width:28px;height:28px;background-image:url(../img/mo-heart.svg)}
-	.gdsList .gdInfo{padding-right:16px}
-	.gdsList .gdsTitle{font-size:13px;line-height:18px}
-	.gdsList .gdsTitle-title{margin-bottom:6px}
-	.gdsList .gdsTitle-title.mo-only{display:-webkit-box !important}
-	.gdsList .gdsPrice{gap:0 4px;margin-bottom:6px;line-height:20px}
-	.gdsList .gdsPrice-rm,.gdsList .gdsPrice-prc b{font-size:14px}
-	.gdsList .gdsPrice-prc{gap:1px;font-size:12px}
-	.gdsList .gdsPrice-ori{width:100%;line-height:16px}
-	.gdsList .gdsPrice-ori b{font-size:12px}
-	.gdsTags{margin-bottom:6px}
-	.gdsTags em{height:18px;font-size:10px;line-height:12px;color:#74767c}
-	.gdsEtc-st{line-height:16px}
+	/* 추천상품 : 가로로 넘김 (실서버는 swiper data-slider) */
+	.odr-product{padding-bottom:60px}
+	.odr-product h3{margin-bottom:16px;font-size:16px;line-height:24px}
+	.odr-product .gdsList{position:relative;padding:0;overflow-x:auto;scrollbar-width:none;scroll-padding:0 16px}
+	.odr-product .gdsList::-webkit-scrollbar{display:none}
+	.odr-product .gdsList-wrap{display:flex;gap:7px;width:max-content;padding:0 16px}
+	.odr-product .gdsList-wrap > li{width:150px}
+	.odr-product .gdInfo{padding-right:24px}
+	.odr-product .gdsTitle{font-size:13px;line-height:18px}
+	.odr-product .gdsTitle-title{-webkit-line-clamp:1}
+	.odr-product .gdsPrice{gap:0 4px;margin-top:6px}
+	.odr-product .gdsPrice-rm,.odr-product .gdsPrice-prc b{font-size:14px;line-height:20px}
+	.odr-product .gdsPrice-prc em:not(.ir),.odr-product .gdsPrice-ori{font-size:12px;line-height:16px}
+	.odr-product .gdsTags{margin-top:8px}
+	.odr-product .gdsEtc{margin-top:6px}
+
+	/* [신규] 하단 고정 결제바 */
+	.payBx-float{display:block;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:12px 12px 10px;background:#fff;box-shadow:0 -3px 2px rgba(0,0,0,.02);transition:transform .2s}
+	.payBx-float[aria-hidden="true"]{transform:translateY(100%);visibility:hidden}
+	.payBx-float__info{display:flex;align-items:flex-end;justify-content:space-between}
+	.payBx-float__info .cnt{font-size:14px;line-height:20px;color:#74767c}
+	.payBx-float__info .cnt b{font-weight:400;color:#181a1d}
+	.payBx-float__info .prc{display:flex;align-items:center;gap:1px;font-size:15px;font-weight:600;line-height:22px}
+	.payBx-float__info .prc b{font-size:20px;line-height:28px}
+	.payBx-float__btns{display:flex;gap:8px;margin-top:12px}
+	.payBx-float__btns .btn{flex:1 1 0}
 }
