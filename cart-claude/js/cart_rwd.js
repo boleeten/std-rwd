@@ -38,7 +38,7 @@ $(function () {
 		$('#' + $(this).attr('aria-controls')).prop('hidden', !open);
 	});
 
-	// [신규] 모바일 하단 고정 결제바 : 결제금액 버튼이 화면에 보이거나 그보다 아래로 내려가면 숨김
+	// [신규] 태블릿·모바일 하단 고정 결제바 : 결제금액 버튼이 화면에 보이거나 그보다 아래로 내려가면 숨김
 	var $float = $('.payBx-float'), btns = document.querySelector('.payBx-btns');
 	if ($float.length && btns && 'IntersectionObserver' in window) {
 		new IntersectionObserver(function (en) {

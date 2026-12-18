@@ -178,6 +178,17 @@
 
 	.odr-product h3{margin:0 16px 20px}
 	.odr-product .gdsList{padding:0 16px}
+
+	/* [신규] 하단 고정 결제바 (태블릿·모바일) : 결제금액 버튼이 화면에 보이면 숨김 */
+	.payBx-float{display:block;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:12px 12px 10px;background:#fff;box-shadow:0 -3px 2px rgba(0,0,0,.02);transition:transform .2s}
+	.payBx-float[aria-hidden="true"]{transform:translateY(100%);visibility:hidden}
+	.payBx-float__info{display:flex;align-items:flex-end;justify-content:space-between}
+	.payBx-float__info .cnt{font-size:14px;line-height:20px;color:#74767c}
+	.payBx-float__info .cnt b{font-weight:400;color:#181a1d}
+	.payBx-float__info .prc{display:flex;align-items:center;gap:1px;font-size:15px;font-weight:600;line-height:22px}
+	.payBx-float__info .prc b{font-size:20px;line-height:28px}
+	.payBx-float__btns{display:flex;gap:8px;margin-top:12px}
+	.payBx-float__btns .btn{flex:1 1 0}
 }
 
 /* ==========================================================================
@@ -271,15 +282,4 @@
 	.odr-product .gdsPrice-prc em:not(.ir),.odr-product .gdsPrice-ori{font-size:12px;line-height:16px}
 	.odr-product .gdsTags{margin-top:8px}
 	.odr-product .gdsEtc{margin-top:6px}
-
-	/* [신규] 하단 고정 결제바 */
-	.payBx-float{display:block;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:12px 12px 10px;background:#fff;box-shadow:0 -3px 2px rgba(0,0,0,.02);transition:transform .2s}
-	.payBx-float[aria-hidden="true"]{transform:translateY(100%);visibility:hidden}
-	.payBx-float__info{display:flex;align-items:flex-end;justify-content:space-between}
-	.payBx-float__info .cnt{font-size:14px;line-height:20px;color:#74767c}
-	.payBx-float__info .cnt b{font-weight:400;color:#181a1d}
-	.payBx-float__info .prc{display:flex;align-items:center;gap:1px;font-size:15px;font-weight:600;line-height:22px}
-	.payBx-float__info .prc b{font-size:20px;line-height:28px}
-	.payBx-float__btns{display:flex;gap:8px;margin-top:12px}
-	.payBx-float__btns .btn{flex:1 1 0}
 }
