@@ -131,6 +131,7 @@ async function handle(req) {
 
     let html = await readFile(HTML_PATH, baseSha);
     let css = await readFile(CSS_PATH, baseSha);
+    const origHtml = html, origCss = css;
     const today = new Date().toISOString().slice(0, 10);
     const lines = [];
 
@@ -141,6 +142,8 @@ async function handle(req) {
       }
       for (const r of step.requests || []) lines.push(`- ${norm(r.element).slice(0, 80)}: ${norm(r.text).slice(0, 200)}`);
     }
+
+    if (html === origHtml && css === origCss) return json({ error: "바뀐 내용이 없어 저장하지 않았습니다." }, 400, h);
 
     const tree = await gh("POST", "/git/trees", {
       base_tree: baseCommit.tree.sha,

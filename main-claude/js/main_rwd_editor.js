@@ -404,7 +404,9 @@
 			if (!a) return;
 			var before = a.target, src = srcOf(before), loc = locOf(before);
 			var nodes = toNodes(res.html);
+			var shown = before;                                  // 결과 창에 이름을 보여 줄 요소 (화면에 붙어 있는 것)
 			if (nodes.length && norm(res.html) !== norm((src || before).outerHTML)) {
+				shown = nodes.filter(function (n) { return n.nodeType === 1; })[0] || before;
 				var it = { liveBefore: before, liveAfter: nodes, loc: loc, after: serialize(nodes) };
 				if (src) {
 					it.beforeText = norm(src.textContent);
@@ -417,18 +419,23 @@
 				before.replaceWith.apply(before, nodes);
 				step.items.push(it);
 			}
-			if (res.css) step.css += '/* ' + norm(elName(nodes.filter(function (n) { return n.nodeType === 1; })[0] || before)) + ' : ' + norm(a.text).slice(0, 60) + ' */\n' + res.css.trim() + '\n';
+			if (res.css) step.css += '/* ' + norm(elName(shown)) + ' : ' + norm(a.text).slice(0, 60) + ' */\n' + res.css.trim() + '\n';
 			step.requests.push({ element: (list[res.no - 1] || {}).element || '', text: a.text });
-			rows += '<li><span class="ced-no">' + res.no + '</span><div><b>' + esc(elName(nodes.filter(function (n) { return n.nodeType === 1; })[0] || before)) + '</b><span>' + esc(res.note) + '</span></div></li>';
+			rows += '<li><span class="ced-no">' + res.no + '</span><div><b>' + esc(elName(shown)) + '</b><span>' + esc(res.note) + '</span></div></li>';
 		});
 		if (step.css) {
 			step.style = el('style', 'ced-applied');
 			step.style.textContent = fixUrls(step.css);
 			doc.head.appendChild(step.style);
 		}
-		undoStack.push(step);
+		var changed = step.items.length || step.css.trim();
+		if (changed) undoStack.push(step);
 		st.anns.slice().forEach(remove);                    // 보낸 번호는 정리
 		placeAll(); refreshBar();
+		if (!changed) {                                      // Claude가 그대로 돌려준 경우 : 저장할 것이 없다
+			showMsg('바뀐 것이 없습니다', '<p class="ced-sheet__note">Claude가 이 요청은 바꾸지 않았습니다. 아래 이유를 확인해 주세요.</p><ol>' + rows + '</ol>');
+			return;
+		}
 		showMsg('Claude가 바꿨습니다', '<p class="ced-sheet__note">미리보기에만 적용된 상태입니다. 마음에 들면 저장을 눌러 GitHub 파일에 반영하세요.</p><ol>' + rows + '</ol>' +
 			(step.unsaveable ? '<p class="ced-sheet__msg is-error">' + step.unsaveable + '개는 파일에서 위치를 찾지 못해 저장할 수 없습니다.</p>' : ''),
 			'<button type="button" class="ced-sheet__undo">되돌리기</button><button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__save is-primary">저장</button>');
