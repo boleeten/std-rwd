@@ -51,6 +51,10 @@
 .ced-bar .ced-send{margin:0 2px;padding:0 10px;white-space:nowrap;background:#ecedf2;font-size:14px;font-weight:600;letter-spacing:-0.02em}
 .ced-bar .ced-send:hover{background:#dedee4}
 .ced-bar .ced-send:disabled{background:#f8f8fa;color:#b1b3b8;cursor:default}
+.ced-bar .ced-save{margin:0 2px;padding:0 10px;background:#181a1d;color:#fff;font-size:14px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+.ced-bar .ced-save:hover{background:#54565b}
+.ced-bar .ced-save[hidden]{display:none}
+.ced-sheet__msg a{color:#486af4;text-decoration:underline}
 .ced-bar .ced-sep{width:1px;height:20px;margin:0 2px;background:#ecedf2}
 
 /* 도구 막대를 닫은 뒤 다시 여는 버튼 */

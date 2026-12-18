@@ -3,7 +3,8 @@
    - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 번호를 붙이고 바꿀 내용을 적는다
    - 지우기 : 고른 요소를 목록에서 뺀다
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
-   - API 키는 이 파일에 없다. 서버 Secrets 에만 있다
+   - 저장 : 적용한 수정을 GitHub 저장소의 main_rwd.html, main_rwd_new.css 에 커밋한다 (/server/api/save.js)
+   - API 키·GitHub 토큰은 이 파일에 없다. Vercel 환경 변수에만 있다
    ========================================================================== */
 (function () {
 	'use strict';
@@ -45,6 +46,7 @@
 		'<button type="button" class="ced-tool ced-select" aria-label="요소 고르기" aria-pressed="true">' + ICON.select + '</button>' +
 		'<button type="button" class="ced-tool ced-del" aria-label="고른 요소 빼기" disabled>' + ICON.del + '</button>' +
 		'<button type="button" class="ced-send" disabled>보내기</button>' +
+		'<button type="button" class="ced-save" hidden>저장</button>' +
 		'<button type="button" class="ced-tool ced-close" aria-label="수정 도구 닫기">' + ICON.close + '</button>';
 
 	var openBtn = el('button', 'ced-open', ICON.select + '<span>Claude로 수정</span>');
@@ -56,7 +58,7 @@
 	doc.body.appendChild(layer); doc.body.appendChild(bar);
 	doc.body.appendChild(openBtn); doc.body.appendChild(sheet);
 
-	var btnDel = bar.querySelector('.ced-del'), btnSend = bar.querySelector('.ced-send');
+	var btnDel = bar.querySelector('.ced-del'), btnSend = bar.querySelector('.ced-send'), btnSave = bar.querySelector('.ced-save');
 
 	/* ---------- 요소 정보 ---------- */
 	function rectOf(node) {
@@ -193,6 +195,9 @@
 	function refreshBar() {
 		btnDel.disabled = !st.active;
 		btnSend.disabled = !st.anns.length;
+		var n = typeof unsaved === 'function' ? unsaved().length : 0;
+		btnSave.hidden = !n;
+		btnSave.textContent = '저장' + (n > 1 ? ' ' + n : '');
 	}
 
 	/* ---------- 열고 닫기 ---------- */
@@ -209,6 +214,7 @@
 		var b = e.target.closest('button'); if (!b) return;
 		if (b === btnDel && st.active) remove(st.active);
 		else if (b === btnSend) openSheet();
+		else if (b === btnSave) openSave();
 		else if (b.classList.contains('ced-close')) setOn(false);
 	});
 	openBtn.addEventListener('click', function () { setOn(true); });
@@ -245,21 +251,49 @@
 	});
 
 	/* ---------- 보내기 : 보낼 내용 ---------- */
-	// 중간 서버 주소 (Vercel Function, 코드는 /server). API 키는 서버에만 있고 이 파일에는 없다
+	// 중간 서버 주소 (Vercel Function, 코드는 /server). API 키·GitHub 토큰은 서버에만 있고 이 파일에는 없다
 	var ENDPOINT = 'https://std-rwd-claude-edit.vercel.app/api/claude-edit';
+	var SAVE_URL = ENDPOINT.replace(/claude-edit$/, 'save');
 	var PASS_KEY = 'ced-pass';
-	var undoStack = [];          // 되돌리기용 : 보낼 때마다 [{ before: 원래 요소, after: [새 요소들], style: 추가 CSS }]
+	// 보낼 때마다 한 묶음(step) : { items: [{ live 전·후, src 전·후, loc, beforeText, after }], css, style, requests, saved }
+	var undoStack = [];
+
+	/* 파일 원본 : 미리보기 스크립트가 붙인 클래스·움직임 값이 섞이지 않게, Claude에게는 파일 원본 HTML을 보내고 그대로 저장한다 */
+	var srcDoc = null;
+	fetch(location.href, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (text) {
+		srcDoc = new DOMParser().parseFromString(text, 'text/html');
+	}).catch(function () {});
+
+	function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+	// 코너(data-anchor)에서 몇 번째 자식을 따라 내려가는 경로 : 화면과 파일에서 같은 요소를 찾는 데 쓴다
+	function locOf(n) {
+		var c = n.closest(CORNER), steps = [];
+		for (var e = n; e && e !== c; e = e.parentElement) {
+			steps.unshift({ tag: e.tagName.toLowerCase(), i: [].indexOf.call(e.parentElement.children, e) + 1 });
+		}
+		return { anchor: c.getAttribute('data-anchor'), steps: steps };
+	}
+	function srcOf(n) {
+		if (!srcDoc) return null;
+		var loc = locOf(n);
+		var e = srcDoc.querySelector('[data-anchor="' + loc.anchor + '"]');
+		for (var i = 0; e && i < loc.steps.length; i++) {
+			var k = e.children[loc.steps[i].i - 1];
+			e = k && k.tagName.toLowerCase() === loc.steps[i].tag ? k : null;
+		}
+		return e && norm(e.textContent) === norm(n.textContent) ? e : null;
+	}
 
 	function requests() {
 		return st.anns.map(function (a, i) {
-			var c = a.target.closest(CORNER);
+			var c = a.target.closest(CORNER), src = srcOf(a.target);
 			return {
 				no: i + 1,
 				corner: c.getAttribute('data-anchor'),
 				cornerName: cornerName(c),
 				element: elName(a.target),
 				path: pathOf(a.target),
-				html: a.target.outerHTML,
+				html: (src || a.target).outerHTML,
 				parent: parentOutline(a.target),
 				text: a.text
 			};
@@ -279,6 +313,18 @@
 	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } }
 	function setPass(v) { try { v ? localStorage.setItem(PASS_KEY, v) : localStorage.removeItem(PASS_KEY); } catch (e) {} }
+	// 암호 : 공개 페이지라 아무나 Claude 요금을 쓰거나 파일을 바꾸지 못하게 서버가 확인한다. 이 브라우저에 한 번만 입력
+	function passField() {
+		return getPass() ? '' : '<div class="ced-sheet__pass"><label for="cedPass">암호</label><input type="password" id="cedPass" autocomplete="off" placeholder="Vercel에 넣은 EDIT_PASSCODE"></div>' +
+			'<p class="ced-sheet__msg">이 브라우저에서 처음 한 번만 입력합니다.</p>';
+	}
+	function readPass() {
+		var inp = sheet.querySelector('#cedPass');
+		if (!inp) return true;
+		if (!inp.value.trim()) { inp.focus(); return false; }
+		setPass(inp.value.trim());
+		return true;
+	}
 
 	function sheetBtns(html) { return '<div class="ced-sheet__btns">' + html + '</div>'; }
 	function openSheet() {
@@ -292,9 +338,7 @@
 		});
 		html += '</ol>';
 		if (empty) html += '<p class="ced-sheet__msg is-error">적은 내용이 없는 번호가 있습니다. 번호를 눌러 적거나 빼 주세요.</p>';
-		if (!getPass()) {
-			html += '<div class="ced-sheet__pass"><label for="cedPass">암호</label><input type="password" id="cedPass" autocomplete="off" placeholder="서버에 정한 암호"></div>';
-		}
+		html += passField();
 		html += sheetBtns('<button type="button" class="ced-sheet__close">닫기</button>' +
 			'<button type="button" class="ced-sheet__go is-primary"' + (empty ? ' disabled' : '') + '>Claude에게 보내기</button>');
 		sheet.innerHTML = html;
@@ -308,9 +352,9 @@
 		sheet.hidden = false;
 	}
 
-	// Claude가 준 HTML을 요소로 바꾼다 : 스크립트와 on* 속성은 빼고 넣는다
-	function toNodes(html) {
-		var tpl = doc.createElement('template');
+	// Claude가 준 HTML을 요소로 바꾼다 : 스크립트와 on* 속성은 빼고 넣는다 (owner : 화면 또는 파일 원본 문서)
+	function toNodes(html, owner) {
+		var tpl = (owner || doc).createElement('template');
 		tpl.innerHTML = String(html).trim();
 		tpl.content.querySelectorAll('script').forEach(function (s) { s.remove(); });
 		tpl.content.querySelectorAll('*').forEach(function (n) {
@@ -320,59 +364,75 @@
 		});
 		return [].slice.call(tpl.content.childNodes);
 	}
+	function serialize(nodes) {
+		return nodes.map(function (n) { return n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? esc(n.textContent).replace(/&quot;/g, '"') : ''; }).join('');
+	}
 
-	function send() {
-		if (ENDPOINT.indexOf('__') === 0) {
-			showMsg('아직 서버와 연결 전입니다', '<p class="ced-sheet__msg is-error">중간 서버(Vercel) 주소를 넣은 뒤에 보낼 수 있습니다.</p>');
-			return;
-		}
-		var inp = sheet.querySelector('#cedPass');
-		if (inp) { if (!inp.value.trim()) { inp.focus(); return; } setPass(inp.value.trim()); }
-		var list = requests();
-		showMsg('Claude가 고치는 중…', '<p class="ced-sheet__note">' + list.length + '개 요소를 보냈습니다. 1분쯤 걸릴 수 있습니다.</p><div class="ced-spin" aria-hidden="true"></div>', ' ');
-		btnSend.disabled = true;
-
-		fetch(ENDPOINT, {
+	function post(url, body) {
+		return fetch(url, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', 'x-edit-pass': getPass() },
-			body: JSON.stringify({ requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, parent: r.parent, text: r.text }; }) })
+			body: JSON.stringify(body)
 		}).then(function (res) {
-			return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
-		}).then(function (r) {
-			if (r.status === 401) setPass('');
-			if (!r.ok || !r.data.results) throw new Error(r.data.error || ('서버 오류 (' + r.status + ')'));
-			apply(r.data.results);
-		}).catch(function (err) {
-			refreshBar();
-			showMsg('보내지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+			return res.json().catch(function () { return {}; }).then(function (data) {
+				if (res.status === 401) setPass('');
+				if (!res.ok) throw new Error(data.error || ('서버 오류 (' + res.status + ')'));
+				return data;
+			});
 		});
 	}
 
-	function apply(results) {
-		var step = { items: [], style: null }, css = '', rows = '';
+	function send() {
+		if (!readPass()) return;
+		var list = requests();
+		showMsg('Claude가 고치는 중…', '<p class="ced-sheet__note">' + list.length + '개 요소를 보냈습니다. 1분쯤 걸릴 수 있습니다.</p><div class="ced-spin" aria-hidden="true"></div>', ' ');
+		btnSend.disabled = true;
+		post(ENDPOINT, { requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, parent: r.parent, text: r.text }; }) })
+			.then(function (data) {
+				if (!data.results) throw new Error('결과가 비어 있습니다.');
+				apply(data.results, list);
+			}).catch(function (err) {
+				refreshBar();
+				showMsg('보내지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+			});
+	}
+
+	function apply(results, list) {
+		var step = { items: [], css: '', style: null, requests: [], saved: false, unsaveable: 0 }, rows = '';
 		results.forEach(function (res) {
 			var a = st.anns[res.no - 1];
 			if (!a) return;
+			var before = a.target, src = srcOf(before), loc = locOf(before);
 			var nodes = toNodes(res.html);
-			var before = a.target;
-			if (nodes.length && res.html.trim() !== before.outerHTML.trim()) {
+			if (nodes.length && norm(res.html) !== norm((src || before).outerHTML)) {
+				var it = { liveBefore: before, liveAfter: nodes, loc: loc, after: serialize(nodes) };
+				if (src) {
+					it.beforeText = norm(src.textContent);
+					it.srcBefore = src;
+					it.srcAfter = toNodes(it.after, srcDoc);
+					src.replaceWith.apply(src, it.srcAfter);
+				} else {
+					step.unsaveable++;
+				}
 				before.replaceWith.apply(before, nodes);
-				step.items.push({ before: before, after: nodes });
+				step.items.push(it);
 			}
-			if (res.css) css += '/* ' + res.no + '번 */\n' + res.css + '\n';
+			if (res.css) step.css += '/* ' + norm(elName(nodes.filter(function (n) { return n.nodeType === 1; })[0] || before)) + ' : ' + norm(a.text).slice(0, 60) + ' */\n' + res.css.trim() + '\n';
+			step.requests.push({ element: (list[res.no - 1] || {}).element || '', text: a.text });
 			rows += '<li><span class="ced-no">' + res.no + '</span><div><b>' + esc(elName(nodes.filter(function (n) { return n.nodeType === 1; })[0] || before)) + '</b><span>' + esc(res.note) + '</span></div></li>';
 		});
-		if (css) {
+		if (step.css) {
 			step.style = el('style', 'ced-applied');
-			step.style.textContent = fixUrls(css);
+			step.style.textContent = fixUrls(step.css);
 			doc.head.appendChild(step.style);
 		}
 		undoStack.push(step);
 		st.anns.slice().forEach(remove);                    // 보낸 번호는 정리
-		placeAll();
-		showMsg('Claude가 바꿨습니다', '<p class="ced-sheet__note">미리보기에만 적용됩니다. 새로고침하면 원래대로 돌아갑니다.</p><ol>' + rows + '</ol>',
-			'<button type="button" class="ced-sheet__undo">되돌리기</button><button type="button" class="ced-sheet__close is-primary">확인</button>');
-		window.cedLastCss = css;                             // 개발자 확인용
+		placeAll(); refreshBar();
+		showMsg('Claude가 바꿨습니다', '<p class="ced-sheet__note">미리보기에만 적용된 상태입니다. 마음에 들면 저장을 눌러 GitHub 파일에 반영하세요.</p><ol>' + rows + '</ol>' +
+			(step.unsaveable ? '<p class="ced-sheet__msg is-error">' + step.unsaveable + '개는 파일에서 위치를 찾지 못해 저장할 수 없습니다.</p>' : ''),
+			'<button type="button" class="ced-sheet__undo">되돌리기</button><button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__save is-primary">저장</button>');
+		window.cedLastCss = step.css;                        // 개발자 확인용
 	}
 
 	// Claude는 CSS 파일(css/) 기준 경로(../img/...)로 쓴다. 페이지에 바로 넣으면 기준이 바뀌므로 절대 주소로 고친다
@@ -384,24 +444,70 @@
 		});
 	}
 
-		function undo() {
-		var step = undoStack.pop(); if (!step) return;
+	function undo() {
+		var step = undoStack[undoStack.length - 1];
+		if (!step || step.saved) return;
+		undoStack.pop();
 		step.items.forEach(function (it) {
-			var first = it.after[0];
-			if (first && first.parentNode) first.parentNode.insertBefore(it.before, first);
-			it.after.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+			var first = it.liveAfter[0];
+			if (first && first.parentNode) first.parentNode.insertBefore(it.liveBefore, first);
+			it.liveAfter.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+			if (it.srcBefore) {
+				var f = it.srcAfter[0];
+				if (f && f.parentNode) f.parentNode.insertBefore(it.srcBefore, f);
+				it.srcAfter.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+			}
 		});
 		if (step.style) step.style.remove();
 		sheet.hidden = true;
-		placeAll();
+		placeAll(); refreshBar();
+	}
+
+	/* ---------- 저장 : 저장 안 한 묶음을 순서대로 GitHub에 커밋 ---------- */
+	function unsaved() { return (undoStack || []).filter(function (s) { return !s.saved; }); }
+	function openSave() {
+		var list = unsaved();
+		if (!list.length) return;
+		var n = list.reduce(function (c, s) { return c + s.items.filter(function (it) { return it.srcBefore; }).length; }, 0);
+		showMsg('GitHub에 저장', '<p class="ced-sheet__note">Claude가 바꾼 요소 ' + n + '개와 추가 CSS를 저장소(main_rwd.html, main_rwd_new.css)에 바로 반영합니다. 저장한 뒤에는 여기서 되돌릴 수 없습니다(GitHub 기록으로는 되돌릴 수 있음).</p>' + passField(),
+			'<button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__dosave is-primary">저장하기</button>');
+		(sheet.querySelector('#cedPass') || sheet.querySelector('.ced-sheet__dosave')).focus();
+	}
+	function save() {
+		if (!readPass()) return;
+		var list = unsaved();
+		showMsg('GitHub에 저장하는 중…', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
+		post(SAVE_URL, {
+			steps: list.map(function (s) {
+				return {
+					css: s.css,
+					requests: s.requests,
+					items: s.items.filter(function (it) { return it.srcBefore; }).map(function (it) {
+						return { loc: it.loc, beforeText: it.beforeText, after: it.after };
+					})
+				};
+			})
+		}).then(function (data) {
+			list.forEach(function (s) { s.saved = true; });
+			refreshBar();
+			showMsg('저장했습니다', '<p class="ced-sheet__note">화면 주소에는 1~2분 뒤 반영됩니다.' + (data.pages === false ? ' (화면용 gh-pages 반영은 실패해 따로 올려야 합니다)' : '') + '</p>' +
+				'<p class="ced-sheet__msg"><a href="' + esc(data.url) + '" target="_blank" rel="noopener">GitHub에서 바뀐 내용 보기</a></p>');
+		}).catch(function (err) {
+			showMsg('저장하지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+		});
 	}
 
 	sheet.addEventListener('click', function (e) {
 		if (e.target.closest('.ced-sheet__close')) sheet.hidden = true;
 		else if (e.target.closest('.ced-sheet__go')) send();
 		else if (e.target.closest('.ced-sheet__undo')) undo();
+		else if (e.target.closest('.ced-sheet__save')) openSave();
+		else if (e.target.closest('.ced-sheet__dosave')) save();
 	});
-	sheet.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'cedPass') send(); });
+	sheet.addEventListener('keydown', function (e) {
+		if (e.key !== 'Enter' || e.target.id !== 'cedPass') return;
+		if (sheet.querySelector('.ced-sheet__dosave')) save(); else send();
+	});
 
 	/* ---------- 화면 크기·가로 넘김이 바뀌면 다시 배치 ---------- */
 	var t;

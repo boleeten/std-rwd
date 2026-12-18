@@ -4,8 +4,8 @@
 // - 키가 워크스페이스에 묶이지 않았으면 ANTHROPIC_WORKSPACE_ID(wrkspc_...)도 넣는다
 // - 아무나 호출해 요금이 나가지 않도록 EDIT_PASSCODE(환경 변수)와 같은 값을 보낸 요청만 받는다
 import Anthropic from "@anthropic-ai/sdk";
+import { cors, json, passOk } from "../lib/http.js";
 
-const ALLOWED_ORIGINS = ["https://boleeten.github.io", "http://localhost:8766"];
 const CSS_URL = "https://boleeten.github.io/std-rwd/main-claude/css/main_rwd_new.css";
 const MAX_REQUESTS = 10;
 const MAX_HTML = 20000;
@@ -59,19 +59,7 @@ async function siteCss() {
   return cssCache;
 }
 
-function cors(origin) {
-  const allow = origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type, x-edit-pass, authorization, apikey",
-    "Vary": "Origin",
-  };
-}
 
-function json(body, status, headers) {
-  return new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json" } });
-}
 
 // 워크스페이스에 묶이지 않은 키는 어느 워크스페이스를 쓸지 알려야 한다 (환경 변수 ANTHROPIC_WORKSPACE_ID, wrkspc_...)
 const workspace = process.env.ANTHROPIC_WORKSPACE_ID;
@@ -83,8 +71,7 @@ const client = new Anthropic({
 async function handle(req) {
   const h = cors(req.headers.get("origin"));
 
-  const pass = process.env.EDIT_PASSCODE;
-  if (!pass || req.headers.get("x-edit-pass") !== pass) {
+  if (!passOk(req)) {
     return json({ error: "암호가 맞지 않습니다." }, 401, h);
   }
 
