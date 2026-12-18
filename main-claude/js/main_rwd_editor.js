@@ -55,7 +55,7 @@
 		'<button type="button" class="ced-tool ced-history" aria-label="저장 기록" aria-haspopup="dialog">' + ICON.history + '</button>' +
 		'<button type="button" class="ced-tool ced-close" aria-label="수정 도구 닫기">' + ICON.close + '</button>';
 
-	var openBtn = el('button', 'ced-open', ICON.select + '<span>Claude로 수정</span>');
+	var openBtn = el('button', 'ced-open', ICON.select + '<span>AI로 수정하기</span>');
 	openBtn.type = 'button'; openBtn.hidden = true;
 
 	var sheet = el('div', 'ced-sheet');
