@@ -4,6 +4,7 @@
    - 지우기 : 고른 요소를 목록에서 뺀다
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
    - 저장 : 적용한 수정을 GitHub 저장소의 main_rwd.html, main_rwd_new.css 에 커밋한다 (/server/api/save.js)
+   - 저장 기록 : 저장한 기록을 보고 하나씩 되돌린다 (/server/api/history.js)
    - API 키·GitHub 토큰은 이 파일에 없다. Vercel 환경 변수에만 있다
    ========================================================================== */
 (function () {
@@ -26,6 +27,7 @@
 	var ICON = {
 		select: ico('<path class="ced-fill" d="M5 3.5 16.5 9.6l-5.2 1.7-2.2 5.2L5 3.5Z"/>'),
 		del: ico('<path d="M3.5 5.5h13M8 5.5V4h4v1.5M5.5 5.5l.8 10.5h7.4l.8-10.5M8.5 8.5v5M11.5 8.5v5"/>'),
+		history: ico('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/>'),
 		close: ico('<path d="m5 5 10 10M15 5 5 15"/>')
 	};
 
@@ -47,6 +49,7 @@
 		'<button type="button" class="ced-tool ced-del" aria-label="고른 요소 빼기" disabled>' + ICON.del + '</button>' +
 		'<button type="button" class="ced-send" disabled>보내기</button>' +
 		'<button type="button" class="ced-save" hidden>저장</button>' +
+		'<button type="button" class="ced-tool ced-history" aria-label="저장 기록" aria-haspopup="dialog">' + ICON.history + '</button>' +
 		'<button type="button" class="ced-tool ced-close" aria-label="수정 도구 닫기">' + ICON.close + '</button>';
 
 	var openBtn = el('button', 'ced-open', ICON.select + '<span>Claude로 수정</span>');
@@ -215,6 +218,7 @@
 		if (b === btnDel && st.active) remove(st.active);
 		else if (b === btnSend) openSheet();
 		else if (b === btnSave) openSave();
+		else if (b.classList.contains('ced-history')) openHistory();
 		else if (b.classList.contains('ced-close')) setOn(false);
 	});
 	openBtn.addEventListener('click', function () { setOn(true); });
@@ -505,6 +509,62 @@
 		});
 	}
 
+	/* ---------- 저장 기록 : 수정 도구로 저장한 기록을 보고, 하나씩 되돌린다 (/server/api/history.js) ---------- */
+	var HISTORY_URL = ENDPOINT.replace(/claude-edit$/, 'history');
+	var histList = [];
+	function fmtDate(iso) {
+		var d = new Date(iso), p = function (n) { return (n < 10 ? '0' : '') + n; };
+		return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+	}
+	function openHistory() {
+		if (st.active) deactivate(st.active);
+		if (!getPass()) {
+			showMsg('저장 기록', passField(), '<button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__histgo is-primary">기록 보기</button>');
+			sheet.querySelector('#cedPass').focus();
+			return;
+		}
+		loadHistory();
+	}
+	function loadHistory() {
+		if (!readPass()) return;
+		showMsg('저장 기록', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
+		post(HISTORY_URL, { action: 'list' }).then(function (data) {
+			histList = data.saves || [];
+			if (!histList.length) { showMsg('저장 기록', '<p class="ced-sheet__note">아직 수정 도구로 저장한 기록이 없습니다.</p>'); return; }
+			var html = '<p class="ced-sheet__note">최근 저장부터 보입니다. 되돌리면 그 저장이 바꾼 부분만 원래대로 돌아가고, 다른 저장은 그대로 남습니다.</p><ol class="ced-hist">';
+			histList.forEach(function (s, i) {
+				html += '<li><div><b>' + fmtDate(s.date) + '</b>' +
+					(s.requests.length ? s.requests.map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') : '<em>요청 내용 기록 없음</em>') +
+					'<a href="' + esc(s.url) + '" target="_blank" rel="noopener">GitHub에서 보기</a></div>' +
+					(s.reverted ? '<em class="ced-hist__done">되돌림</em>' : '<button type="button" class="ced-hist__undo" data-i="' + i + '">되돌리기</button>') + '</li>';
+			});
+			showMsg('저장 기록', html + '</ol>');
+		}).catch(function (err) {
+			showMsg('기록을 불러오지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+		});
+	}
+	function askRevert(i) {
+		var s = histList[i]; if (!s) return;
+		showMsg('이 저장을 되돌릴까요?', '<p class="ced-sheet__note">' + fmtDate(s.date) + ' 저장분을 GitHub 파일에서 원래대로 돌립니다. 되돌린 것도 기록으로 남습니다.</p><ol class="ced-hist"><li><div>' +
+			s.requests.map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + '</div></li></ol>',
+			'<button type="button" class="ced-sheet__histback">취소</button><button type="button" class="ced-sheet__revert is-primary" data-i="' + i + '">되돌리기</button>');
+	}
+	function doRevert(i) {
+		var s = histList[i]; if (!s) return;
+		showMsg('되돌리는 중…', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
+		post(HISTORY_URL, { action: 'revert', sha: s.sha }).then(function (data) {
+			var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+			showMsg('되돌렸습니다', '<p class="ced-sheet__note">' + (local
+				? 'GitHub 파일을 되돌렸습니다. 지금 연 화면은 내 컴퓨터 파일이라 바로 바뀌지 않습니다. GitHub 화면 주소에서는 1~2분 뒤 반영됩니다.'
+				: '1~2분 뒤 새로고침하면 화면에 반영됩니다.') + (data.pages === false ? ' (화면용 gh-pages 반영은 실패해 따로 올려야 합니다)' : '') + '</p>' +
+				'<p class="ced-sheet__msg"><a href="' + esc(data.url) + '" target="_blank" rel="noopener">GitHub에서 되돌린 내용 보기</a></p>',
+				'<button type="button" class="ced-sheet__histback">기록으로</button><button type="button" class="ced-sheet__close is-primary">닫기</button>');
+		}).catch(function (err) {
+			showMsg('되돌리지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>',
+				'<button type="button" class="ced-sheet__histback">기록으로</button><button type="button" class="ced-sheet__close is-primary">닫기</button>');
+		});
+	}
+
 	sheet.addEventListener('click', function (e) {
 		if (e.target.closest('.ced-sheet__close')) sheet.hidden = true;
 		else if (e.target.closest('.ced-sheet__rm')) {                 // 목록에서 바로 빼기
@@ -516,10 +576,15 @@
 		else if (e.target.closest('.ced-sheet__undo')) undo();
 		else if (e.target.closest('.ced-sheet__save')) openSave();
 		else if (e.target.closest('.ced-sheet__dosave')) save();
+		else if (e.target.closest('.ced-sheet__histgo, .ced-sheet__histback')) loadHistory();
+		else if (e.target.closest('.ced-hist__undo')) askRevert(+e.target.closest('.ced-hist__undo').getAttribute('data-i'));
+		else if (e.target.closest('.ced-sheet__revert')) doRevert(+e.target.closest('.ced-sheet__revert').getAttribute('data-i'));
 	});
 	sheet.addEventListener('keydown', function (e) {
 		if (e.key !== 'Enter' || e.target.id !== 'cedPass') return;
-		if (sheet.querySelector('.ced-sheet__dosave')) save(); else send();
+		if (sheet.querySelector('.ced-sheet__dosave')) save();
+		else if (sheet.querySelector('.ced-sheet__histgo')) loadHistory();
+		else send();
 	});
 
 	/* ---------- 화면 크기·가로 넘김이 바뀌면 다시 배치 ---------- */

@@ -5,42 +5,11 @@
 // - 고른 요소는 "코너(data-anchor) + 몇 번째 자식" 경로로 찾고, 태그와 글자가 맞을 때만 바꾼다
 import { parse } from "parse5";
 import { cors, json, passOk } from "../lib/http.js";
+import { gh, readFile, commitFiles, githubError, BRANCH, HTML_PATH, CSS_PATH, SAVE_PREFIX } from "../lib/github.js";
 
-const REPO = process.env.GITHUB_REPO || "boleeten/std-rwd";
-const BRANCH = "main";
-const PAGES_BRANCH = "gh-pages";
-const HTML_PATH = "main-claude/main_rwd.html";
-const CSS_PATH = "main-claude/css/main_rwd_new.css";
 const MAX_STEPS = 20;
 const MAX_ITEMS = 50;
 const MAX_HTML = 40000;
-
-/* ---------- GitHub ---------- */
-async function gh(method, path, body) {
-  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
-    method,
-    headers: {
-      "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "std-rwd-editor",
-      ...(body ? { "Content-Type": "application/json" } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(`GitHub ${res.status} ${data.message || ""}`.trim());
-    err.status = res.status;
-    throw err;
-  }
-  return data;
-}
-
-async function readFile(path, ref) {
-  const data = await gh("GET", `/contents/${path}?ref=${ref}`);
-  return Buffer.from(data.content, "base64").toString("utf8");
-}
 
 /* ---------- HTML에서 고른 요소 찾기 ---------- */
 const isEl = (n) => n && n.nodeName && n.nodeName[0] !== "#";
@@ -127,7 +96,6 @@ async function handle(req) {
   try {
     const head = await gh("GET", `/git/ref/heads/${BRANCH}`);
     const baseSha = head.object.sha;
-    const baseCommit = await gh("GET", `/git/commits/${baseSha}`);
 
     let html = await readFile(HTML_PATH, baseSha);
     let css = await readFile(CSS_PATH, baseSha);
@@ -145,35 +113,11 @@ async function handle(req) {
 
     if (html === origHtml && css === origCss) return json({ error: "바뀐 내용이 없어 저장하지 않았습니다." }, 400, h);
 
-    const tree = await gh("POST", "/git/trees", {
-      base_tree: baseCommit.tree.sha,
-      tree: [
-        { path: HTML_PATH, mode: "100644", type: "blob", content: html },
-        { path: CSS_PATH, mode: "100644", type: "blob", content: css },
-      ],
-    });
     const count = steps.reduce((n, s) => n + s.items.length, 0);
-    const commit = await gh("POST", "/git/commits", {
-      message: `메인: Claude 수정 저장 (요소 ${count}개)\n\n${lines.join("\n")}`,
-      tree: tree.sha,
-      parents: [baseSha],
-    });
-    await gh("PATCH", `/git/refs/heads/${BRANCH}`, { sha: commit.sha, force: false });
-
-    let pages = true;
-    try { await gh("PATCH", `/git/refs/heads/${PAGES_BRANCH}`, { sha: commit.sha, force: false }); } catch (_) { pages = false; }
-
-    return json({
-      ok: true,
-      commit: commit.sha,
-      url: `https://github.com/${REPO}/commit/${commit.sha}`,
-      pages,
-    }, 200, h);
+    const c = await commitFiles(baseSha, { [HTML_PATH]: html, [CSS_PATH]: css }, `${SAVE_PREFIX} (요소 ${count}개)\n\n${lines.join("\n")}`);
+    return json({ ok: true, commit: c.sha, url: c.url, pages: c.pages }, 200, h);
   } catch (err) {
-    console.error("save error", err.status, err.message);
-    if (err.status === 401 || err.status === 403) return json({ error: "GitHub 토큰 권한이 없습니다. 토큰을 확인해 주세요." }, 502, h);
-    if (err.status === 409 || err.status === 422) return json({ error: "그 사이에 저장소가 바뀌었습니다. 새로고침 후 다시 해 주세요." }, 409, h);
-    return json({ error: err.message || "저장하지 못했습니다." }, 500, h);
+    return githubError(err, json, h, "저장하지 못했습니다.");
   }
 }
 
