@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STANDARD_V3 | 퍼블리싱 시안 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+	/* 시안 목록 페이지 (미리보기 안내용, 실서버 반영 대상 아님) */
+	*{box-sizing:border-box;margin:0;padding:0}
+	body{background:#f8f8fa;font-family:"Pretendard",sans-serif;color:#181a1d;font-size:15px;line-height:1.5;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+	a{color:inherit;text-decoration:none}
+	ul{list-style:none}
+	.idx{max-width:960px;margin:0 auto;padding:72px 24px 96px}
+	.idx-head h1{font-size:32px;font-weight:600;line-height:44px;letter-spacing:-0.8px}
+	.idx-head p{margin-top:8px;color:#54565b}
+	.idx-head .note{margin-top:16px;font-size:13px;line-height:18px;color:#74767c}
+	.idx-sec{margin-top:56px}
+	.idx-sec h2{font-size:20px;font-weight:600;line-height:28px}
+	.idx-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+	.idx-item{display:flex;flex-direction:column;padding:24px;border:1px solid #ecedf2;border-radius:4px;background:#fff}
+	.idx-item__top{display:flex;align-items:center;gap:8px}
+	.idx-item__top h3{font-size:18px;font-weight:600;line-height:26px}
+	.tag{padding:2px 6px;border-radius:2px;font-size:11px;font-weight:600;line-height:14px}
+	.tag.rwd{background:#ecf1fc;color:#486af4}
+	.tag.pc{background:#ecedf2;color:#54565b}
+	.tag.draft{background:#fff;border:1px solid #dedee4;color:#74767c}
+	.idx-item p{flex:1;margin-top:8px;font-size:14px;line-height:20px;color:#54565b}
+	.idx-item .path{margin-top:12px;font-size:12px;line-height:16px;color:#74767c;word-break:break-all}
+	.idx-item__btns{display:flex;gap:8px;margin-top:20px}
+	.idx-item__btns a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:4px;font-size:14px;font-weight:600}
+	.idx-item__btns a.view{border-color:#181a1d;background:#181a1d;color:#fff}
+	.idx-item__btns a:hover{border-color:#181a1d}
+	.idx-docs{margin-top:16px;border:1px solid #ecedf2;border-radius:4px;background:#fff}
+	.idx-docs li + li{border-top:1px solid #ecedf2}
+	.idx-docs a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+	.idx-docs a:hover{background:#f8f8fa}
+	.idx-docs b{font-weight:600}
+	.idx-docs span{font-size:14px;color:#54565b}
+	.idx-docs i{font-style:normal;font-size:13px;color:#74767c;white-space:nowrap}
+	.idx-foot{margin-top:56px;font-size:13px;color:#74767c}
+	.idx-foot a{text-decoration:underline}
+	@media (max-width:599px){
+		.idx{padding:40px 16px 64px}
+		.idx-head h1{font-size:24px;line-height:32px}
+		.idx-sec{margin-top:40px}
+		.idx-list{grid-template-columns:1fr;gap:12px}
+		.idx-item{padding:20px}
+		.idx-docs a{flex-direction:column;align-items:flex-start;gap:2px;padding:16px 20px}
+	}
+</style>
+</head>
+<body>
+<div class="idx">
+	<!-- 머리말 -->
+	<div class="idx-head">
+		<h1>STANDARD_V3 퍼블리싱 시안</h1>
+		<p>Figma 시안을 실서버 퍼블리싱 방식에 맞춰 만든 정적 화면입니다.</p>
+		<p class="note">미리보기용 화면이라 실서버 슬라이드(Swiper)·탭 기능 대신 비슷한 동작으로 움직입니다. 화면 왼쪽 아래 버튼으로 라운드/사각, 썸네일 비율을 바꿔 볼 수 있습니다.</p>
+	</div>
+	<!-- // 머리말 -->
+
+	<!-- 화면 -->
+	<div class="idx-sec">
+		<h2>화면</h2>
+		<ul class="idx-list">
+			<li class="idx-item">
+				<div class="idx-item__top"><h3>패션 메인</h3><span class="tag rwd">반응형</span></div>
+				<p>PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.</p>
+				<span class="path">main-claude/main_rwd.html</span>
+				<div class="idx-item__btns">
+					<a class="view" href="main-claude/main_rwd.html">화면 보기</a>
+					<a href="https://github.com/boleeten/std-rwd/blob/main/main-claude/main_rwd.html" target="_blank" rel="noopener">코드 보기</a>
+				</div>
+			</li>
+			<li class="idx-item">
+				<div class="idx-item__top"><h3>장바구니</h3><span class="tag rwd">반응형</span></div>
+				<p>PC와 모바일을 1024px 하나로 나눈 반응형 장바구니. 프로모션 코드 적용 상태 포함.</p>
+				<span class="path">cart-claude/cart_rwd.html</span>
+				<div class="idx-item__btns">
+					<a class="view" href="cart-claude/cart_rwd.html">화면 보기</a>
+					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_rwd.html" target="_blank" rel="noopener">코드 보기</a>
+				</div>
+			</li>
+			<li class="idx-item">
+				<div class="idx-item__top"><h3>장바구니</h3><span class="tag pc">PC</span></div>
+				<p>실서버 PC 장바구니(odr/cart.html) 구조를 그대로 따른 화면.</p>
+				<span class="path">cart-claude/cart.html</span>
+				<div class="idx-item__btns">
+					<a class="view" href="cart-claude/cart.html">화면 보기</a>
+					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart.html" target="_blank" rel="noopener">코드 보기</a>
+				</div>
+			</li>
+			<li class="idx-item">
+				<div class="idx-item__top"><h3>장바구니 소스 비교</h3><span class="tag pc">PC</span></div>
+				<p>기존 퍼블리싱 소스와 Claude가 만든 장바구니 소스를 나란히 비교한 문서.</p>
+				<span class="path">cart-claude/compare.html</span>
+				<div class="idx-item__btns">
+					<a class="view" href="cart-claude/compare.html">화면 보기</a>
+					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/compare.html" target="_blank" rel="noopener">코드 보기</a>
+				</div>
+			</li>
+			<li class="idx-item">
+				<div class="idx-item__top"><h3>장바구니 초안 v1</h3><span class="tag draft">예전 초안</span></div>
+				<p>실서버 규칙을 적용하기 전 첫 초안. 참고용으로만 남겨 둠.</p>
+				<span class="path">cart-claude/cart_v1.html</span>
+				<div class="idx-item__btns">
+					<a class="view" href="cart-claude/cart_v1.html">화면 보기</a>
+					<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_v1.html" target="_blank" rel="noopener">코드 보기</a>
+				</div>
+			</li>
+		</ul>
+	</div>
+	<!-- // 화면 -->
+
+	<!-- 문서 -->
+	<div class="idx-sec">
+		<h2>문서</h2>
+		<ul class="idx-docs">
+			<li><a href="https://github.com/boleeten/std-rwd/blob/main/styleguide.md" target="_blank" rel="noopener"><div><b>스타일가이드</b> <span>Figma 디자인 값: 색, 글자, 아이콘, 버튼, 탭, 분기점</span></div><i>styleguide.md</i></a></li>
+			<li><a href="https://github.com/boleeten/std-rwd/blob/main/codingguide.md" target="_blank" rel="noopener"><div><b>코딩가이드</b> <span>실서버 퍼블리싱 규칙과 메인·장바구니 구조</span></div><i>codingguide.md</i></a></li>
+			<li><a href="https://github.com/boleeten/std-rwd/blob/main/CLAUDE.md" target="_blank" rel="noopener"><div><b>작업 규칙</b> <span>Claude가 따르는 퍼블리싱 작업 순서와 규칙</span></div><i>CLAUDE.md</i></a></li>
+		</ul>
+	</div>
+	<!-- // 문서 -->
+
+	<p class="idx-foot">저장소: <a href="https://github.com/boleeten/std-rwd" target="_blank" rel="noopener">github.com/boleeten/std-rwd</a></p>
+</div>
+</body>
+</html>
