@@ -19,7 +19,7 @@
 .ced-no.is-active{gap:2px;padding:0 3px 0 7px}
 .ced-x{display:flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
 .ced-x[hidden]{display:none}
-.ced-x svg{width:12px;height:12px;stroke-width:2}
+.ced-x svg{width:14px;height:14px;stroke-width:2}
 .ced-x:hover{background:rgba(255,255,255,.25)}
 .ced-x:focus-visible{outline:2px solid #fff;outline-offset:0}
 
