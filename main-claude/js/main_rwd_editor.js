@@ -218,7 +218,7 @@
 		try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch (e) {}
 		if (on) placeAll();
 	}
-	/* 사이트 설정 (모서리·썸네일 비율·썸네일 막) : 미리보기 스크립트가 만든 설정 줄을 도구 막대 위로 옮겨 펼친다.
+	/* 사이트 설정 (모서리·썸네일 비율·썸네일 박스) : 미리보기 스크립트가 만든 설정 줄을 도구 막대 위로 옮겨 펼친다.
 	   도구를 닫으면 원래 자리(.pv-switch)로 돌려 놓는다 */
 	function setMore(open) {
 		var home = doc.querySelector('.pv-switch');

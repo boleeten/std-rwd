@@ -119,7 +119,7 @@ $(function () {
 	var groups = [
 		{ cls: 'std-round', label: '모서리', off: '사각', on: '라운드' },
 		{ cls: 'std-rectangle', label: '썸네일 비율', off: '1:1', on: '3:4' },
-		{ cls: 'std-dim', label: '썸네일 막', off: '끔', on: '켬' }
+		{ cls: 'std-dim', label: '썸네일 박스', off: '끔', on: '켬' }
 	];
 	var $panel = $('<div class="pv-switch"></div>');
 	$.each(groups, function (i, g) {
