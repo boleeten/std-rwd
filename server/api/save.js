@@ -74,6 +74,14 @@ function locate(doc, loc, beforeText) {
   return n.sourceCodeLocation;
 }
 
+// Claude가 준 HTML의 둘째 줄부터 원래 자리의 들여쓰기(탭)를 붙인다
+function indent(after, html, at) {
+  const lineStart = html.lastIndexOf("\n", at - 1) + 1;
+  const base = html.slice(lineStart, at);
+  if (!/^[ \t]*$/.test(base)) return after;
+  return after.split("\n").map((l, i) => (i && l.trim() ? base + l : l)).join("\n");
+}
+
 // 한 번 보낸 묶음(step)의 요소들을 파일 글자에 끼워 넣는다. 다른 부분의 줄바꿈·들여쓰기는 그대로 둔다
 function applyStep(html, items) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
@@ -82,7 +90,7 @@ function applyStep(html, items) {
   for (let i = 1; i < spots.length; i++) {
     if (spots[i].endOffset > spots[i - 1].startOffset) throw new Error("겹치는 요소가 있어 저장하지 않았습니다.");
   }
-  for (const s of spots) html = html.slice(0, s.startOffset) + s.after + html.slice(s.endOffset);
+  for (const s of spots) html = html.slice(0, s.startOffset) + indent(s.after, html, s.startOffset) + html.slice(s.endOffset);
   return html;
 }
 
