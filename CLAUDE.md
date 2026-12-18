@@ -234,14 +234,14 @@ overpass.require.load(['cmUI'], function () {
 - 화면 보기(GitHub Pages)는 `gh-pages` 브랜치에서 나온다. `main`에 올린 다음 같은 내용을 `gh-pages`에도 보낸다.
 
 ```bash
-git pull --rebase origin main
 git add -A
 git commit -m "무엇을 바꿨는지 한 줄"
+git pull --rebase origin main
 git push origin main
 git push origin main:gh-pages
 ```
 
-- 메인의 Claude 수정 도구가 **저장**을 누르면 GitHub에 직접 커밋한다(`main_rwd.html`, `main_rwd_new.css`). 그래서 내 컴퓨터 파일이 뒤처질 수 있으니 고치기 전과 올리기 전에 `git pull --rebase origin main`을 먼저 한다.
+- 메인의 Claude 수정 도구가 **저장**을 누르면 GitHub에 직접 커밋한다(`main_rwd.html`, `main_rwd_new.css`). 그래서 내 컴퓨터 파일이 뒤처질 수 있으니 고치기 전에 `git pull --rebase origin main`을 하고, 올릴 때도 커밋한 뒤 push 전에 한 번 더 한다.
 
 - 보고할 때 바뀐 파일마다 주소 두 개를 건다.
   - 화면 보기: `https://boleeten.github.io/std-rwd/{경로}` (올린 뒤 1~2분 지나야 바뀐 화면이 보인다)
