@@ -10,11 +10,11 @@
 .ced-layer[hidden]{display:none}
 
 /* 요소 위에 마우스를 올렸을 때 */
-.ced-hover{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.06);pointer-events:none}
+.ced-hover{position:absolute;border:1px solid #486af4;border-radius:4px;background:rgba(72,106,244,.06);pointer-events:none}
 .ced-hover__name{position:absolute;left:-1px;bottom:100%;padding:2px 6px;border-radius:2px 2px 0 0;background:#486af4;color:#fff;font-size:11px;font-weight:600;line-height:16px;white-space:nowrap}
 
 /* 고른 요소 */
-.ced-box{position:absolute;border:1px solid #486af4;border-radius:2px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
+.ced-box{position:absolute;border:1px solid #486af4;border-radius:4px;background:rgba(72,106,244,.16);pointer-events:auto;cursor:pointer}
 .ced-box.is-active{border-width:2px;background:rgba(72,106,244,.2)}
 .ced-no.is-active{gap:2px;padding:0 3px 0 7px}
 .ced-x{display:flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
