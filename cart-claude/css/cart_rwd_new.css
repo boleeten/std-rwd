@@ -52,7 +52,7 @@
 .pay-gds .gdsTitle-brd{font-weight:600}
 .pay-gds .day{margin-top:8px;font-size:15px;line-height:22px}
 .pay-gds .gds-cpn{margin-left:-4px}/* [신규] 쿠폰받기 : 아이콘 + 글자 */
-.pay-gds .gds-cpn:before{content:"";width:16px;height:16px;background:url(../img/coupon.svg) no-repeat}
+.pay-gds .gds-cpn:before{content:"";flex:none;width:16px;height:16px;background-color:currentColor;-webkit-mask:url(../img/coupon.svg) no-repeat 50% 50%/16px;mask:url(../img/coupon.svg) no-repeat 50% 50%/16px}/* 아이콘 모양만 svg 로 쓰고 색은 글자색(브랜드 컬러)을 따른다 */
 
 /* 옵션 */
 .pay-opt{position:relative;padding:24px 0}
