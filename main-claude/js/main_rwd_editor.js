@@ -129,6 +129,7 @@
 		a.bubble = el('div', 'ced-bubble',
 			'<p class="ced-bubble__name"></p>' +
 			'<button type="button" class="ced-bubble__up" aria-label="상위 요소로 넓히기" title="상위 요소로 넓히기"></button>' +
+			'<button type="button" class="ced-bubble__down" aria-label="하위 요소로 좁히기" title="하위 요소로 좁히기"></button>' +
 			'<input type="text" class="ced-bubble__inp" placeholder="바꿀 내용을 입력하세요" aria-label="변경할 내용">' +
 			'<button type="button" class="ced-bubble__ok" aria-label="적기" disabled></button>' +
 			'<div class="ced-link" hidden>' +
@@ -148,7 +149,9 @@
 		a.lsave.addEventListener('click', function () { linkSave(a); });
 		a.inp = a.bubble.querySelector('input'); a.ok = a.bubble.querySelector('.ced-bubble__ok');
 		a.up = a.bubble.querySelector('.ced-bubble__up'); a.name = a.bubble.querySelector('.ced-bubble__name');
+		a.down = a.bubble.querySelector('.ced-bubble__down');
 		a.up.addEventListener('click', function () { widen(a); });
+		a.down.addEventListener('click', function () { narrow(a); });
 		[a.box, a.no, a.memo].forEach(function (n) { n.addEventListener('click', function (e) { e.stopPropagation(); activate(a); }); });
 		a.inp.addEventListener('input', function () { a.ok.disabled = !a.inp.value.trim(); });
 		a.inp.addEventListener('keydown', function (e) {
@@ -161,6 +164,22 @@
 	}
 
 	// 고른 범위를 한 단계 위(부모)로 넓힌다. 코너 전체가 끝
+	// 고른 범위를 한 단계 아래로 좁힌다 : 처음 누른 곳(a.origin)을 품은 자식으로. 처음 누른 요소가 끝
+	function childToward(a) {
+		var o = a.origin;
+		if (!o || o === a.target || !a.target.contains(o)) return null;
+		for (var n = o; n && n.parentElement !== a.target; n = n.parentElement);
+		return n && n.nodeType === 1 ? n : null;
+	}
+	function narrow(a) {
+		var c = childToward(a);
+		if (!c) return;
+		var dup = st.anns.filter(function (x) { return x !== a && x.target === c; })[0];
+		if (dup) { remove(a); activate(dup); return; }
+		a.target = c;
+		place(a); nameBubble(a);
+		a.inp.focus();
+	}
 	function widen(a) {
 		var p = a.target.parentElement;
 		if (!p || !p.closest(CORNER)) return;
@@ -173,6 +192,7 @@
 	function nameBubble(a) {
 		a.name.textContent = elName(a.target);
 		a.up.disabled = a.target === a.target.closest(CORNER);
+		a.down.disabled = !childToward(a);
 		linkSetup(a);
 	}
 
@@ -367,7 +387,9 @@
 		var had = st.anns.filter(function (a) { return a.target === t; })[0];
 		// 한 번에 1개만 : 다른 요소를 고르면 앞에 고른 요소(적은 내용 포함)는 빠진다
 		if (!had) st.anns.slice().forEach(remove);
-		activate(had || makeAnn(t));
+		var ann = had || makeAnn(t);
+		if (e.target.nodeType === 1 && t.contains(e.target)) ann.origin = e.target;   // 처음 누른 곳 : 좁히기의 끝
+		activate(ann);
 	}, true);
 
 	doc.addEventListener('mousemove', function (e) {

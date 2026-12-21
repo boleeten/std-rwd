@@ -37,6 +37,9 @@
 .ced-bubble__up{order:3;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23181A1D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M10 15.5v-11M5.5 9 10 4.5 14.5 9'/%3E%3C/svg%3E") no-repeat center/20px;cursor:pointer}
 .ced-bubble__up:hover{background-color:#f8f8fa}
 .ced-bubble__up:disabled{opacity:.3;cursor:default}
+.ced-bubble__down{order:3;flex:none;width:36px;height:36px;margin-left:-8px;border:0;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23181A1D' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M10 4.5v11M5.5 11 10 15.5 14.5 11'/%3E%3C/svg%3E") no-repeat center/20px;cursor:pointer}/* 하위 요소로 좁히기 (위 화살표 버튼과 붙여 둔다) */
+.ced-bubble__down:hover{background-color:#f8f8fa}
+.ced-bubble__down:disabled{opacity:.3;cursor:default}
 .ced-bubble__inp{order:2}
 .ced-bubble__ok{order:4}
 .ced-bubble__ok:disabled{opacity:.3;cursor:default}
