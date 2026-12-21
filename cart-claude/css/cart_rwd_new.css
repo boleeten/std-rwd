@@ -139,6 +139,7 @@
 
 /* ---------- 결제금액 (PC) ---------- */
 .payBx{padding:32px 24px 28px;border:1px solid #37393c;background:#fff}
+.wrap.std-round .payBx{border-radius:20px}/* 라운드 설정 : 결제금액 박스 20 (팝업과 같은 값, 2026-12-21) */
 .payBx .mo-txt{display:none}
 .payBx-price{display:flex;flex-direction:column;gap:10px}
 .payBx-price dt{margin-bottom:10px;font-size:20px;font-weight:600;line-height:1.3}
