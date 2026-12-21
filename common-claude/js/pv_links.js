@@ -16,7 +16,7 @@
 	var REPO = 'https://github.com/boleeten/std-rwd/blob/main/';
 
 	/* 1. 첫 화면 목록의 묶음 (이 순서대로 나온다) */
-	var GROUPS = ['전시', '장바구니', '주문', '마이페이지'];
+	var GROUPS = ['전시', '장바구니', '주문', '마이페이지', '관리자'];
 
 	/* 2. 페이지 목록 : 같은 묶음 안에서는 적은 순서대로 나온다
 	      path 가 비어 있으면 아직 안 만든 페이지 (첫 화면에 안 나오고, 링크도 걸지 않음), group 이 비어 있으면 첫 화면에 안 나옴
@@ -28,7 +28,9 @@
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
 		login:  { name: '로그인', group: '', tag: 'rwd', path: '', desc: '' },
-		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' }
+		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' },
+		admin:  { name: '관리자 (UI 데모)', group: '관리자', tag: 'pc', path: 'admin-claude/admin.html',
+		          desc: '메인 코너 관리 목록 + Figma 등록/관리 팝업 4종(이미지, 바로가기, 상품, 기획전). 저장 기능 없음. 왼쪽 메뉴·목록·GNB·사이트 설정 화면은 Figma가 없어 임시 디자인.' }
 	};
 
 	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */

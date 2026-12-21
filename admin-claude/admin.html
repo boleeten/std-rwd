@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STANDARD_V3 | 관리자 (UI 데모)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- [신규] 관리자 UI 데모 전용. 저장 기능 없음, 실서버에 올리지 않는다 -->
+<link rel="stylesheet" href="css/admin.css?v=20261221b">
+</head>
+<body>
+<!-- WRAP -->
+<div class="adm">
+	<!-- HEADER (임시 디자인: Figma 없음) -->
+	<header class="adm-hd">
+		<h1 class="adm-hd__logo">STANDARD <span>관리자</span></h1>
+		<span class="adm-hd__badge">UI 데모 · 저장되지 않음</span>
+		<div class="adm-hd__util">
+			<a class="adm-hd__link" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
+			<a class="adm-hd__link" href="../index.html">작업 목록</a>
+		</div>
+	</header>
+	<!-- // HEADER -->
+
+	<!-- MENU (임시 디자인) -->
+	<nav class="adm-nav" aria-label="관리 메뉴">
+		<ul>
+			<li><button type="button" class="adm-nav__btn" data-view="main" aria-current="page">메인 화면 관리</button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="gnb">GNB 메뉴 관리</button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="site">사이트 설정</button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="links">페이지·링크</button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="history">저장 기록</button></li>
+		</ul>
+		<p class="adm-nav__note">왼쪽 메뉴와 목록 화면은 Figma에 없어 임시로 만든 화면입니다. 팝업 4종만 Figma 기준입니다.</p>
+	</nav>
+	<!-- // MENU -->
+
+	<!-- CONTENT -->
+	<main class="adm-cont" id="admCont">
+		<!-- 메인 화면 관리 -->
+		<section class="adm-view" data-view="main">
+			<div class="adm-view__hd">
+				<div>
+					<h2>메인 화면 관리</h2>
+					<p>코너 순서는 손잡이(<i class="adm-dots" aria-hidden="true"></i>)를 끌어서 바꿉니다. [관리]를 누르면 코너 종류에 맞는 등록/관리 팝업이 열립니다.</p>
+				</div>
+				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+			</div>
+			<div class="adm-box">
+				<table class="adm-table">
+					<colgroup><col style="width:48px"><col style="width:56px"><col><col style="width:190px"><col style="width:110px"><col style="width:80px"><col style="width:96px"></colgroup>
+					<thead><tr><th scope="col"><span class="ir">순서 바꾸기</span></th><th scope="col">순서</th><th scope="col">코너</th><th scope="col">종류</th><th scope="col">등록 / 진열</th><th scope="col">노출</th><th scope="col">관리</th></tr></thead>
+					<tbody id="cornerList"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- GNB 메뉴 관리 (임시 화면) -->
+		<section class="adm-view" data-view="gnb" hidden>
+			<div class="adm-view__hd">
+				<div>
+					<h2>GNB 메뉴 관리 <em class="adm-tag">임시 화면</em></h2>
+					<p>상단 메뉴의 이름, 연결 페이지, 순서, 노출을 바꿉니다. Figma 디자인이 없어 기능 확인용으로만 만들었습니다.</p>
+				</div>
+				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+			</div>
+			<div class="adm-box">
+				<h3 class="adm-box__tit">카테고리 메뉴 <span>(왼쪽)</span></h3>
+				<ul class="adm-gnb" id="gnbCate"></ul>
+				<button type="button" class="adm-btn adm-btn--ln adm-gnb__add" data-add="gnbCate">+ 메뉴 추가</button>
+			</div>
+			<div class="adm-box">
+				<h3 class="adm-box__tit">쇼핑 메뉴 <span>(오른쪽)</span></h3>
+				<ul class="adm-gnb" id="gnbShop"></ul>
+				<button type="button" class="adm-btn adm-btn--ln adm-gnb__add" data-add="gnbShop">+ 메뉴 추가</button>
+			</div>
+		</section>
+
+		<!-- 사이트 설정 (임시 화면) -->
+		<section class="adm-view" data-view="site" hidden>
+			<div class="adm-view__hd">
+				<div>
+					<h2>사이트 설정 <em class="adm-tag">임시 화면</em></h2>
+					<p>지금은 메인의 "AI로 수정하기 &gt; 사이트 설정"에 있는 항목입니다. 관리자로 옮기면 모든 방문자에게 같은 설정이 보입니다.</p>
+				</div>
+				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+			</div>
+			<div class="adm-box adm-set">
+				<div class="adm-set__row">
+					<strong>모서리</strong>
+					<div class="adm-seg" role="radiogroup" aria-label="모서리">
+						<label><input type="radio" name="setRound" value="rect" checked><span>사각</span></label>
+						<label><input type="radio" name="setRound" value="round"><span>라운드</span></label>
+					</div>
+				</div>
+				<div class="adm-set__row">
+					<strong>상품 썸네일 비율</strong>
+					<div class="adm-seg" role="radiogroup" aria-label="상품 썸네일 비율">
+						<label><input type="radio" name="setRatio" value="1" checked><span>1:1</span></label>
+						<label><input type="radio" name="setRatio" value="34"><span>3:4</span></label>
+					</div>
+				</div>
+				<div class="adm-set__row">
+					<strong>썸네일 회색 막</strong>
+					<label class="apop-tg"><input type="checkbox" id="setDim"><span class="ir">썸네일 회색 막</span></label>
+				</div>
+				<div class="adm-set__row adm-set__row--top">
+					<strong>브랜드 컬러</strong>
+					<div>
+						<div class="adm-chips" id="colorChips"></div>
+						<p class="adm-set__hint" id="colorName"></p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 페이지·링크 (임시 화면) -->
+		<section class="adm-view" data-view="links" hidden>
+			<div class="adm-view__hd">
+				<div>
+					<h2>페이지·링크 <em class="adm-tag">임시 화면</em></h2>
+					<p>링크 목록 파일(pv_links.js)의 내용입니다. 팝업의 "링크선택"도 이 페이지 목록을 씁니다.</p>
+				</div>
+			</div>
+			<div class="adm-box">
+				<h3 class="adm-box__tit">페이지</h3>
+				<table class="adm-table adm-table--plain"><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col">주소</th><th scope="col">상태</th></tr></thead><tbody id="pageList"></tbody></table>
+			</div>
+			<div class="adm-box">
+				<h3 class="adm-box__tit">버튼별 연결</h3>
+				<table class="adm-table adm-table--plain"><thead><tr><th scope="col">누르는 곳</th><th scope="col">가는 페이지</th></tr></thead><tbody id="linkList"></tbody></table>
+			</div>
+		</section>
+
+		<!-- 저장 기록 (임시 화면) -->
+		<section class="adm-view" data-view="history" hidden>
+			<div class="adm-view__hd">
+				<div>
+					<h2>저장 기록 <em class="adm-tag">임시 화면</em></h2>
+					<p>데모라서 아래는 예시입니다. 실제로는 AI 수정 도구의 저장 기록과 같은 목록이 나오고, 하나씩 되돌릴 수 있습니다.</p>
+				</div>
+			</div>
+			<div class="adm-box">
+				<table class="adm-table adm-table--plain">
+					<thead><tr><th scope="col">저장 시각</th><th scope="col">내용</th><th scope="col">되돌리기</th></tr></thead>
+					<tbody>
+						<tr><td>2026.12.21 14:20</td><td>메인 배너 이미지 3개 순서 변경</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
+						<tr><td>2026.12.21 11:05</td><td>GNB 메뉴 "SALE" 노출 끔</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
+						<tr><td>2026.12.20 17:42</td><td>브랜드 컬러 blue → purple</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+	<!-- // CONTENT -->
+</div>
+<!-- // WRAP -->
+
+<!-- 등록/관리 팝업 (Figma 기준). 내용은 admin.js 가 코너 종류에 맞춰 채운다 -->
+<div class="apop" id="apop" hidden>
+	<div class="apop-box" role="dialog" aria-modal="true" aria-labelledby="apopTitle">
+		<div class="apop-hd">
+			<h3 class="apop-hd__title" id="apopTitle"></h3>
+			<button type="button" class="apop-close" data-act="close" aria-label="닫기"></button>
+		</div>
+		<div class="apop-body">
+			<div class="apop-top" id="apopTop"></div>
+			<div class="apop-bar" id="apopBar"></div>
+			<ul class="apop-list" id="apopList"></ul>
+		</div>
+		<div class="apop-ft">
+			<button type="button" class="apop-ok" data-act="ok">확인</button>
+		</div>
+	</div>
+</div>
+
+<!-- 링크선택 (임시: Figma 없음) -->
+<div class="apop apop--sub" id="apopLink" hidden>
+	<div class="apop-box apop-box--sm" role="dialog" aria-modal="true" aria-labelledby="apopLinkTitle">
+		<div class="apop-hd">
+			<h3 class="apop-hd__title" id="apopLinkTitle">링크 선택 <em class="adm-tag">임시</em></h3>
+			<button type="button" class="apop-close" data-act="linkclose" aria-label="닫기"></button>
+		</div>
+		<ul class="apop-links" id="apopLinkList"></ul>
+	</div>
+</div>
+
+<div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
+
+<script src="../common-claude/js/pv_point.js?v=20261221b"></script>
+<script src="../common-claude/js/pv_links.js?v=20261221b"></script>
+<script src="js/admin.js?v=20261221b"></script>
+</body>
+</html>
