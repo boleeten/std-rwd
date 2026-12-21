@@ -133,8 +133,11 @@ $(function () {
 			$off.attr('aria-pressed', String(!isOn));
 			setPeek();
 		}
-		$off.on('click', function () { set(false); });
-		$on.on('click', function () { set(true); });
+		// 누른 값은 브라우저에 기억되어 장바구니 등 다른 페이지에도 적용된다 (common-claude/js/pv_point.js 의 pvSetting)
+		function save(isOn) { if (window.pvSetting) pvSetting.set(g.cls, isOn); else set(isOn); }
+		$off.on('click', function () { save(false); });
+		$on.on('click', function () { save(true); });
+		if (window.pvSetting) pvSetting.onChange(function () { set($wrap.hasClass(g.cls)); });
 		set($wrap.hasClass(g.cls));
 		$panel.append($box);
 	});

@@ -2,7 +2,8 @@
    [미리보기 전용] 실서버에 올리지 마세요.
    브랜드 컬러 선택 저장 : 고른 색(p-color_0~11)을 이 브라우저에 기억해 두고,
    이 파일을 부르는 모든 페이지(메인, 장바구니)의 .wrap[data-point] 를 바꾼다.
-   실서버에서는 관리자 설정이 data-point 값을 넣는다.
+   공통 설정(std-round 모서리, std-rectangle 썸네일 비율, std-dim 썸네일 박스)도 같은 방식으로 기억한다.
+   실서버에서는 관리자 설정이 data-point 값과 .wrap 클래스를 넣는다.
    ========================================================================== */
 (function () {
 	var KEY = 'std-point';
@@ -46,4 +47,33 @@
 	if (get()) apply(get());
 	// 다른 탭에서 바꾸면 이 탭도 따라 바뀐다
 	window.addEventListener('storage', function (e) { if (e.key === KEY && valid(e.newValue)) apply(e.newValue); });
+})();
+
+// 공통 설정 (std-round / std-rectangle / std-dim) : 메인에서 바꾼 값을 기억해 다른 페이지에도 적용
+(function () {
+	var KEY = 'std-setting';
+	var CLS = ['std-round', 'std-rectangle', 'std-dim'];
+	var listeners = [];
+	function load() {
+		var o = null;
+		try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+		return o && typeof o === 'object' ? o : {};
+	}
+	function apply(o) {
+		CLS.forEach(function (c) {
+			if (typeof o[c] !== 'boolean') return; // 고른 적 없는 설정은 페이지 HTML 그대로
+			[].forEach.call(document.querySelectorAll('.wrap[data-point]'), function (w) { w.classList.toggle(c, o[c]); });
+		});
+		listeners.forEach(function (fn) { fn(); });
+	}
+	function set(cls, on) {
+		if (CLS.indexOf(cls) < 0) return;
+		var o = load();
+		o[cls] = !!on;
+		try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+		apply(o);
+	}
+	window.pvSetting = { set: set, onChange: function (fn) { listeners.push(fn); } };
+	apply(load());
+	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
 })();
