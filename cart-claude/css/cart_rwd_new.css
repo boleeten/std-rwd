@@ -117,7 +117,7 @@
 .wrap.std-round .odr-product .gdImg,.wrap.std-round .lyr_odr_recommend .gdImg{border-radius:20px}/* 라운드 설정 : 추천상품 카드 20 (2026-12-21 결정) */
 .wrap.std-rectangle .odr-product .gdImg,.wrap.std-rectangle .lyr_odr_recommend .gdImg{aspect-ratio:3 / 4}/* 썸네일 비율 설정 3:4 */
 .odr-product .sp-wish,.lyr_odr_recommend .sp-wish{position:absolute;z-index:3;top:12px;right:12px;width:28px;height:28px;background:url(../img/heart.svg) no-repeat}
-.odr-product .sp-wish[aria-pressed='true'],.lyr_odr_recommend .sp-wish[aria-pressed='true']{background-image:url(../img/heart-fill.svg)}/* 찜 켜짐 : Heart Type=Fill 검정 (styleguide 3장) */
+.odr-product .sp-wish[aria-pressed='true'],.lyr_odr_recommend .sp-wish[aria-pressed='true']{background-image:url(../img/heart-fill.svg)}/* 찜 켜짐 : Heart Type=Fill. 색은 브랜드 컬러 (pv_point.css, styleguide 3장) */
 .odr-product .gdInfo,.lyr_odr_recommend .gdInfo{margin-top:16px;padding-right:24px}
 .odr-product .gdInfo > a,.lyr_odr_recommend .gdInfo > a{display:flex;flex-direction:column}
 .odr-product .gdsTitle,.lyr_odr_recommend .gdsTitle{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px}

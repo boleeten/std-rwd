@@ -17,3 +17,7 @@
 .wrap[data-point='p-color_9']{--c-point:#8e2aff}  /* purple-500 */
 .wrap[data-point='p-color_10']{--c-point:#fe2b74} /* magenta-500 */
 .wrap[data-point='p-color_11']{--c-point:#181818} /* black-500 */
+
+/* 찜(하트) 켜짐 = 브랜드 컬러 (2026-12-21 결정). 하트 모양만 svg 로 쓰고 색은 테마 색을 채운다.
+   실서버는 테마 CSS(std/)에서 sp-wish 켜짐 색을 p-color 마다 넣는다. */
+.wrap[data-point] .gdImg .sp-wish[aria-pressed='true']{background-image:none;background-color:var(--c-point);-webkit-mask:url(../img/heart-fill.svg) no-repeat 50% 50%/contain;mask:url(../img/heart-fill.svg) no-repeat 50% 50%/contain}
