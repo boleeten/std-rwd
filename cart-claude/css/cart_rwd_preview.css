@@ -144,3 +144,24 @@ img{vertical-align:top;border:0}
 	.mo-foot__sns{display:flex;gap:12px;margin-top:20px}
 	.mo-foot__copy{margin-top:20px;font-size:11px;letter-spacing:0}
 }
+
+/* ---------- [공통 대체] 팝업 layer-wrap (Figma 값. 실서버는 common.css 의 layer-* 와 cmUI openLyr 를 쓴다) ---------- */
+.layer-wrap{display:none;position:fixed;z-index:1000;inset:0;align-items:center;justify-content:center;padding:20px;background:rgba(24,26,29,.6)}
+.layer-wrap.is-open{display:flex}
+.layer-box{display:flex;flex-direction:column;position:relative;width:480px;max-width:100%;max-height:100%;border-radius:4px;background:#fff;overflow:hidden}
+.layer-box.lg{width:900px}
+.wrap.std-round .layer-box{border-radius:20px}
+.layer-box_hd{flex:none;height:90px;padding:0 76px}
+.layer-box_hd .title{overflow:hidden;padding-top:33px;font-size:24px;font-weight:600;line-height:32px;letter-spacing:-0.025em;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.layer-box_cont{flex:1 1 auto;min-height:0;overflow-y:auto}
+.layer-close{position:absolute;top:32px;right:28px;width:32px;height:32px;background:url(../img/lyr-close.svg) no-repeat 50% 50%}
+.btn-set{display:flex;flex:none;justify-content:center;gap:8px;padding:24px 32px 32px}
+.btn-set.full .btn{flex:1 1 0;min-width:0}
+.bar_scr::-webkit-scrollbar-track{background:transparent}
+@supports not selector(::-webkit-scrollbar){.bar_scr{scrollbar-width:thin;scrollbar-color:#dedee4 transparent}}
+.bar_scr::-webkit-scrollbar{width:6px}
+.bar_scr::-webkit-scrollbar-thumb{background:#dedee4}
+html.lyr-on{overflow:hidden}
+@media (max-width:599px){
+	.layer-wrap{padding:16px}
+}
