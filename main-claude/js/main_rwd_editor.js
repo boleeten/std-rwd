@@ -5,6 +5,7 @@
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
    - 저장 : 적용한 수정을 GitHub 저장소의 main_rwd.html, main_rwd_new.css 에 커밋한다 (/server/api/save.js)
    - 저장 기록 : 저장한 기록을 보고 하나씩 되돌린다 (/server/api/history.js)
+   - 링크 : 링크(a)를 고르면 말풍선에 링크 칸이 생긴다. 페이지를 고르거나 주소를 넣어 저장하면 common-claude/js/pv_links.js 에 저장 (/server/api/link.js, Claude 를 부르지 않음)
    - API 키·GitHub 토큰은 이 파일에 없다. Vercel 환경 변수에만 있다
    ========================================================================== */
 (function () {
@@ -129,8 +130,22 @@
 			'<p class="ced-bubble__name"></p>' +
 			'<button type="button" class="ced-bubble__up" aria-label="상위 요소로 넓히기" title="상위 요소로 넓히기"></button>' +
 			'<input type="text" class="ced-bubble__inp" placeholder="바꿀 내용을 입력하세요" aria-label="변경할 내용">' +
-			'<button type="button" class="ced-bubble__ok" aria-label="적기" disabled></button>');
+			'<button type="button" class="ced-bubble__ok" aria-label="적기" disabled></button>' +
+			'<div class="ced-link" hidden>' +
+				'<span class="ced-link__lab">링크</span>' +
+				'<select class="ced-link__sel" aria-label="연결할 페이지">' + linkOptions() + '</select>' +
+				'<button type="button" class="ced-link__save" disabled>링크 저장</button>' +
+				'<input type="text" class="ced-link__url" placeholder="https:// 또는 페이지 경로" aria-label="연결할 주소" hidden>' +
+				'<p class="ced-link__msg" hidden></p>' +
+			'</div>');
 		a.bubble.hidden = true;
+		a.lrow = a.bubble.querySelector('.ced-link'); a.lsel = a.bubble.querySelector('.ced-link__sel');
+		a.lurl = a.bubble.querySelector('.ced-link__url'); a.lsave = a.bubble.querySelector('.ced-link__save');
+		a.lmsg = a.bubble.querySelector('.ced-link__msg');
+		a.lsel.addEventListener('change', function () { linkChanged(a); if (a.lsel.value === '@url') a.lurl.focus(); });
+		a.lurl.addEventListener('input', function () { linkChanged(a); });
+		a.lurl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && !a.lsave.disabled) { e.preventDefault(); linkSave(a); } });
+		a.lsave.addEventListener('click', function () { linkSave(a); });
 		a.inp = a.bubble.querySelector('input'); a.ok = a.bubble.querySelector('.ced-bubble__ok');
 		a.up = a.bubble.querySelector('.ced-bubble__up'); a.name = a.bubble.querySelector('.ced-bubble__name');
 		a.up.addEventListener('click', function () { widen(a); });
@@ -158,6 +173,101 @@
 	function nameBubble(a) {
 		a.name.textContent = elName(a.target);
 		a.up.disabled = a.target === a.target.closest(CORNER);
+		linkSetup(a);
+	}
+
+	/* ---------- 링크 : 고른 요소가 링크(a)이거나 링크를 1개만 품고 있으면 말풍선에 링크 칸을 보여 준다 ---------- */
+	var PV = window.pvLinks;
+	function linkOptions() {
+		if (!PV) return '';
+		var h = '<option value="">연결 안 함</option>';
+		Object.keys(PV.pages).forEach(function (k) {
+			var p = PV.pages[k];
+			h += '<option value="' + k + '">' + esc(p.name) + (p.path ? '' : ' (만들기 전)') + '</option>';
+		});
+		return h + '<option value="@url">주소 직접 입력</option>';
+	}
+	function linkOf(t) {
+		var a = t.closest('a');
+		if (!a && t.querySelectorAll) { var as = t.querySelectorAll('a'); if (as.length === 1) a = as[0]; }
+		return a && a.closest(CORNER) ? a : null;
+	}
+	// pv_links.js 에 적을 위치 : 코너 기준 몇 번째 자식 (파일 원본과 같은 위치일 때만)
+	function linkSelOf(n) {
+		if (!srcOf(n)) return '';
+		var loc = locOf(n);
+		if (!loc.steps.length) return '';
+		return '[data-anchor="' + loc.anchor + '"]' + loc.steps.map(function (s) { return ' > ' + s.tag + ':nth-child(' + s.i + ')'; }).join('');
+	}
+	function savedOf(sel) { return PV ? PV.saved.filter(function (l) { return l.sel === sel; })[0] : null; }
+	function linkSetup(a) {
+		var L = PV && linkOf(a.target);
+		a.link = L; a.linkSel = L ? linkSelOf(L) : '';
+		a.lrow.hidden = !L;
+		if (!L) return;
+		a.lmsg.hidden = true;
+		a.lsel.disabled = a.lurl.disabled = !a.linkSel;
+		if (!a.linkSel) {
+			a.lmsg.textContent = srcDoc ? '이 링크는 파일에서 위치를 찾지 못해 저장할 수 없습니다.' : '파일을 읽는 중입니다. 잠시 뒤 다시 골라 주세요.';
+			a.lmsg.hidden = false; a.lsave.disabled = true; a.lurl.hidden = true;
+			return;
+		}
+		// 지금 연결된 값 : 저장한 링크 → 화면의 주소가 어느 페이지인지 → 그 밖의 주소
+		var sv = savedOf(a.linkSel), href = L.getAttribute('href') || '#', page = '', url = '';
+		if (sv) { page = sv.page || ''; url = sv.url || ''; }
+		else if (href !== '#') {
+			Object.keys(PV.pages).forEach(function (k) { if (PV.pages[k].path && PV.url(PV.pages[k].path) === L.href) page = k; });
+			if (!page) url = href;
+		}
+		a.lsel.value = url ? '@url' : page;
+		a.lurl.value = url;
+		a.linkStart = a.lsel.value + '|' + a.lurl.value;
+		linkChanged(a);
+	}
+	function linkValue(a) {
+		var v = a.lsel.value;
+		return v === '@url' ? { url: a.lurl.value.trim() } : v ? { page: v } : {};
+	}
+	function linkChanged(a) {
+		var isUrl = a.lsel.value === '@url';
+		a.lurl.hidden = !isUrl;
+		var same = a.lsel.value + '|' + (isUrl ? a.lurl.value : '') === a.linkStart;
+		var removeOnly = !a.lsel.value && !savedOf(a.linkSel);       // 저장한 적 없는 링크를 '연결 안 함' : 할 일 없음
+		a.lsave.disabled = same || removeOnly || (isUrl && !a.lurl.value.trim());
+		a.lsave.textContent = !a.lsel.value && savedOf(a.linkSel) ? '링크 지우기' : '링크 저장';
+	}
+
+	/* 링크 저장 : 암호 확인 → 서버(/api/link)가 pv_links.js 에 커밋 */
+	var linkPending = null;
+	function linkSave(a) {
+		if (!a.link || !a.linkSel || a.lsave.disabled) return;
+		var v = linkValue(a), sel = a.linkSel;
+		var target = v.page ? PV.pages[v.page].name + ' 페이지' : v.url ? v.url : '연결 안 함 (저장한 링크 지우기)';
+		linkPending = { el: a.link, body: { sel: sel, where: elName(a.link), page: v.page || '', url: v.url || '' } };
+		showMsg('링크 저장', '<ol><li><div><b>' + esc(elName(a.link)) + '</b><span>' + esc(target) + '</span></div></li></ol>' +
+			'<p class="ced-sheet__note">링크 목록 파일(common-claude/js/pv_links.js)에 바로 저장합니다. 저장 기록에서 되돌릴 수 있습니다.</p>' + passField(),
+			'<button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__linkgo is-primary">저장하기</button>');
+		(sheet.querySelector('#cedPass') || sheet.querySelector('.ced-sheet__linkgo')).focus();
+	}
+	function linkDo() {
+		if (!linkPending || !readPass()) return;
+		var job = linkPending;
+		showMsg('링크 저장하는 중…', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
+		post(LINK_URL, job.body).then(function (data) {
+			linkPending = null;
+			PV.saved.length = 0;
+			(data.saved || []).forEach(function (l) { PV.saved.push(l); });       // 화면의 목록도 서버와 같게
+			var sv = savedOf(job.body.sel);
+			job.el.setAttribute('href', sv ? PV.hrefOf(sv) || '#' : '#');
+			if (st.active) linkSetup(st.active);
+			var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+			showMsg('링크를 저장했습니다', '<p class="ced-sheet__note">지금 화면에는 바로 걸었습니다. ' + (local
+				? '내 컴퓨터 파일은 그대로라, 다른 화면에서도 쓰려면 저장소를 내려받아(pull) 주세요.'
+				: 'GitHub 화면 주소에는 1~2분 뒤 반영됩니다.') + (data.pages === false ? ' (화면용 gh-pages 반영은 실패해 따로 올려야 합니다)' : '') + '</p>' +
+				'<p class="ced-sheet__msg"><a href="' + esc(data.url) + '" target="_blank" rel="noopener">GitHub에서 바뀐 내용 보기</a></p>');
+		}).catch(function (err) {
+			showMsg('링크를 저장하지 못했습니다', '<p class="ced-sheet__msg is-error">' + esc(err.message || '연결할 수 없습니다.') + '</p>');
+		});
 	}
 
 	/* ---------- 배치 ---------- */
@@ -272,7 +382,7 @@
 	/* ---------- 키보드 ---------- */
 	doc.addEventListener('keydown', function (e) {
 		if (!st.on) return;
-		var typing = e.target.closest && e.target.closest('input, textarea, [contenteditable="true"]');
+		var typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]');
 		if (e.key === 'Escape') {
 			if (!sheet.hidden) sheet.hidden = true;
 			else if (st.active) deactivate(st.active);
@@ -285,6 +395,7 @@
 	// 중간 서버 주소 (Vercel Function, 코드는 /server). API 키·GitHub 토큰은 서버에만 있고 이 파일에는 없다
 	var ENDPOINT = 'https://std-rwd-claude-edit.vercel.app/api/claude-edit';
 	var SAVE_URL = ENDPOINT.replace(/claude-edit$/, 'save');
+	var LINK_URL = ENDPOINT.replace(/claude-edit$/, 'link');
 	var PASS_KEY = 'ced-pass';
 	// 보낼 때마다 한 묶음(step) : { items: [{ live 전·후, src 전·후, loc, beforeText, after }], css, style, requests, saved }
 	var undoStack = [];
@@ -599,6 +710,7 @@
 		else if (e.target.closest('.ced-sheet__undo')) undo();
 		else if (e.target.closest('.ced-sheet__save')) openSave();
 		else if (e.target.closest('.ced-sheet__dosave')) save();
+		else if (e.target.closest('.ced-sheet__linkgo')) linkDo();
 		else if (e.target.closest('.ced-sheet__histgo, .ced-sheet__histback')) loadHistory();
 		else if (e.target.closest('.ced-hist__undo')) askRevert(+e.target.closest('.ced-hist__undo').getAttribute('data-i'));
 		else if (e.target.closest('.ced-sheet__revert')) doRevert(+e.target.closest('.ced-sheet__revert').getAttribute('data-i'));
@@ -606,6 +718,7 @@
 	sheet.addEventListener('keydown', function (e) {
 		if (e.key !== 'Enter' || e.target.id !== 'cedPass') return;
 		if (sheet.querySelector('.ced-sheet__dosave')) save();
+		else if (sheet.querySelector('.ced-sheet__linkgo')) linkDo();
 		else if (sheet.querySelector('.ced-sheet__histgo')) loadHistory();
 		else send();
 	});

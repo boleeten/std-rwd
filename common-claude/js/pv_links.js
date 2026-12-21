@@ -40,21 +40,36 @@
 		{ where: '헤더 마이페이지 아이콘',       sel: '.head-util a:has(img[src*="ico-mypage"])',  page: 'mypage' }
 	];
 
+	/* 4. 수정 도구로 저장한 링크 : 메인의 "AI로 수정하기"에서 요소를 고르고 링크를 저장하면 서버(/server/api/link.js)가 이 목록만 바꾼다.
+	      한 줄에 하나, JSON 형식. page 는 위 PAGES 의 이름(main, cart …), url 은 직접 넣은 주소.
+	      아래 두 표시 줄(@saved-links)은 지우지 않는다 */
+	/* @saved-links-start */
+	var SAVED_LINKS = [];
+	/* @saved-links-end */
+
 	/* 저장소 맨 위 폴더 주소 : 이 파일(common-claude/js/)에서 두 단계 위 */
 	var me = document.currentScript || document.querySelector('script[src*="pv_links.js"]');
 	var root = new URL('../../', me.src);
 
-	LINKS.forEach(function (l) {
+	function hrefOf(l) {
+		if (l.url) return /^\s*javascript:/i.test(l.url) ? '' : l.url;
 		var p = PAGES[l.page];
-		if (!p || !p.path) return;
+		return p && p.path ? new URL(p.path, root).href : '';
+	}
+	// force : 수정 도구로 저장한 링크는 HTML 에 적힌 주소보다 먼저
+	function link(l, force) {
+		var href = hrefOf(l);
+		if (!href) return;
 		var els;
 		try { els = document.querySelectorAll(l.sel); } catch (e) { return; }
 		[].forEach.call(els, function (a) {
 			var h = a.getAttribute('href');
-			if (h && h !== '#') return;               // 이미 주소가 있으면 건드리지 않음
-			a.setAttribute('href', new URL(p.path, root).href);
+			if (!force && h && h !== '#') return;     // 이미 주소가 있으면 건드리지 않음
+			a.setAttribute('href', href);
 		});
-	});
+	}
+	LINKS.forEach(function (l) { link(l, false); });
+	SAVED_LINKS.forEach(function (l) { link(l, true); });
 
 	/* 모바일 '이전 페이지' 버튼 : 브라우저 뒤로 가기 */
 	[].forEach.call(document.querySelectorAll('.mo-head__back'), function (a) {
@@ -63,5 +78,5 @@
 		});
 	});
 
-	window.pvLinks = { repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, url: function (path) { return new URL(path, root).href; } };
+	window.pvLinks = { repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
 })();

@@ -130,3 +130,15 @@ html.ced-on .root-main #contents button{cursor:default}
 .ced-bar .ced-more .pv-color__chip{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(24,26,29,.08)}
 .ced-bar .ced-more .pv-color__chip:hover{transform:scale(1.1)}
 .ced-bar .ced-more .pv-color__chip[aria-pressed="true"]{border:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #181a1d}
+/* 말풍선 > 링크 칸 : 링크(a)를 골랐을 때만 보인다 */
+.ced-link{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0 -8px;padding:8px 0 0 8px;border-top:1px solid #ecedf2}
+.ced-link[hidden]{display:none}
+.ced-link__lab{flex:none;font-size:13px;font-weight:600;color:#181a1d}
+.ced-link__sel{flex:1;min-width:0;height:32px;padding:0 28px 0 10px;border:1px solid #dedee4;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%2354565B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;-webkit-appearance:none;appearance:none;font:inherit;font-size:13px;color:#181a1d;cursor:pointer}
+.ced-link__sel:focus,.ced-link__url:focus{border-color:#181a1d;outline:0}
+.ced-link__sel:disabled{color:#b1b3b8;cursor:default}
+.ced-link__save{flex:none;height:32px;padding:0 10px;border:0;border-radius:8px;background:#181a1d;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ced-link__save:disabled{background:#ecedf2;color:#b1b3b8;cursor:default}
+.ced-link__url{flex:0 0 100%;height:32px;padding:0 10px;border:1px solid #dedee4;border-radius:8px;font:inherit;font-size:13px;color:#181a1d}
+.ced-link__url[hidden]{display:none}
+.ced-link__msg{flex:0 0 100%;font-size:12px;line-height:16px;color:#ed1c24}

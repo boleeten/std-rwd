@@ -4,10 +4,11 @@
 //            같은 자리를 나중에 다시 고쳤으면 되돌리지 않고 이유를 알려 준다
 import { structuredPatch, reversePatch, applyPatch } from "diff";
 import { cors, json, passOk } from "../lib/http.js";
-import { gh, readFile, commitFiles, githubError, BRANCH, HTML_PATH, CSS_PATH, SAVE_PREFIX, REVERT_PREFIX } from "../lib/github.js";
+import { gh, readFile, commitFiles, githubError, BRANCH, HTML_PATH, CSS_PATH, LINKS_PATH, SAVE_PREFIX, LINK_PREFIX, REVERT_PREFIX } from "../lib/github.js";
 
 const LIST_SIZE = 30;
-const FILES = [HTML_PATH, CSS_PATH];
+const FILES = [HTML_PATH, CSS_PATH, LINKS_PATH];
+const isSave = (msg) => msg.startsWith(SAVE_PREFIX) || msg.startsWith(LINK_PREFIX);   // 수정 저장 + 링크 저장
 
 function parseSave(c) {
   const lines = c.commit.message.split("\n");
@@ -21,7 +22,15 @@ function parseSave(c) {
 }
 
 async function list() {
-  const commits = await gh("GET", `/commits?sha=${BRANCH}&path=main-claude&per_page=100`);
+  // 메인 폴더와 링크 목록 파일의 기록을 합쳐 최근 것부터
+  const [a, b] = await Promise.all([
+    gh("GET", `/commits?sha=${BRANCH}&path=main-claude&per_page=100`),
+    gh("GET", `/commits?sha=${BRANCH}&path=${LINKS_PATH}&per_page=100`),
+  ]);
+  const seen = new Set();
+  const commits = [...a, ...b]
+    .filter((c) => !seen.has(c.sha) && seen.add(c.sha))
+    .sort((x, y) => new Date(y.commit.author.date) - new Date(x.commit.author.date));
   const reverted = new Set();
   for (const c of commits) {
     if (!c.commit.message.startsWith(REVERT_PREFIX)) continue;
@@ -29,7 +38,7 @@ async function list() {
     if (m) reverted.add(m[1]);
   }
   return commits
-    .filter((c) => c.commit.message.startsWith(SAVE_PREFIX))
+    .filter((c) => isSave(c.commit.message))
     .slice(0, LIST_SIZE)
     .map((c) => ({ ...parseSave(c), reverted: reverted.has(c.sha) }));
 }
@@ -45,7 +54,7 @@ function undoFile(before, after, now) {
 
 async function revert(sha) {
   const target = await gh("GET", `/commits/${sha}`);
-  if (!target.commit.message.startsWith(SAVE_PREFIX)) {
+  if (!isSave(target.commit.message)) {
     return { status: 400, body: { error: "수정 도구로 저장한 기록만 되돌릴 수 있습니다." } };
   }
   const already = (await list()).find((s) => s.sha === sha);
@@ -57,6 +66,7 @@ async function revert(sha) {
   let changed = false;
   for (const path of FILES) {
     const [before, after, now] = await Promise.all([readFile(path, parent), readFile(path, sha), readFile(path, head)]);
+    if (before == null || now == null) continue;                  // 그 시점에 없던 파일 : 건드리지 않음
     const out = undoFile(before, after, now);
     if (out === null) {
       return { status: 409, body: { error: "그 뒤에 같은 자리를 다시 고쳐서 이 기록만 되돌릴 수 없습니다. 더 최근 기록부터 되돌리거나 퍼블리셔에게 요청해 주세요." } };

@@ -4,7 +4,9 @@ export const BRANCH = "main";
 export const PAGES_BRANCH = "gh-pages";
 export const HTML_PATH = "main-claude/main_rwd.html";
 export const CSS_PATH = "main-claude/css/main_rwd_new.css";
+export const LINKS_PATH = "common-claude/js/pv_links.js";
 export const SAVE_PREFIX = "메인: Claude 수정 저장";
+export const LINK_PREFIX = "메인: 링크 저장";
 export const REVERT_PREFIX = "메인: Claude 수정 되돌림";
 
 export async function gh(method, path, body) {
@@ -38,7 +40,7 @@ export async function readFile(path, ref) {
   }
 }
 
-// 메인 HTML·CSS 두 파일을 한 번에 커밋하고 main 과 gh-pages 를 옮긴다
+// 파일 여러 개(메인 HTML·CSS, 링크 목록)를 한 번에 커밋하고 main 과 gh-pages 를 옮긴다
 export async function commitFiles(baseSha, files, message) {
   const baseCommit = await gh("GET", `/git/commits/${baseSha}`);
   const tree = await gh("POST", "/git/trees", {
