@@ -76,6 +76,7 @@
 .pay-opt__row{display:flex;align-items:center;justify-content:space-between;gap:20px;height:46px;margin-top:16px;padding-left:28px}
 .qty.sm{width:104px;height:32px}/* [신규] 수량 32 */
 .qty.sm .minus,.qty.sm .plus{width:32px;height:32px}
+/* [신규] qty sm 라운드 : 실서버 qty(36) 8 / sd(28) 6 사이라 qty 와 같은 8 (확인 필요) */
 .pay-opt__price{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px}
 .pay-opt__price .txt{font-size:14px;line-height:20px}
 .pay-opt__price .gdsPrice-prc{display:flex;align-items:center;gap:1px}

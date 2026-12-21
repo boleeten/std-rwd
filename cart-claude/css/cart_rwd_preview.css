@@ -50,6 +50,7 @@ img{vertical-align:top;border:0}
 .chk input:disabled + label{cursor:default}
 .chk input:disabled + label:before{background-color:#f1f1f5}
 .chk input:focus-visible + label:before{outline:2px solid #181a1d;outline-offset:2px}
+.wrap.std-round .chk label:before{border-radius:50%}/* 라운드 설정 : 체크박스 동그라미 (실서버 값) */
 
 /* ---------- [공통 대체] 수량 qty ---------- */
 .qty{display:inline-flex;vertical-align:top}
@@ -57,6 +58,13 @@ img{vertical-align:top;border:0}
 .qty .minus,.qty .plus{flex:none;border:1px solid #dedee4;background:#fff no-repeat 50% 50%/12px}
 .qty .minus{order:1;border-radius:4px 0 0 4px;background-image:url(../img/minus.svg)}
 .qty .plus{order:3;border-radius:0 4px 4px 0;background-image:url(../img/plus.svg)}
+/* 라운드 설정 : 수량 qty 8 / sd 6 / pg 10 (실서버 값) */
+.wrap.std-round .qty .minus{border-radius:8px 0 0 8px}
+.wrap.std-round .qty .plus{border-radius:0 8px 8px 0}
+.wrap.std-round .qty.sd .minus{border-radius:6px 0 0 6px}
+.wrap.std-round .qty.sd .plus{border-radius:0 6px 6px 0}
+.wrap.std-round .qty.pg .minus{border-radius:10px 0 0 10px}
+.wrap.std-round .qty.pg .plus{border-radius:0 10px 10px 0}
 
 /* ---------- [공통 대체] HEADER ---------- */
 .header{background:#fff}
