@@ -113,6 +113,7 @@
 .odr-product .gdsList-wrap > li{position:relative}
 .odr-product .gdsList-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .odr-product .gdImg,.lyr_odr_recommend .gdImg{aspect-ratio:1 / 1;border-radius:4px}
+.wrap.std-round .odr-product .gdImg,.wrap.std-round .lyr_odr_recommend .gdImg{border-radius:20px}/* 라운드 설정 : 추천상품 카드 20 (2026-12-21 결정) */
 .odr-product .sp-wish,.lyr_odr_recommend .sp-wish{position:absolute;z-index:3;top:12px;right:12px;width:28px;height:28px;background:url(../img/heart.svg) no-repeat}
 .odr-product .gdInfo,.lyr_odr_recommend .gdInfo{margin-top:16px;padding-right:24px}
 .odr-product .gdInfo > a,.lyr_odr_recommend .gdInfo > a{display:flex;flex-direction:column}
