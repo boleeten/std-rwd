@@ -73,7 +73,8 @@
 		try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
 		apply(o);
 	}
-	window.pvSetting = { set: set, onChange: function (fn) { listeners.push(fn); } };
+	function has(cls) { return typeof load()[cls] === 'boolean'; }
+	window.pvSetting = { set: set, has: has, onChange: function (fn) { listeners.push(fn); } };
 	apply(load());
 	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
 })();

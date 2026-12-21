@@ -138,6 +138,8 @@ $(function () {
 		$off.on('click', function () { save(false); });
 		$on.on('click', function () { save(true); });
 		if (window.pvSetting) pvSetting.onChange(function () { set($wrap.hasClass(g.cls)); });
+		// 한 번도 고른 적 없으면 메인 기본값(시안 기준)을 저장해 다른 페이지도 메인과 같게 보이게 한다
+		if (window.pvSetting && !pvSetting.has(g.cls)) pvSetting.set(g.cls, $wrap.hasClass(g.cls));
 		set($wrap.hasClass(g.cls));
 		$panel.append($box);
 	});
