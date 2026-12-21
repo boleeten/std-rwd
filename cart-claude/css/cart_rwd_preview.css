@@ -150,7 +150,7 @@ img{vertical-align:top;border:0}
 .layer-wrap.is-open{display:flex}
 .layer-box{display:flex;flex-direction:column;position:relative;width:480px;max-width:100%;max-height:100%;border-radius:4px;background:#fff;overflow:hidden}
 .layer-box.lg{width:900px}
-.wrap.std-round .layer-box{border-radius:20px}
+.wrap.std-round .layer-box{border-radius:20px}/* 라운드 설정 : 모든 팝업 20 (2026-12-21 결정) */
 .layer-box_hd{flex:none;height:90px;padding:0 76px}
 .layer-box_hd .title{overflow:hidden;padding-top:33px;font-size:24px;font-weight:600;line-height:32px;letter-spacing:-0.025em;text-align:center;text-overflow:ellipsis;white-space:nowrap}
 .layer-box_cont{flex:1 1 auto;min-height:0;overflow-y:auto}
