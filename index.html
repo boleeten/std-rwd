@@ -61,57 +61,15 @@
 	<div class="idx-head">
 		<h1>STANDARD_RWD 디자인</h1>
 		<p>Figma 시안을 실서버 퍼블리싱 방식에 맞춰 만든 정적 화면입니다.</p>
-		<p class="note">미리보기용 화면이라 실서버 슬라이드(Swiper)·탭 기능 대신 비슷한 동작으로 움직입니다. 화면 왼쪽 아래 버튼으로 라운드/사각, 썸네일 비율을 바꿔 볼 수 있습니다.</p>
+		<p class="note">미리보기용 화면이라 실서버 슬라이드(Swiper)·탭 기능 대신 비슷한 동작으로 움직입니다. 메인 화면의 "AI로 수정하기" &gt; "사이트 설정"에서 라운드/사각, 썸네일 비율, 브랜드 컬러를 바꿔 볼 수 있습니다.</p>
 	</div>
 	<!-- // 머리말 -->
 
 	<!-- 화면 -->
 	<div class="idx-sec">
 		<h2>화면</h2>
-		<div class="idx-group">
-			<h3>전시 <span class="cnt">1</span></h3>
-			<ul>
-				<li class="idx-row">
-					<div class="idx-row__info">
-						<div class="idx-row__top"><h4>패션 메인</h4><span class="tag rwd">반응형</span></div>
-						<p>PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.</p>
-						<span class="path">main-claude/main_rwd.html</span>
-					</div>
-					<div class="idx-row__btns">
-						<a class="view" href="main-claude/main_rwd.html">화면 보기</a>
-						<a href="https://github.com/boleeten/std-rwd/blob/main/main-claude/main_rwd.html" target="_blank" rel="noopener">코드 보기</a>
-					</div>
-				</li>
-			</ul>
-		</div>
-		<div class="idx-group">
-			<h3>장바구니 <span class="cnt">1</span></h3>
-			<ul>
-				<li class="idx-row">
-					<div class="idx-row__info">
-						<div class="idx-row__top"><h4>장바구니</h4><span class="tag rwd">반응형</span></div>
-						<p>새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.</p>
-						<span class="path">cart-claude/cart_rwd.html</span>
-					</div>
-					<div class="idx-row__btns">
-						<a class="view" href="cart-claude/cart_rwd.html">화면 보기</a>
-						<a href="https://github.com/boleeten/std-rwd/blob/main/cart-claude/cart_rwd.html" target="_blank" rel="noopener">코드 보기</a>
-					</div>
-				</li>
-			</ul>
-		</div>
-		<div class="idx-group">
-			<h3>주문 <span class="cnt">0</span></h3>
-			<ul>
-				<li class="idx-empty">아직 만든 화면이 없습니다.</li>
-			</ul>
-		</div>
-		<div class="idx-group">
-			<h3>마이페이지 <span class="cnt">0</span></h3>
-			<ul>
-				<li class="idx-empty">아직 만든 화면이 없습니다.</li>
-			</ul>
-		</div>
+		<!-- 페이지 목록 : common-claude/js/pv_links.js 의 PAGES 로 아래 스크립트가 그린다. 새 페이지는 그 파일에만 추가한다 -->
+		<div id="idxPages"></div>
 	</div>
 	<!-- // 화면 -->
 
@@ -128,5 +86,45 @@
 
 	<p class="idx-foot">저장소: <a href="https://github.com/boleeten/std-rwd" target="_blank" rel="noopener">github.com/boleeten/std-rwd</a></p>
 </div>
+<script src="common-claude/js/pv_links.js?v=20261221c"></script>
+<script>
+	/* 페이지 목록 그리기 : pv_links.js 의 묶음(GROUPS)과 페이지(PAGES)를 읽어 만든다 */
+	(function () {
+		var L = window.pvLinks, box = document.getElementById('idxPages');
+		if (!L || !box) return;
+		var TAG = { rwd: '반응형', pc: 'PC', draft: '작업중' };
+		function el(tag, cls, text) {
+			var e = document.createElement(tag);
+			if (cls) e.className = cls;
+			if (text != null) e.textContent = text;
+			return e;
+		}
+		L.groups.forEach(function (g) {
+			var list = Object.keys(L.pages).map(function (k) { return L.pages[k]; })
+				.filter(function (p) { return p.group === g && p.path; });
+			var wrap = el('div', 'idx-group');
+			var h3 = el('h3', null, g + ' ');
+			h3.appendChild(el('span', 'cnt', String(list.length)));
+			wrap.appendChild(h3);
+			var ul = el('ul');
+			if (!list.length) ul.appendChild(el('li', 'idx-empty', '아직 만든 화면이 없습니다.'));
+			list.forEach(function (p) {
+				var li = el('li', 'idx-row'), info = el('div', 'idx-row__info'), top = el('div', 'idx-row__top');
+				top.appendChild(el('h4', null, p.name));
+				if (TAG[p.tag]) top.appendChild(el('span', 'tag ' + p.tag, TAG[p.tag]));
+				info.appendChild(top);
+				if (p.desc) info.appendChild(el('p', null, p.desc));
+				info.appendChild(el('span', 'path', p.path));
+				var btns = el('div', 'idx-row__btns');
+				var view = el('a', 'view', '화면 보기'); view.href = p.path;
+				var code = el('a', null, '코드 보기'); code.href = L.repo + p.path; code.target = '_blank'; code.rel = 'noopener';
+				btns.appendChild(view); btns.appendChild(code);
+				li.appendChild(info); li.appendChild(btns); ul.appendChild(li);
+			});
+			wrap.appendChild(ul);
+			box.appendChild(wrap);
+		});
+	})();
+</script>
 </body>
 </html>

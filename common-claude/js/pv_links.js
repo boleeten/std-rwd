@@ -1,25 +1,37 @@
 /* ==========================================================================
    [미리보기 전용] 실서버에 올리지 마세요. (실서버 주소는 개발자가 연결한다)
-   페이지 링크 목록 : 미리보기 페이지끼리 눌러서 오갈 수 있게 링크를 자동으로 건다.
+   페이지 링크 목록 : 미리보기 페이지끼리 눌러서 오갈 수 있게 링크를 자동으로 걸고,
+   첫 화면(index.html)의 페이지 목록도 이 목록으로 그린다.
    HTML 에는 실서버처럼 href="#" 를 그대로 두고, 이 파일이 화면에서만 주소를 넣는다.
 
    새 페이지를 만들면
-   1) PAGES 에 한 줄 추가 (주소는 저장소 맨 위 폴더 기준)
+   1) PAGES 에 한 줄 추가 : 주소(저장소 맨 위 폴더 기준), 묶음, 표시(반응형/PC/작업중), 설명
+      → 첫 화면 목록에 자동으로 나온다
    2) 그 페이지로 가는 버튼이 있으면 LINKS 에 한 줄 추가
    3) 새 페이지 HTML 맨 아래에 이 파일을 부른다
       <script src="../common-claude/js/pv_links.js"></script>
    ========================================================================== */
 (function () {
-	/* 1. 페이지 목록 : path 가 없으면 아직 안 만든 페이지 (링크를 걸지 않음) */
+	/* 저장소 주소 : 첫 화면의 '코드 보기' 버튼에 쓴다 */
+	var REPO = 'https://github.com/boleeten/std-rwd/blob/main/';
+
+	/* 1. 첫 화면 목록의 묶음 (이 순서대로 나온다) */
+	var GROUPS = ['전시', '장바구니', '주문', '마이페이지'];
+
+	/* 2. 페이지 목록 : 같은 묶음 안에서는 적은 순서대로 나온다
+	      path 가 비어 있으면 아직 안 만든 페이지 (첫 화면에 안 나오고, 링크도 걸지 않음), group 이 비어 있으면 첫 화면에 안 나옴
+	      tag : 'rwd' 반응형 / 'pc' PC / 'draft' 작업중 */
 	var PAGES = {
-		main:  { name: '메인',     path: 'main-claude/main_rwd.html' },
-		cart:  { name: '장바구니', path: 'cart-claude/cart_rwd.html' },
-		order: { name: '주문서',   path: '' },
-		login: { name: '로그인',   path: '' },
-		mypage:{ name: '마이페이지', path: '' }
+		main:   { name: '패션 메인', group: '전시', tag: 'rwd', path: 'main-claude/main_rwd.html',
+		          desc: 'PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.' },
+		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
+		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
+		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
+		login:  { name: '로그인', group: '', tag: 'rwd', path: '', desc: '' },
+		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' }
 	};
 
-	/* 2. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
+	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
 	var LINKS = [
 		{ where: '로고 (PC, 모바일)',           sel: '.head-wrap .logo a, .mo-head__logo a', page: 'main' },
 		{ where: '모바일 홈 버튼',               sel: '.mo-head__home',                       page: 'main' },
@@ -51,5 +63,5 @@
 		});
 	});
 
-	window.pvLinks = { pages: PAGES, links: LINKS };
+	window.pvLinks = { repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, url: function (path) { return new URL(path, root).href; } };
 })();
