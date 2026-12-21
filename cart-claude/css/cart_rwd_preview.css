@@ -23,10 +23,10 @@ img{vertical-align:top;border:0}
 .accessibility a{position:absolute;left:-9999px}
 .accessibility a:focus{left:0;top:0;z-index:100;padding:8px;background:#fff}
 
-/* point color : 실서버는 data-point 테마. 이 시안(Figma)의 브랜드색 #1A55F9 로 흉내 */
-.wrap[data-point='p-color_0'] .sp-tx{color:#1a55f9}
-.wrap[data-point='p-color_0'] .sp-bg,
-.wrap[data-point='p-color_0'] .sp-bgc{background-color:#1a55f9;color:#fff}
+/* point color : 실서버는 data-point 테마. 12가지 색값은 common-claude/css/pv_point.css (예전 시안 색 #1A55F9 대신 blue-500 #486AF4) */
+.wrap[data-point] .sp-tx{color:var(--c-point)}
+.wrap[data-point] .sp-bg,
+.wrap[data-point] .sp-bgc{background-color:var(--c-point);color:#fff}
 
 /* ---------- [공통 대체] 버튼 (Figma 높이) ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 16px;border-radius:4px;background:#37393c;color:#fff;font-size:15px;font-weight:600;line-height:22px;text-align:center;white-space:nowrap}
@@ -36,8 +36,8 @@ img{vertical-align:top;border:0}
 .btn.xs{height:24px;padding:0 8px;font-size:12px;font-weight:400;border-radius:2px}
 .btn.ln{border:1px solid #dedee4;background:#fff;color:#181a1d}
 .btn.sp{border:0}
-.wrap[data-point='p-color_0'] .btn.sp{background:#1a55f9;color:#fff}
-.wrap[data-point='p-color_0'] .btn.ln.sp{border:1px solid #1a55f9;background:#fff;color:#1a55f9}
+.wrap[data-point] .btn.sp{background:var(--c-point);color:#fff}
+.wrap[data-point] .btn.ln.sp{border:1px solid var(--c-point);background:#fff;color:var(--c-point)}
 .btn.xs.ln{border-color:#ecedf2}
 .wrap.std-round .btn{border-radius:10px}
 
@@ -46,7 +46,7 @@ img{vertical-align:top;border:0}
 .chk input{position:absolute;left:0;top:0;width:20px;height:20px;margin:0;opacity:0}
 .chk label{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer}
 .chk label:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/chk-off.svg?v=2) no-repeat 50% 50%/12px}
-.wrap[data-point='p-color_0'] .chk input:checked + label:before{border-color:#1a55f9;background-color:#1a55f9;background-image:url(../img/chk-on.svg?v=2)}
+.wrap[data-point] .chk input:checked + label:before{border-color:var(--c-point);background-color:var(--c-point);background-image:url(../img/chk-on.svg?v=2)}
 .chk input:disabled + label{cursor:default}
 .chk input:disabled + label:before{background-color:#f1f1f5}
 .chk input:focus-visible + label:before{outline:2px solid #181a1d;outline-offset:2px}

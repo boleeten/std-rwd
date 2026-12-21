@@ -1,0 +1,49 @@
+/* ==========================================================================
+   [미리보기 전용] 실서버에 올리지 마세요.
+   브랜드 컬러 선택 저장 : 고른 색(p-color_0~11)을 이 브라우저에 기억해 두고,
+   이 파일을 부르는 모든 페이지(메인, 장바구니)의 .wrap[data-point] 를 바꾼다.
+   실서버에서는 관리자 설정이 data-point 값을 넣는다.
+   ========================================================================== */
+(function () {
+	var KEY = 'std-point';
+	var LIST = [
+		{ id: 'p-color_0', name: 'blue', color: '#486af4' },
+		{ id: 'p-color_1', name: 'red', color: '#ef4646' },
+		{ id: 'p-color_2', name: 'orange', color: '#ff4e00' },
+		{ id: 'p-color_3', name: 'yellow', color: '#ffa800' },
+		{ id: 'p-color_4', name: 'brown', color: '#a9804d' },
+		{ id: 'p-color_5', name: 'gbrown', color: '#83705b' },
+		{ id: 'p-color_6', name: 'green', color: '#1fa06e' },
+		{ id: 'p-color_7', name: 'teal', color: '#22ced4' },
+		{ id: 'p-color_8', name: 'sblue', color: '#3c95f3' },
+		{ id: 'p-color_9', name: 'purple', color: '#8e2aff' },
+		{ id: 'p-color_10', name: 'magenta', color: '#fe2b74' },
+		{ id: 'p-color_11', name: 'black', color: '#181818' }
+	];
+	var listeners = [];
+	function valid(id) { return LIST.some(function (c) { return c.id === id; }); }
+	function get() {
+		var v = null;
+		try { v = localStorage.getItem(KEY); } catch (e) {}
+		return valid(v) ? v : null;
+	}
+	function apply(id) {
+		if (!valid(id)) return;
+		[].forEach.call(document.querySelectorAll('.wrap[data-point]'), function (w) { w.setAttribute('data-point', id); });
+		listeners.forEach(function (fn) { fn(id); });
+	}
+	function set(id) {
+		if (!valid(id)) return;
+		try { localStorage.setItem(KEY, id); } catch (e) {}
+		apply(id);
+	}
+	function current() {
+		var w = document.querySelector('.wrap[data-point]');
+		return w ? w.getAttribute('data-point') : LIST[0].id;
+	}
+	window.pvPoint = { list: LIST, get: current, set: set, onChange: function (fn) { listeners.push(fn); } };
+	// 저장된 색이 있으면 바로 적용 (없으면 HTML 의 data-point 그대로)
+	if (get()) apply(get());
+	// 다른 탭에서 바꾸면 이 탭도 따라 바뀐다
+	window.addEventListener('storage', function (e) { if (e.key === KEY && valid(e.newValue)) apply(e.newValue); });
+})();

@@ -1,0 +1,19 @@
+@charset "utf-8";
+/* ==========================================================================
+   [미리보기 전용] 실서버에 올리지 마세요.
+   브랜드(포인트) 컬러 12가지 : 실서버의 .wrap[data-point="p-color_0~11"] 테마를 흉내 낸다.
+   각 페이지의 미리보기 CSS 는 sp-tx, sp-bg, btn.sp, 체크박스 등에서 var(--c-point) 를 쓴다.
+   선택은 사이트 설정(메인 AI 수정 도구) > 브랜드 컬러, 저장은 common-claude/js/pv_point.js
+   ========================================================================== */
+.wrap[data-point='p-color_0']{--c-point:#486af4}  /* blue-500 */
+.wrap[data-point='p-color_1']{--c-point:#ef4646}  /* red-500 */
+.wrap[data-point='p-color_2']{--c-point:#ff4e00}  /* orange-500 */
+.wrap[data-point='p-color_3']{--c-point:#ffa800}  /* yellow-500 */
+.wrap[data-point='p-color_4']{--c-point:#a9804d}  /* brown-500 */
+.wrap[data-point='p-color_5']{--c-point:#83705b}  /* gbrown-500 */
+.wrap[data-point='p-color_6']{--c-point:#1fa06e}  /* green-500 */
+.wrap[data-point='p-color_7']{--c-point:#22ced4}  /* teal-500 */
+.wrap[data-point='p-color_8']{--c-point:#3c95f3}  /* sblue-500 */
+.wrap[data-point='p-color_9']{--c-point:#8e2aff}  /* purple-500 */
+.wrap[data-point='p-color_10']{--c-point:#fe2b74} /* magenta-500 */
+.wrap[data-point='p-color_11']{--c-point:#181818} /* black-500 */

@@ -26,9 +26,9 @@ img{vertical-align:top;border:0}
 .accessibility a{position:absolute;left:-9999px}
 .accessibility a:focus{left:0;top:0;z-index:100;padding:8px;background:#fff}
 
-/* point color (실서버: data-point 테마 클래스) */
-.wrap[data-point='p-color_0'] .sp-tx{color:var(--c-point)}
-.wrap[data-point='p-color_0'] .sp-bg{background:var(--c-point);color:#fff}
+/* point color (실서버: data-point 테마 클래스). 12가지 색값은 common-claude/css/pv_point.css */
+.wrap[data-point] .sp-tx{color:var(--c-point)}
+.wrap[data-point] .sp-bg{background:var(--c-point);color:#fff}
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;text-align:center;white-space:nowrap}

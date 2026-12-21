@@ -138,5 +138,24 @@ $(function () {
 		set($wrap.hasClass(g.cls));
 		$panel.append($box);
 	});
+	// 브랜드 컬러 12가지 : 고른 색은 브라우저에 기억되어 장바구니 등 다른 페이지에도 적용된다 (common-claude/js/pv_point.js)
+	if (window.pvPoint) {
+		var $color = $('<div class="pv-switch__row pv-switch__row--color" role="group" aria-label="브랜드 컬러 미리보기"></div>');
+		$('<span></span>').text('브랜드 컬러').appendTo($color);
+		var $chips = $('<div class="pv-color"></div>').appendTo($color);
+		$.each(pvPoint.list, function (i, c) {
+			$('<button type="button" class="pv-color__chip"></button>')
+				.attr({ 'data-point': c.id, 'aria-label': c.name + ' ' + c.color, title: c.name })
+				.css('background-color', c.color)
+				.on('click', function () { pvPoint.set(c.id); })
+				.appendTo($chips);
+		});
+		function mark(id) {
+			$chips.children().each(function () { $(this).attr('aria-pressed', String($(this).attr('data-point') === id)); });
+		}
+		pvPoint.onChange(mark);
+		mark(pvPoint.get());
+		$panel.append($color);
+	}
 	$('body').append($panel);
 });

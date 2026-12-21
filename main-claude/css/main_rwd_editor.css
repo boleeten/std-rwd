@@ -124,3 +124,9 @@ html.ced-on .root-main #contents button{cursor:default}
 	.ced-bubble{width:calc(100vw - 32px)}
 	.ced-sheet{bottom:72px}
 }
+/* 사이트 설정 > 브랜드 컬러 (12가지 색 동그라미) */
+.ced-more .pv-switch__row--color{flex-direction:column;align-items:stretch;gap:6px;padding-top:2px}
+.ced-more .pv-color{display:grid;grid-template-columns:repeat(6,24px);gap:8px 12px;padding:2px 2px 4px}
+.ced-bar .ced-more .pv-color__chip{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(24,26,29,.08)}
+.ced-bar .ced-more .pv-color__chip:hover{transform:scale(1.1)}
+.ced-bar .ced-more .pv-color__chip[aria-pressed="true"]{border:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #181a1d}
