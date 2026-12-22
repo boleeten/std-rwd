@@ -43,6 +43,7 @@ $(function () {
 	function promo() { var d = C.data(); return d.promoBox && d.promo ? P.promos[d.promo] : null; }
 	/* 받은 쿠폰 할인 : 상품마다 받은 쿠폰을 더한다 */
 	function hasCpn(pid, c) { var d = C.data(); return (c === 'rate' && !!d.cpnAll) || ((d.cpn || {})[pid] || []).indexOf(c) > -1; }
+	function gotCpn(pid) { return Object.keys(P.coupons).some(function (c) { return hasCpn(pid, c); }); }
 	function cpnDc(g) {
 		var dc = 0;
 		$.each(P.coupons, function (c, o) {
@@ -113,7 +114,7 @@ $(function () {
 		var temp = g.items.some(function (i) { return i.state === 'temp'; });
 		var $g = tpl('tpl_cart_group', {
 			soldout: !live, onSale: live, stateName: STATE[temp ? 'temp' : 'out'], brand: p.brand, name: p.name, day: live && p.sale !== 'digital' && p.day,
-			total: won(g.gds + g.ship - g.dc), gds: won(g.gds), ship: won(g.ship), dc: minus(g.dc), dcRow: g.dc || !g.qty,
+			total: won(g.gds + g.ship - g.dc), gds: won(g.gds), ship: won(g.ship), dc: minus(g.dc), dcRow: g.dc || (live ? !g.qty : gotCpn(p.id) || promo()), // 품절·일시품절 : 쿠폰이 없으면 할인 줄도 없고, 받은 쿠폰이 있으면 0원 (살 수 없어 할인할 금액이 없음)
 			shipTxt: g.qty && shipTxt(p), shipMore: g.qty && (p.ship.type === 'paid' || p.ship.more)
 		});
 		$g.find('.gdImg img').attr('src', p.src);
@@ -314,7 +315,7 @@ $(function () {
 				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
 				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
 				'<div class="pvc-row"><b>받은 쿠폰</b><span class="pvc-seg"><button type="button" data-cpn-all="0">없음</button><button type="button" data-cpn-all="1">적용</button></span></div>' +
-				'<p class="pvc-tip pvc-tip--cpn">20% 쿠폰 : 상품금액 2만원 이상, 최대 20,000원. 상품의 쿠폰받기로도 하나씩 적용됩니다.</p>' +
+				'<p class="pvc-tip pvc-tip--cpn">20% 쿠폰 : 상품금액 2만원 이상, 최대 20,000원. 상품의 쿠폰받기로도 하나씩 적용됩니다. 품절·일시품절은 살 수 없어 할인 0원으로 나옵니다.</p>' +
 				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p>' +
 				'<div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul>' +
 			'</div></div></div>').appendTo('body');
@@ -405,11 +406,11 @@ $(function () {
 		.on('click', '[data-promo]', function () { var v = this.dataset.promo === '1'; C.change(function (d) { d.promoBox = v; if (!v) d.promo = ''; }); if (v) flash('promo'); })
 		.on('click', '[data-cpn-all]', function () {
 			var v = this.dataset.cpnAll === '1', d = C.data();
-			if (v) d.items.forEach(function (i) { opened[i.pid] = true; }); // 할인 줄이 보이게 펼친다
+			d.items.forEach(function (i) { opened[i.pid] = true; }); // 할인 줄이 있고 없는 것이 보이게 펼친다
 			C.change(function (d) { d.cpnAll = v; if (!v) d.cpn = {}; });
 			if (v && d.items.length) flash(d.items[0].pid);
 		})
-		.on('click', '[data-add]', function () { if (P.find(this.dataset.add).cat === 'ship') opened[this.dataset.add] = true; C.add(this.dataset.add); flash(this.dataset.add); })
+		.on('click', '[data-add]', function () { if (P.find(this.dataset.add).cat === 'ship' || C.data().cpnAll) opened[this.dataset.add] = true; C.add(this.dataset.add); flash(this.dataset.add); })
 		.on('click', '[data-act]', function () {
 			var a = this.dataset.act;
 			if (a === 'all') C.all(); else if (a === 'reset') C.reset(); else C.change(function (d) { d.items = []; });
