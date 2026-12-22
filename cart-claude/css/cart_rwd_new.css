@@ -469,8 +469,8 @@
 	.layer-wrap{align-items:flex-end;padding:40px 0 0}
 	.layer-box,.layer-box.md,.layer-box.lg{width:100%;border-radius:16px 16px 0 0}
 	.wrap.std-round .layer-box{border-radius:20px 20px 0 0}
-	.layer-box_hd{height:68px;padding:0 54px 0 16px}
-	.layer-box_hd .title{padding-top:25px;font-size:18px;line-height:26px;text-align:left}
+	.layer-box_hd{height:68px;padding:0 54px}
+	.layer-box_hd .title{padding-top:25px;font-size:18px;line-height:26px;text-align:center}/* 제목은 PC, 모바일 모두 가운데 (디자이너 결정) */
 	.layer-close{top:24px;right:16px;width:28px;height:28px;background-image:url(../img/lyr-close-28.svg)}
 	.layer-box .btn-set{padding:24px 16px 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}/* 아이폰 아래쪽 막대 자리만큼 더 띄움 */
 	.layer-box .btn-set .btn{flex:1 1 0;width:auto;min-width:0;height:48px;font-size:15px;line-height:22px}/* Large 48 */
