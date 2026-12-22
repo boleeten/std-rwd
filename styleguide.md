@@ -47,8 +47,8 @@
 | Text/info | `#74767C` | 안내 글자 | `#74767C` | ✅ |
 | Text/disable | `#B1B3B8` | 비활성 글자 | `#B1B3B8` | ✅ |
 | Border/strong | `#37393C` | 진한 선, 진회색 버튼 | `#37393C` (btn 기본) | ✅ |
-| Border/deep (Default) | `#DEDEE4` | 입력창, 버튼 테두리 | `#DEDEE4` | ✅ |
-| Border/light (subtle) | `#ECEDF2` | 구분선 | `#ECEDF2` | ✅ |
+| Border/Default | `#DEDEE4` | 입력창, 버튼, 박스 테두리 (메인 브랜드 모듈 포함) | `#DEDEE4` | ✅ |
+| Border/subtle | `#ECEDF2` | 구분선 | `#ECEDF2` | ✅ |
 | Bg_deep (Background/Strong) | `#F1F1F5` | 진한 배경, 비활성 배경 | `#F1F1F5` (일부만) | ✅ |
 | Bg_light | `#F8F8FA` | 옅은 배경 | `#F8F8FA` | ✅ |
 

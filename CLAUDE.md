@@ -259,8 +259,8 @@ git push origin main:gh-pages
 | Text/sub | `#54565B` | Point/blue-100 | `#D9E0FD` |
 | Text/info | `#74767C` | Point/blue-50 | `#ECF1FC` |
 | Text/disable | `#B1B3B8` | system/error | `#ED1C24` |
-| Border/default | `#ECEDF2` | bg/light | `#F8F8FA` |
-| Border/button | `#DEDEE4` | | |
+| Border/Default | `#DEDEE4` | bg/light | `#F8F8FA` |
+| Border/subtle | `#ECEDF2` | | |
 
 - 폰트: Pretendard 400/600, 자간 -2%, 줄간격 1.4(버튼 등 일부 1.3). Figma의 영문·숫자는 Owners Text지만 **웹폰트 라이선스가 없어 Pretendard 600으로 만든다**(2026-12-17 결정). 나중에 비슷한 폰트로 일괄 변경 예정이니 폰트 파일을 임의로 넣지 않는다. 장바구니 실서버 크기: 상품 가격 16px, 최종 합계 20px, 배송그룹 합계 14px, 수량 13px(모두 600), 결제금액 목록 14px(400)
 - 폭: 헤더와 푸터 1420px, 장바구니 본문 1240px(왼쪽 866 + 간격 60 + 오른쪽 314)
