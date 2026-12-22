@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/cart_rwd_preview.css?v=7" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, odr, pay, standard.css) -->
 <link rel="stylesheet" href="../common-claude/css/pv_point.css?v=20261221b" type="text/css"><!-- 미리보기 전용 : 브랜드 컬러 12가지, 실서버 반영 금지 -->
-<link rel="stylesheet" href="css/cart_rwd_new.css?v=13" type="text/css"><!-- [신규] odr.scss 에 반영 -->
+<link rel="stylesheet" href="css/cart_rwd_new.css?v=14" type="text/css"><!-- [신규] odr.scss 에 반영 -->
 <link rel="stylesheet" href="css/cart_rwd_case.css?v=5" type="text/css"><!-- 미리보기 전용 : 케이스 확인 패널, 실서버 반영 금지 -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -375,7 +375,7 @@
 				<div class="lyr_odr_coupon">
 					<ul class="cpn-list"><!-- [신규] 쿠폰 목록 -->
 						<li>
-							<div class="cpn-item">
+							<div class="cpn-item" data-cpn="rate"><!-- data-cpn : 미리보기 전용 (받으면 할인에 적용) -->
 								<div class="cpn-item__info">
 									<p class="cpn-item__head"><strong class="cpn-item__rate sp-tx">20%</strong><em class="cpn-item__chip">APP전용</em></p>
 									<p class="cpn-item__name">오버패스 20% 쿠폰</p>
@@ -404,7 +404,7 @@
 							</div>
 						</li>
 						<li>
-							<div class="cpn-item">
+							<div class="cpn-item" data-cpn="ship">
 								<div class="cpn-item__info">
 									<p class="cpn-item__head"><strong class="cpn-item__rate sp-tx">무료배송</strong><em class="cpn-item__chip">APP전용</em></p>
 									<p class="cpn-item__name">오버패스 20% 쿠폰</p>
@@ -431,7 +431,7 @@
 	<!-- 옵션변경 -->
 	<div class="layer-wrap" id="lyr_odr_option" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_option_tit">
 		<div class="layer-box sd">
-			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_option_tit">옵션변경</h3></div>
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_option_tit">옵션 변경</h3></div>
 			<div class="layer-box_cont bar_scr">
 				<div class="lyr_odr_option">
 					<div class="pay-gds"><!-- 장바구니 상품정보(pay-gds) 재사용 -->
@@ -444,7 +444,8 @@
 						</div>
 					</div>
 					<div class="opt-slt-group"><!-- [신규] 옵션 선택. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
-						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션이 없어 비어 있음 -->
+						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션이 없어 비어 있음
+						     사은품, 포장지가 있는 상품은 그 뒤에 [신규] opt-slt tp-img 로 하나씩 더 붙는다 -->
 					</div>
 				</div>
 			</div>
@@ -457,7 +458,7 @@
 	</div>
 	<!-- // 옵션변경 -->
 
-	<!-- 재입고 알림신청 : 시안에 닫기(X) 버튼이 없다. 바깥 누르기나 Esc 로 닫는다 -->
+	<!-- 재입고 알림신청 -->
 	<div class="layer-wrap" id="lyr_odr_restock" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_restock_tit">
 		<div class="layer-box md">
 			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_restock_tit">재입고 알림신청</h3></div>
@@ -478,6 +479,7 @@
 			<div class="btn-set full">
 				<button type="button" class="btn pg sp" data-lyr-close><em>알림신청</em></button>
 			</div>
+			<button type="button" class="layer-close" aria-label="닫기"></button>
 		</div>
 	</div>
 	<!-- // 재입고 알림신청 -->
@@ -715,7 +717,7 @@
 			<dl class="pay-btm-cost__detail" hidden>
 				<div><dt>상품</dt><dd><b data-t="gds">0</b>원</dd></div>
 				<div><dt>배송비</dt><dd><b data-t="ship">0</b>원</dd></div>
-				<div data-if="dcRow"><dt>할인</dt><dd><b data-t="dc">0</b>원</dd></div><!-- [조건] 할인이 있거나 선택한 상품이 없을 때 -->
+				<div data-if="dcRow"><dt>할인</dt><dd><b data-t="dc">0</b>원</dd></div><!-- [조건] 받은 쿠폰이나 프로모션 코드가 적용됐을 때, 또는 선택한 상품이 없을 때 -->
 			</dl>
 		</div>
 	</li>
@@ -770,7 +772,7 @@
 <!-- 옵션변경 팝업의 옵션 선택 1개. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
 <template id="tpl_opt_slt">
 	<div class="opt-slt">
-		<p class="opt-slt__tit" data-if="set" data-t="name">{구성 그룹명}</p><!-- [신규] [조건] 세트상품 -->
+		<p class="opt-slt__tit" data-if="set" data-t="name">{구성 그룹명}</p><!-- [신규] [조건] 세트상품의 구성 그룹명, "사은품", "포장지" -->
 		<button type="button" class="opt-slt__btn" aria-haspopup="listbox" aria-expanded="false"><span class="ir"><span data-t="name">{옵션명}</span> : </span><span class="opt-slt__val" data-t="val">{옵션값}</span></button>
 		<ul class="opt-slt__list" role="listbox" hidden>
 			<!-- 옵션값 반복. 품절은 aria-disabled="true" + "(품절)" + 재입고알림 -->
@@ -792,10 +794,21 @@
 	</li>
 </template>
 
+<!-- 사은품, 포장지 1개. 품절은 aria-disabled="true" -->
+<template id="tpl_opt_img">
+	<li role="option" aria-selected="false" class="tp-img"><!-- [신규] tp-img -->
+		<span class="opt-gds__img"><img src="" alt=""></span>
+		<span class="opt-gds__info">
+			<span class="tit" data-t="name">{사은품명 / 포장지명}</span>
+			<span class="opt" data-if="opt" data-t="opt">{사은품 옵션명}</span><!-- [조건] 옵션이 있을 때 -->
+		</span>
+	</li>
+</template>
+
 <script src="../common-claude/js/pv_point.js?v=20261221d"></script><!-- 미리보기 전용 : 메인 사이트 설정에서 고른 브랜드 컬러 적용, 실서버 반영 금지 -->
 <script src="../common-claude/js/pv_links.js?v=20261221143224"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
-<script src="../common-claude/js/pv_products.js?v=6"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
-<script src="js/cart_rwd.js?v=4"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
-<script src="js/cart_rwd_case.js?v=6"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
+<script src="../common-claude/js/pv_products.js?v=7"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
+<script src="js/cart_rwd.js?v=5"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
+<script src="js/cart_rwd_case.js?v=7"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
 </body>
 </html>

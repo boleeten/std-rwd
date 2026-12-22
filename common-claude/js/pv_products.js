@@ -25,6 +25,11 @@
 
 	var SIZE = [{ v: 'XXS', etc: '12/31 출고' }, { v: 'XS', etc: '재고 3개' }, { v: 'S' }, { v: 'M', out: true }, { v: 'XL' }];
 
+	/* 옵션 변경 팝업에서 고르는 사은품·포장지 (모든 상품 공통 예시. 상품에 gifts / wraps 가 있으면 그것을 쓴다)
+	   장바구니에는 '이름-옵션' 으로 저장한다. 그림은 시안의 예시 이미지 */
+	var GIFTS = [{ name: '주얼리 파우치', opt: '네이비' }, { name: '벨벳 안감 휴대용 주얼리 보관함과 은 세척 천 세트', opt: '아이보리' }, { name: '주얼리 파우치', opt: '블랙', out: true }];
+	var WRAPS = [{ name: '선물 포장지-아이보리' }, { name: '리본과 메시지 카드가 함께 들어가는 선물 포장지-네이비' }, { name: '선물 포장지-레드', out: true }];
+
 	var PRODUCTS = [
 		{ id: 'single', label: '단일상품', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드홈', name: '월넛 원목 거실 수납장 1500', img: 'main-claude/img/gds_md_2.png', price: 150000, day: '2023.06.14', ship: { type: 'free' } },
@@ -65,10 +70,10 @@
 		  brand: '스탠다드룩', name: '클래식 체크 울 머플러', img: 'main-claude/img/gds_cart_6.png', price: 39000, day: '2023.06.14', ship: { type: 'free' }, nm: '3개 구매시 1개 무료' },
 		{ id: 'gift', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
 		  brand: '멀로', name: '멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S', img: 'cart-claude/img/gds-3.png', price: 165000, day: '2023.06.14', ship: { type: 'free' },
-		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' },
+		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공', gifts: [{ name: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' }] },
 		// 배송비 케이스 (cat:'ship') : 케이스 확인의 "배송비" 묶음에 모이고, 주문금액이 펼쳐진 채로 담긴다
 		{ id: 'shipCond', cat: 'ship', label: '3만원 이상 무료배송', type: 'single', sale: 'normal', state: 'on', stock: 99,
-		  brand: '스탠다드룩', name: '그래픽 프린트 반팔 티셔츠', img: 'main-claude/img/gds_md_3.jpg', price: 19000, day: '2023.06.14', ship: { type: 'cond', over: 30000, fee: 3000 } },
+		  brand: '스탠다드룩', name: '그래픽 프린트 반팔 티셔츠', img: 'main-claude/img/gds_md_3.jpg', price: 25000, day: '2023.06.14', ship: { type: 'cond', over: 30000, fee: 3000 } },
 		{ id: 'shipPaid', cat: 'ship', label: '배송비 절약상품 보기', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드홈', name: '하이백 메쉬 사무용 의자', img: 'main-claude/img/gds_cart_3.png', price: 128000, day: '2023.06.14', ship: { type: 'paid', fee: 3000 } },
 		{ id: 'shipUnit', cat: 'ship', label: 'N개마다 배송비 부과', type: 'single', sale: 'normal', state: 'on', stock: 99,
@@ -76,7 +81,11 @@
 		{ id: 'ref', cat: 'ship', label: '상품상세 참조', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드홈', name: '원목 바 스툴 의자', img: 'main-claude/img/gds_cart_5.png', price: 68000, day: '2023.06.14', ship: { type: 'ref', fee: 3000 } }
 	];
+	function picks(list) {
+		return list.map(function (o) { return { v: o.name + (o.opt ? '-' + o.opt : ''), name: o.name, opt: o.opt || '', out: !!o.out, src: src(o.img || 'cart-claude/img/opt-gift.jpg') }; });
+	}
 	PRODUCTS.forEach(function (p) {
+		p.picks = { gift: picks(p.gifts || GIFTS), wrap: picks(p.wraps || WRAPS) };
 		p.src = src(p.img);
 		(p.opts || []).forEach(function (o) { o.vals.forEach(function (v) { if (v.img) v.src = src(v.img); }); });
 	});
@@ -84,6 +93,10 @@
 
 	/* 프로모션 코드 (예시) : rate % 할인, 최대 max 원 */
 	var PROMOS = { FLASH15: { name: 'FLASH15', rate: 15, max: 10000 } };
+
+	/* 받은 쿠폰 (예시) : 상품금액 min 원 이상. rate % 할인, 최대 max 원 / ship 배송비만큼 할인
+	   장바구니에는 상품마다 받은 쿠폰을 적는다 : cpn { 상품id: ['rate', 'ship'] }, cpnAll 은 모든 상품에 rate 쿠폰 적용 */
+	var COUPONS = { rate: { min: 20000, rate: 20, max: 20000 }, ship: { min: 20000, ship: true } };
 
 	/* ---------- 장바구니 저장 ---------- */
 	// 처음 담겨 있는 상품(sample)을 바꾸면 KEY 끝 번호를 올린다 : 예전에 저장된 장바구니 대신 새 구성이 보인다
@@ -113,9 +126,9 @@
 		try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
 		emit();
 	}
-	function same(a, b) { return a.pid === b.pid && a.opt.join('|') === b.opt.join('|') && a.engrave === b.engrave; }
+	function same(a, b) { return a.pid === b.pid && a.opt.join('|') === b.opt.join('|') && a.engrave === b.engrave && a.gift === b.gift && a.wrap === b.wrap; }
 
-	window.pvProducts = { list: PRODUCTS, find: find, promos: PROMOS, low: LOW };
+	window.pvProducts = { list: PRODUCTS, find: find, promos: PROMOS, coupons: COUPONS, low: LOW };
 	window.pvCart = {
 		data: function () { return data; },
 		item: function (k) { return data.items.filter(function (i) { return i.k === k; })[0]; },
@@ -128,13 +141,16 @@
 			data.items.unshift(old || n); // 방금 담은 상품이 맨 위
 			save();
 		},
-		/* 옵션 변경 : 같은 옵션이 이미 있으면 수량을 합친다. 바꾼 옵션은 살 수 있는 상태가 된다 */
-		setOpt: function (k, opt) {
+		/* 옵션 변경 : more 는 { gift: '사은품명-옵션명', wrap: '포장지명' }. 같은 옵션이 이미 있으면 수량을 합친다. 바꾼 옵션은 살 수 있는 상태가 된다 */
+		setOpt: function (k, opt, more) {
 			var it = this.item(k);
-			if (!it || it.opt.join('|') === opt.join('|')) return;
+			if (!it) return;
+			var newOpt = it.opt.join('|') !== opt.join('|'), newMore = false;
+			['gift', 'wrap'].forEach(function (m) { if (more && more[m] && more[m] !== it[m]) { it[m] = more[m]; newMore = true; } });
+			if (!newOpt && !newMore) return;
 			it.opt = opt;
-			if (it.state !== 'on') { it.state = 'on'; it.on = true; it.stock = 99; }
-			var dup = data.items.filter(function (i) { return i !== it && same(i, it) && i.state === 'on'; })[0];
+			if (newOpt && it.state !== 'on') { it.state = 'on'; it.on = true; it.stock = 99; }
+			var dup = it.state === 'on' && data.items.filter(function (i) { return i !== it && same(i, it) && i.state === 'on'; })[0];
 			if (dup) { dup.qty = Math.min(dup.qty + it.qty, dup.stock); data.items.splice(data.items.indexOf(it), 1); }
 			save();
 		},

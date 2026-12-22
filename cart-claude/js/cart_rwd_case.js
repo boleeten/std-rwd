@@ -41,8 +41,18 @@ $(function () {
 		return '';
 	}
 	function promo() { var d = C.data(); return d.promoBox && d.promo ? P.promos[d.promo] : null; }
+	/* 받은 쿠폰 할인 : 상품마다 받은 쿠폰을 더한다 */
+	function hasCpn(pid, c) { var d = C.data(); return (c === 'rate' && !!d.cpnAll) || ((d.cpn || {})[pid] || []).indexOf(c) > -1; }
+	function cpnDc(g) {
+		var dc = 0;
+		$.each(P.coupons, function (c, o) {
+			if (!g.qty || g.gds < o.min || !hasCpn(g.p.id, c)) return;
+			dc += o.ship ? g.ship : Math.min(Math.floor(g.gds * o.rate / 100), o.max);
+		});
+		return dc;
+	}
 	function calc() {
-		var d = C.data(), groups = [], sum = { gds: 0, ship: 0, dc: 0, cnt: 0 }, pr = promo();
+		var d = C.data(), groups = [], sum = { gds: 0, ship: 0, dc: 0, promo: 0, cnt: 0 }, pr = promo();
 		d.items.forEach(function (it) {
 			var g = groups.filter(function (x) { return x.p.id === it.pid; })[0];
 			if (!g) groups.push(g = { p: P.find(it.pid), items: [], gds: 0, qty: 0, dc: 0 });
@@ -51,15 +61,18 @@ $(function () {
 		});
 		groups.forEach(function (g) {
 			g.ship = shipFee(g.p, g.gds, g.qty);
-			sum.gds += g.gds; sum.ship += g.ship; sum.cnt += g.qty;
+			g.dc = cpnDc(g);
+			sum.gds += g.gds; sum.ship += g.ship; sum.cnt += g.qty; sum.dc += g.dc;
 		});
 		// 프로모션 할인 : 전체 할인액을 상품금액 비율로 나누고, 남는 돈은 마지막 상품에
 		if (pr && sum.gds) {
-			sum.dc = Math.min(Math.floor(sum.gds * pr.rate / 100), pr.max);
-			var rest = sum.dc, live = groups.filter(function (g) { return g.gds; });
+			sum.promo = Math.min(Math.floor(sum.gds * pr.rate / 100), pr.max);
+			sum.dc += sum.promo;
+			var rest = sum.promo, live = groups.filter(function (g) { return g.gds; });
 			live.forEach(function (g, i) {
-				g.dc = i === live.length - 1 ? rest : Math.floor(sum.dc * g.gds / sum.gds / 10) * 10;
-				rest -= g.dc;
+				var part = i === live.length - 1 ? rest : Math.floor(sum.promo * g.gds / sum.gds / 10) * 10;
+				g.dc += part;
+				rest -= part;
 			});
 		}
 		sum.total = sum.gds + sum.ship - sum.dc;
@@ -161,7 +174,7 @@ $(function () {
 		$('.promoBx').toggleClass('is-done', !!pr);
 		$('.promoBx-done').prop('hidden', !pr);
 		$('.promoBx-btn').prop('disabled', !!pr);
-		if (pr) $in.val(minus(s.dc) + '원 할인').prop('readonly', true);
+		if (pr) $in.val(minus(s.promo) + '원 할인').prop('readonly', true);
 		else if ($in.prop('readonly')) $in.val('').prop('readonly', false);
 		$('.promoBx .del').prop('hidden', !!pr || !$in.val());
 		drawPanel();
@@ -198,6 +211,7 @@ $(function () {
 
 	/* ---------- 옵션변경 팝업 ---------- */
 	var cur = null; // 지금 바꾸는 장바구니 항목
+	function pickedOpt() { return $('#lyr_odr_option .opt-slt:not([data-more]) .opt-slt__val').map(function () { return $(this).text(); }).get(); }
 	$('#lyr_odr_option').on('lyr:open', function (e, btn) {
 		cur = C.item(key(btn));
 		if (!cur) return;
@@ -222,18 +236,61 @@ $(function () {
 			}));
 			return $s;
 		}));
+		// 사은품, 포장지 : 담긴 상품에 있을 때만
+		$.each({ gift: '사은품', wrap: '포장지' }, function (m, label) {
+			if (!cur[m]) return;
+			var list = p.picks[m].slice(), id = 'opt_list_' + m;
+			if (!list.some(function (o) { return o.v === cur[m]; })) list.unshift({ v: cur[m], name: cur[m], opt: '', src: list[0].src });
+			var $s = tpl('tpl_opt_slt', { set: true, name: label, val: cur[m] }).addClass('tp-img').attr('data-more', m);
+			$s.find('.opt-slt__btn').attr('aria-controls', id);
+			$s.find('.opt-slt__list').attr({ id: id, 'aria-label': label }).append(list.map(function (o) {
+				var $li = tpl('tpl_opt_img', o).attr({ 'data-v': o.v, 'aria-selected': o.v === cur[m], 'aria-disabled': o.out ? 'true' : null });
+				$li.find('img').attr('src', o.src);
+				return $li;
+			}));
+			$l.find('.opt-slt-group').append($s);
+		});
 	}).on('click', '.opt-apply', function () {
-		var opt = $('#lyr_odr_option .opt-slt__val').map(function () { return $(this).text(); }).get(), k = cur.k;
+		var opt = pickedOpt(), more = {}, k = cur.k;
+		$('#lyr_odr_option .opt-slt[data-more]').each(function () { more[$(this).attr('data-more')] = $(this).find('.opt-slt__val').text(); });
 		window.pvLyr.close($('#lyr_odr_option'));
-		if (opt.length) C.setOpt(k, opt);
+		C.setOpt(k, opt, more);
 	}).on('click', '.etc-btn', function () {
-		var i = $(this).closest('.opt-slt').index(), opt = $('#lyr_odr_option .opt-slt__val').map(function () { return $(this).text(); }).get();
+		var i = $(this).closest('.opt-slt').index(), opt = pickedOpt();
 		opt[i] = $(this).closest('li').attr('data-v');
 		var btn = $('.pay-opt[data-k="' + cur.k + '"] [data-owns="lyr_odr_option"]')[0];
 		window.pvLyr.close($('#lyr_odr_option'));
 		window.pvLyr.open('lyr_odr_restock', btn);
 		$('.rst-gds__opt').text(opt.join(' / '));
 	});
+
+	/* ---------- 쿠폰받기 팝업 : 받은 쿠폰은 그 상품의 할인에 바로 적용된다 ---------- */
+	var cpnPid = null, cpnNew = false;
+	function drawCpn() {
+		$('#lyr_odr_coupon [data-cpn]').each(function () {
+			var $c = $(this), done = hasCpn(cpnPid, $c.attr('data-cpn'));
+			$c.toggleClass('is-done', done).find('.cpn-item__down').prop('disabled', done)
+				.html(done ? '<span>받기<br>완료</span>' : '<span>다운받기</span><span class="ir"></span>').find('.ir').text($c.find('.cpn-item__name').text());
+		});
+	}
+	function getCpn(list) {
+		if (!list.length) return;
+		cpnNew = opened[cpnPid] = true; // 할인 줄이 보이게 주문금액을 펼친다
+		C.change(function (d) { d.cpn = d.cpn || {}; d.cpn[cpnPid] = (d.cpn[cpnPid] || []).concat(list); });
+		drawCpn();
+		$('#lyr_odr_coupon .layer-close').trigger('focus');
+	}
+	$('#lyr_odr_coupon').on('lyr:open', function (e, btn) {
+		cpnPid = $(btn).closest('li').find('.pay-btm-cost').attr('data-p');
+		cpnNew = false;
+		drawCpn();
+	}).on('click', '.cpn-item__down', function () { getCpn([$(this).closest('[data-cpn]').attr('data-cpn')]); })
+		.on('click', '.cpn-all', function () { getCpn($('#lyr_odr_coupon [data-cpn]:not(.is-done)').map(function () { return $(this).attr('data-cpn'); }).get()); })
+		.on('lyr:close', function () { // 목록을 다시 그려서 연 버튼이 새로 생겼으므로 그 버튼으로 돌아간다
+			if (!cpnNew) return;
+			flash(cpnPid);
+			flashEl(cpnPid).find('.gds-cpn')[0].focus({ preventScroll: true });
+		});
 
 	/* ---------- 재입고 알림신청 팝업 ---------- */
 	$('#lyr_odr_restock').on('lyr:open', function (e, btn) {
@@ -256,17 +313,22 @@ $(function () {
 				'<div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
 				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
 				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
+				'<div class="pvc-row"><b>받은 쿠폰</b><span class="pvc-seg"><button type="button" data-cpn-all="0">없음</button><button type="button" data-cpn-all="1">적용</button></span></div>' +
+				'<p class="pvc-tip pvc-tip--cpn">20% 쿠폰 : 상품금액 2만원 이상, 최대 20,000원. 상품의 쿠폰받기로도 하나씩 적용됩니다.</p>' +
 				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p>' +
 				'<div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul>' +
 			'</div></div></div>').appendTo('body');
 	P.list.forEach(function (p) { $('<button type="button">').text(p.label).attr('data-add', p.id).appendTo($panel.find('.pvc-add[data-cat="' + (p.cat || '') + '"]')); });
-	var MORE = { engrave: ['각인', '각인메세지와 폰트를 이렇게 적어서 기록됩니다.'], gift: ['사은품', '사은품명-사은품옵션명'], wrap: ['포장지', '포장지명-포장지옵션명'] };
+	var MORE = { engrave: ['각인', '각인메세지와 폰트를 이렇게 적어서 기록됩니다.'], gift: ['사은품'], wrap: ['포장지'] };
 
 	function drawPanel() {
 		if (!$panel || $panel.find('.pvc-box').prop('hidden')) return;
 		var d = C.data(), fid = $(document.activeElement).attr('data-fid');
 		$panel.find('[data-login]').each(function () { $(this).attr('aria-pressed', (this.dataset.login === '1') === !!d.login); });
 		$panel.find('[data-promo]').each(function () { $(this).attr('aria-pressed', (this.dataset.promo === '1') === !!d.promoBox); });
+		var cpnOn = !!d.cpnAll || !$.isEmptyObject(d.cpn || {});
+		$panel.find('[data-cpn-all]').each(function () { $(this).attr('aria-pressed', (this.dataset.cpnAll === '1') === cpnOn); });
+		$panel.find('.pvc-tip--cpn').prop('hidden', !cpnOn);
 		$panel.find('.pvc-tip--promo').prop('hidden', !d.promoBox);
 		var $ul = $panel.find('.pvc-list').empty();
 		if (!d.items.length) $ul.append('<li class="none">담긴 상품이 없습니다.</li>');
@@ -341,6 +403,12 @@ $(function () {
 		.on('click', '.pvc-close', function () { toggle(false); })
 		.on('click', '[data-login]', function () { var v = this.dataset.login === '1'; C.change(function (d) { d.login = v; }); })
 		.on('click', '[data-promo]', function () { var v = this.dataset.promo === '1'; C.change(function (d) { d.promoBox = v; if (!v) d.promo = ''; }); if (v) flash('promo'); })
+		.on('click', '[data-cpn-all]', function () {
+			var v = this.dataset.cpnAll === '1', d = C.data();
+			if (v) d.items.forEach(function (i) { opened[i.pid] = true; }); // 할인 줄이 보이게 펼친다
+			C.change(function (d) { d.cpnAll = v; if (!v) d.cpn = {}; });
+			if (v && d.items.length) flash(d.items[0].pid);
+		})
 		.on('click', '[data-add]', function () { if (P.find(this.dataset.add).cat === 'ship') opened[this.dataset.add] = true; C.add(this.dataset.add); flash(this.dataset.add); })
 		.on('click', '[data-act]', function () {
 			var a = this.dataset.act;
@@ -358,7 +426,7 @@ $(function () {
 		})
 		.on('change', '[data-more]', function () {
 			var it = C.item($(this).closest('li').attr('data-k')), m = this.dataset.more, v = this.checked;
-			C.change(function () { it[m] = v ? P.find(it.pid)[m] || MORE[m][1] : ''; });
+			C.change(function () { var p = P.find(it.pid); it[m] = v ? p[m] || MORE[m][1] || p.picks[m][0].v : ''; });
 			flash(it.pid);
 		});
 

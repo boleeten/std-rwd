@@ -38,6 +38,7 @@ $(function () {
 		closeSlt($l.find('.opt-slt'));
 		if (!$('.layer-wrap.is-open').length) $('html').removeClass('lyr-on');
 		if ($opener) $opener.trigger('focus');
+		$l.trigger('lyr:close');
 	}
 	$(document).on('click', '[data-owns]', function () { openLyr($(this).data('owns'), this); });
 	$('.layer-wrap').on('click', '.layer-close, [data-lyr-close]', function () { closeLyr($(this).closest('.layer-wrap')); });
@@ -52,14 +53,7 @@ $(function () {
 
 	window.pvLyr = { open: openLyr, close: closeLyr };
 
-	// 쿠폰 다운받기 : 받으면 받기완료로 바뀐다
-	function cpnDone($item) {
-		$item.addClass('is-done').find('.cpn-item__down').prop('disabled', true).html('<span>받기<br>완료</span>');
-	}
-	$('.cpn-list').on('click', '.cpn-item__down', function () { cpnDone($(this).closest('.cpn-item')); });
-	$('.cpn-all').on('click', function () {
-		$(this).closest('.layer-box').find('.cpn-item:not(.is-done)').each(function () { cpnDone($(this)); });
-	});
+	// 쿠폰 다운받기와 할인 적용은 cart_rwd_case.js 에 있다
 
 	// 옵션 선택 (실서버에 fn_listbox 가 있으면 그것을 쓴다)
 	function closeSlt($s) {
@@ -72,7 +66,12 @@ $(function () {
 		if (open) {
 			$(this).attr('aria-expanded', 'true');
 			$s.find('.opt-slt__list').prop('hidden', false).find('li').attr('tabindex', function () { return $(this).is('[aria-disabled="true"]') ? null : -1; });
-			$s.find('li[aria-selected="true"]').trigger('focus');
+			var li = $s.find('li[aria-selected="true"]')[0], cont = $s.closest('.layer-box_cont')[0];
+			if (li) li.focus({ preventScroll: true });
+			if (cont) { // 펼친 목록이 팝업 아래로 가려지지 않게 (목록이 더 길면 고른 줄이 위에 보이게)
+				var c = cont.getBoundingClientRect(), b = $s[0].getBoundingClientRect();
+				if (b.bottom > c.bottom) cont.scrollTop += Math.min(b.bottom - c.bottom + 4, b.top - c.top);
+			}
 		}
 	});
 	$(document).on('click keydown', '.opt-slt__list li', function (e) {
