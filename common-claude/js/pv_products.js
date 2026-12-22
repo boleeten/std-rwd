@@ -84,10 +84,10 @@
 			state: o.state || p.state, stock: p.stock,
 			engrave: o.engrave || p.engrave || '', gift: o.gift || p.gift || '', wrap: o.wrap || p.wrap || '' };
 	}
-	function sample() { // 처음 열었을 때 : 시안의 장바구니와 같은 구성
+	function sample() { // 처음 열었을 때 : 단일 / 옵션(판매중 + 일시품절) / 단일 + 사은품 + 예약
 		var white = entry(find('option'), { opt: ['화이트', 'XL'], state: 'temp' });
 		white.on = false;
-		return { login: true, promoBox: false, promo: '', items: [entry(find('reserve')), entry(find('option')), white, entry(find('gift'))] };
+		return { login: true, promoBox: false, promo: '', items: [entry(find('single')), entry(find('option')), white, entry(find('gift'))] };
 	}
 	function load() {
 		var o = null;

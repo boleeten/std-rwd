@@ -270,7 +270,7 @@ $(function () {
 		if (!d.items.length) $ul.append('<li class="none">담긴 상품이 없습니다.</li>');
 		d.items.forEach(function (it) {
 			var p = P.find(it.pid), v = it.state !== 'on' ? it.state : it.stock < P.low ? 'low' : 'on';
-			var $li = $('<li>').attr('data-k', it.k).append($('<p>').text(p.label + ' · ' + optText(p, it)));
+			var $li = $('<li>').attr('data-k', it.k).append($('<p>').text(p.type === 'single' ? p.label : p.label + ' · ' + optText(p, it)));
 			var $s = $('<select>').attr({ 'data-fid': it.k + 's', 'aria-label': p.label + ' 재고 상태' });
 			[['on', '판매중'], ['low', '3개 남음'], ['temp', '일시품절'], ['out', '품절']].forEach(function (o) { $('<option>').val(o[0]).text(o[1]).appendTo($s); });
 			var $c = $('<div>').append($s.val(v));
