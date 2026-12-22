@@ -259,9 +259,58 @@ $(function () {
 	function toggle(open) {
 		$panel.find('.pvc-box').prop('hidden', !open);
 		$panel.find('.pvc-open').attr('aria-expanded', open).prop('hidden', open);
-		if (open) { drawPanel(); $panel.find('.pvc-close').trigger('focus'); } else $panel.find('.pvc-open').trigger('focus');
+		place();
+		if (open) { drawPanel(); place(); $panel.find('.pvc-close').trigger('focus'); } else $panel.find('.pvc-open').trigger('focus');
 	}
-	$panel.on('click', '.pvc-open', function () { toggle(true); })
+
+	/* 끌어서 옮기기 : 닫혔을 때는 버튼, 열렸을 때는 제목 줄을 잡는다. 옮긴 자리는 이 브라우저에 기억 (std-case-pos)
+	   제목 줄을 두 번 누르면 처음 자리로 */
+	var POS = 'std-case-pos', pos = null, drag = null, moved = false;
+	try { pos = JSON.parse(localStorage.getItem(POS)); } catch (e) {}
+	if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) pos = null;
+	function place() { // 화면 밖으로 나가지 않게 (pos 는 그대로 두고 보이는 자리만 맞춤)
+		var el = $panel[0];
+		if (!pos) { el.style.cssText = ''; return; }
+		var W = document.documentElement.clientWidth, H = window.innerHeight;
+		el.style.right = el.style.bottom = 'auto';
+		el.style.left = el.style.top = '0px'; // 너비를 제대로 재기 위해
+		el.style.left = Math.max(8, Math.min(pos.x, W - el.offsetWidth - 8)) + 'px';
+		el.style.top = Math.max(8, Math.min(pos.y, H - el.offsetHeight - 8)) + 'px';
+	}
+	$panel.on('pointerdown', '.pvc-open, .pvc-hd', function (e) {
+		if (e.button || $(e.target).closest('.pvc-close').length) return;
+		var b = $panel[0].getBoundingClientRect();
+		drag = { id: e.pointerId, x: e.clientX, y: e.clientY, l: b.left, t: b.top };
+		moved = false;
+	});
+	$(document).on('pointermove', function (e) {
+		if (!drag || e.pointerId !== drag.id) return;
+		var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+		if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return; // 살짝 흔들린 것은 누르기로 본다
+		moved = true;
+		$panel.addClass('is-drag');
+		pos = { x: drag.l + dx, y: drag.t + dy };
+		place();
+	}).on('pointerup pointercancel', function (e) {
+		if (!drag || e.pointerId !== drag.id) return;
+		drag = null;
+		$panel.removeClass('is-drag');
+		if (!moved) return;
+		var b = $panel[0].getBoundingClientRect();
+		pos = { x: b.left, y: b.top };
+		try { localStorage.setItem(POS, JSON.stringify(pos)); } catch (err) {}
+		setTimeout(function () { moved = false; }, 0); // 끌고 난 뒤 따라오는 click 은 무시
+	});
+	$(window).on('resize', place);
+	$panel.on('dblclick', '.pvc-hd', function (e) {
+		if ($(e.target).closest('.pvc-close').length) return;
+		pos = null;
+		try { localStorage.removeItem(POS); } catch (err) {}
+		place();
+	});
+	place();
+
+	$panel.on('click', '.pvc-open', function () { if (!moved) toggle(true); })
 		.on('click', '.pvc-close', function () { toggle(false); })
 		.on('click', '[data-login]', function () { var v = this.dataset.login === '1'; C.change(function (d) { d.login = v; }); })
 		.on('click', '[data-promo]', function () { var v = this.dataset.promo === '1'; C.change(function (d) { d.promoBox = v; if (!v) d.promo = ''; }); })
