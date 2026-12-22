@@ -419,17 +419,19 @@
 /* [신규] 세트상품 : 구성 그룹명 + 상품이 보이는 목록 */
 .opt-slt-group.tp-set .opt-slt + .opt-slt{margin-top:24px}
 .opt-slt__tit{margin-bottom:8px;font-size:14px;line-height:20px;color:#54565b}
-.opt-slt__list li.tp-gds{padding:20px 16px;font-size:13px;font-weight:400;line-height:18px}
+.opt-slt__list li.tp-gds{position:relative;padding:16px;font-size:13px;font-weight:400;line-height:18px}
+.opt-slt__list li.tp-gds .etc{position:absolute;right:16px;bottom:40px}/* 재고 : 가격과 같은 줄 */
 .opt-gds__img{flex:none;width:56px;height:56px;overflow:hidden;border-radius:4px;background:#f8f8fa}
 .opt-gds__img img{width:100%;height:100%;object-fit:cover}
 .opt-gds__info{display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
 .opt-gds__info .brd{color:#74767c}
+.tp-gds .opt-gds__info .tit{overflow:hidden;font-size:14px;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
 .opt-gds__info .prc{margin-top:4px;font-size:15px;line-height:22px;color:#181a1d}
-.opt-gds__info .star{display:flex;align-items:center;gap:4px;margin-top:4px;color:#74767c}
+.opt-gds__info .star{display:flex;align-items:center;gap:4px;margin-top:4px;font-weight:500;color:#74767c}
 .opt-gds__info .star:before{content:"";width:12px;height:12px;background:#181a1d;-webkit-mask:url(../img/star.svg) no-repeat;mask:url(../img/star.svg) no-repeat}
 .opt-slt__list li.tp-gds[aria-selected="true"]{background:#f8f8fa}
 .opt-slt__list li.tp-gds[aria-disabled="true"] span,.opt-slt__list li.tp-gds[aria-disabled="true"] b{color:#b1b3b8}
-.opt-slt__list li.tp-gds[aria-disabled="true"] img{opacity:.4}
+.opt-slt__list li.tp-gds[aria-disabled="true"] img{opacity:.5}
 .tp-gds[aria-disabled="true"] .star:before{background:#b1b3b8}
 /* [신규] 사은품, 포장지 : 그림 + 이름 */
 .opt-slt + .opt-slt.tp-img{margin-top:24px}
@@ -439,8 +441,8 @@
 .opt-slt__list li.tp-img[aria-selected="true"]{background:#f8f8fa}
 .opt-slt__list li.tp-img[aria-disabled="true"] span{color:#b1b3b8}
 .opt-slt__list li.tp-img[aria-disabled="true"] img{opacity:.5}
-.tp-img .opt-gds__img{position:relative}
-.tp-img .opt-gds__img:after{content:"";position:absolute;inset:0;background:rgba(24,26,29,.05)}
+.opt-gds__img{position:relative}
+.opt-gds__img:after{content:"";position:absolute;inset:0;background:rgba(24,26,29,.05)}
 .wrap.std-round .opt-slt__btn{border-radius:10px}
 .wrap.std-round .opt-slt__btn[aria-expanded="true"]{border-radius:10px 10px 0 0}
 .wrap.std-round .opt-slt__list{border-radius:0 0 10px 10px}
@@ -489,10 +491,7 @@
 	.opt-slt__btn{padding:10px 11px;font-size:14px;line-height:20px}/* Medium 42 */
 	.opt-slt__list li{padding:11px 12px;font-size:14px;line-height:20px}
 	.opt-slt__list li[aria-selected="true"]:not(.tp-gds):not(.tp-img){font-weight:500}
-	.opt-slt__list li.tp-gds{position:relative;padding:16px}
-	.tp-gds .opt-gds__info .tit{overflow:hidden;font-size:14px;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
-	.opt-gds__info .star{font-weight:500}
-	.opt-slt__list li.tp-gds .etc{position:absolute;right:16px;bottom:40px}/* 가격과 같은 줄 */
+	.opt-slt__list li.tp-gds{padding:16px}
 
 	/* 재입고 알림신청 */
 	.lyr_odr_restock{padding:4px 16px}

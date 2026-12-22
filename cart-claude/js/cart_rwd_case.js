@@ -320,7 +320,8 @@ $(function () {
 				'<div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div>' +
 				'<div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div>' +
 				'<div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div>' +
-				'<div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
+				'<div class="pvc-tit"><b>옵션 변경 팝업 바로 열기</b></div><div class="pvc-btns"><button type="button" data-optlyr="option">옵션</button><button type="button" data-optlyr="set">세트상품</button><button type="button" data-optlyr="optGift">사은품</button><button type="button" data-optlyr="optWrap">포장지</button></div>' +
+				'<div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
 				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
 				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
 				'<div class="pvc-row"><b>받은 쿠폰</b><span class="pvc-seg"><button type="button" data-cpn-all="0">없음</button><button type="button" data-cpn-all="1">적용</button></span></div>' +
@@ -420,6 +421,13 @@ $(function () {
 			if (v && d.items.length) flash(d.items[0].pid);
 		})
 		.on('click', '[data-add]', function () { if (P.find(this.dataset.add).cat === 'ship' || C.data().cpnAll) opened[this.dataset.add] = true; C.add(this.dataset.add); flash(this.dataset.add); })
+		.on('click', '[data-optlyr]', function () { // 담겨 있지 않으면 담고, 그 상품의 옵션 변경 팝업을 연다
+			var id = this.dataset.optlyr;
+			function has() { return C.data().items.filter(function (i) { return i.pid === id; })[0]; }
+			if (!has()) C.add(id);
+			toggle(false);
+			window.pvLyr.open('lyr_odr_option', $('.pay-opt[data-k="' + has().k + '"] [data-owns="lyr_odr_option"]')[0]);
+		})
 		.on('click', '[data-act]', function () {
 			var a = this.dataset.act;
 			if (a === 'all') C.all(); else if (a === 'reset') C.reset(); else C.change(function (d) { d.items = []; });
