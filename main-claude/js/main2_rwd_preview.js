@@ -30,7 +30,7 @@ $(function () {
 	/* 2. 코너별 : 화살표, 점 표시, 자동 넘김 */
 	$('.tp-mall .mnBx-cont .mnBx-wrap').each(function () {
 		var $mod = $(this), box = $mod.find('.is-scroll').not('.tp-peek .is-scroll, .visual-quick .is-scroll')[0];
-		if (!box) return;
+		if (!box || $(box).closest('.tp-deal').length) return; // 오늘만 이 가격은 아래 2-1
 		var $prev = $mod.find('.swiper-button-prev'), $next = $mod.find('.swiper-button-next');
 		var $dots = $mod.find('.tp-dots .indicator-dot'), $auto = $mod.find('.tp-dots .auto'), timer = null;
 		function draw() {
@@ -52,6 +52,41 @@ $(function () {
 			if (noMotion) stop(); else play();
 		}
 		draw();
+	});
+
+	/* 2-1. 오늘만 이 가격 : 끝없이 돌기 (실서버는 data-slider 의 loop) - 앞뒤에 복사본을 붙이고 항상 가운데 묶음으로 돌아온다 */
+	$('.tp-mall .swiper.tp-deal').each(function () {
+		var $mod = $(this).closest('.mnBx-wrap'), box = $(this).find('.swiper-container')[0], $ul = $(box).children('ul'), $li = $ul.children(), total = $li.length;
+		var $dots = $mod.find('.tp-dots .indicator-dot'), $auto = $mod.find('.tp-dots .auto'), cur = 0, last = 0, timer = null, settle = null;
+		$li.each(function (i) { $(this).attr('data-loop', i); });
+		var copy = function () { return $li.clone().attr('aria-hidden', 'true').find('a, button').attr('tabindex', '-1').end(); };
+		$ul.prepend(copy()).append(copy());
+		var $all = $ul.children();
+		// one : 한 묶음(원본 전체)의 폭, step : 한 번에 넘어가는 폭, count : 한 묶음의 쪽 수
+		function size() { var one = $all[total].offsetLeft - $all[0].offsetLeft, step = pages(box).step; return { one: one, step: step, count: Math.max(1, Math.round(one / step)) }; }
+		function draw() {
+			var z = size(), now = Math.round(box.scrollLeft / z.step) % z.count;
+			if ($dots.children().length !== z.count) $dots.html(new Array(z.count + 1).join('<span></span>'));
+			$dots.children().removeClass('on').eq(now).addClass('on');
+		}
+		function middle(z) { // 복사본 자리에 있으면 똑같이 생긴 가운데 묶음으로 옮긴다
+			var move = cur >= z.count * 2 ? -1 : cur < z.count ? 1 : 0;
+			if (move) { cur += move * z.count; jump(box, box.scrollLeft + move * z.one); }
+		}
+		function go(dir) { var z = size(); cur += dir; middle(z); box.scrollTo({ left: cur * z.step, behavior: noMotion ? 'auto' : 'smooth' }); }
+		function reset() { var z = size(); if (last !== z.count) { last = z.count; cur = z.count; } jump(box, cur * z.step); draw(); }
+		$(box).on('scroll', function () {
+			draw(); clearTimeout(settle);
+			settle = setTimeout(function () { var z = size(); cur = Math.round(box.scrollLeft / z.step); middle(z); }, 140);
+		});
+		$(window).on('resize', reset);
+		$mod.find('.swiper-button-prev').on('click', function () { go(-1); });
+		$mod.find('.swiper-button-next').on('click', function () { go(1); });
+		function play() { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (!isPC()) go(1); }, 3000); }
+		function stop() { clearInterval(timer); $auto.addClass('paused'); }
+		$auto.find('.stop').on('click', function () { stop(); $auto.find('.play').focus(); });
+		$auto.find('.play').on('click', function () { play(); $auto.find('.stop').focus(); });
+		reset(); if (noMotion) stop(); else play();
 	});
 
 	/* 3. 메인 배너 : 가운데 정렬 + 끝없이 돌기 (앞뒤에 복사본을 붙인다) */
@@ -134,7 +169,9 @@ $(function () {
 	/* 7. 찜 / 남은 시간 / 모바일 푸터 */
 	$(document).on('click', '.sp-wish', function () {
 		var on = $(this).attr('aria-pressed') !== 'true';
-		$(this).attr({ 'aria-pressed': String(on), 'aria-label': on ? '좋아요 취소' : '좋아요 추가' });
+		var $loop = $(this).closest('[data-loop]'); // 무한 루프 복사본도 같이 켜고 끈다
+		var $same = $loop.length ? $loop.siblings('[data-loop="' + $loop.attr('data-loop') + '"]').find('.sp-wish') : $();
+		$(this).add($same).attr({ 'aria-pressed': String(on), 'aria-label': on ? '좋아요 취소' : '좋아요 추가' });
 	});
 	var start = Date.now();
 	setInterval(function () {
