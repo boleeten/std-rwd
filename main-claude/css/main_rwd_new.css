@@ -50,7 +50,8 @@
 .root-main .gdImg .img img{position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;mix-blend-mode:multiply}
 .root-main .gdImg .sp-wish{position:absolute;z-index:3;top:12px;right:12px;width:28px;height:28px;background:url(../img/ico-heart.svg) no-repeat center/28px}
 .root-main .gdImg .sp-wish[aria-pressed='true']{background-image:url(../img/ico-heart-fill.svg)} /* 아이콘 가이드 Heart Type=Fill */
-.root-main .gdImg .best{position:absolute;z-index:3;top:12px;left:12px;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-size:15px;line-height:28px;text-align:center}
+.root-main .gdImg .best{position:absolute;z-index:3;top:12px;left:12px;width:28px;height:28px;border-radius:4px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-size:15px;line-height:28px;text-align:center}
+.wrap.std-round .root-main .gdImg .best{border-radius:8px} /* [신규] 순위 숫자 박스 : 사각 4 / 라운드 8 */
 .root-main .gdImg .best b{font-weight:500}
 .root-main .gdInfo{padding-right:24px;margin-top:16px}
 .root-main .gdInfo > a{display:flex;flex-direction:column}
