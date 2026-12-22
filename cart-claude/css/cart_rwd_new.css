@@ -516,7 +516,26 @@
 	@keyframes lyrUp{from{transform:translateY(100%)}}
 }
 
-/* [신규] 회색 선 버튼(btn ln) 마우스오버 : 배경만 바뀐다 (Figma 04.Button Gray_Line Hover, styleguide 1-3). 손가락으로 누르는 기기는 제외. 공통 버튼이라 common.scss 에 반영 */
+/* [신규] 버튼 마우스오버 : 배경만 바뀌고 선·글자는 그대로 (Figma 04.Button Hover, styleguide 1-3). 손가락으로 누르는 기기는 제외. 공통 버튼이라 common.scss 에 반영 */
 @media (hover:hover){
+	/* 회색 선 (btn ln) */
 	.btn.ln:not(.sp):not(.bk):not(:disabled):hover{background-color:#f8f8fa}
+	/* 진회색 채움 (btn), 진회색 선 (btn ln bk) */
+	.btn:not(.sp):not(.ln):not(:disabled):hover{background-color:#181a1d}
+	.btn.ln.bk:not(:disabled):hover{background-color:#f1f1f5}
+	/* 브랜드 채움 (btn sp) : 테마 색 위에 검정 29% 를 덮는다. Figma #1A55F9 → #123CB1 과 같은 비율이라 12가지 테마에 모두 맞는다 */
+	.btn.sp:not(.ln):not(:disabled):hover{background-image:linear-gradient(rgba(0,0,0,.29),rgba(0,0,0,.29))}
+	/* 브랜드 선 (btn ln sp) : 테마별 50번 배경 (styleguide 1-4) */
+	.wrap[data-point='p-color_0'] .btn.ln.sp:not(:disabled):hover{background-color:#ecf1fc} /* blue-50 */
+	.wrap[data-point='p-color_1'] .btn.ln.sp:not(:disabled):hover{background-color:#fdf6f6} /* red-50 */
+	.wrap[data-point='p-color_2'] .btn.ln.sp:not(:disabled):hover{background-color:#fdf8f4} /* orange-50 */
+	.wrap[data-point='p-color_3'] .btn.ln.sp:not(:disabled):hover{background-color:#fffcf0} /* yellow-50 */
+	.wrap[data-point='p-color_4'] .btn.ln.sp:not(:disabled):hover{background-color:#fdf9f5} /* brown-50 */
+	.wrap[data-point='p-color_5'] .btn.ln.sp:not(:disabled):hover{background-color:#f8f6f3} /* gbrown-50 */
+	.wrap[data-point='p-color_6'] .btn.ln.sp:not(:disabled):hover{background-color:#f4fbf7} /* green-50 */
+	.wrap[data-point='p-color_7'] .btn.ln.sp:not(:disabled):hover{background-color:#f2fbfc} /* teal-50 */
+	.wrap[data-point='p-color_8'] .btn.ln.sp:not(:disabled):hover{background-color:#f2f8fd} /* sblue-50 */
+	.wrap[data-point='p-color_9'] .btn.ln.sp:not(:disabled):hover{background-color:#faf5ff} /* purple-50 */
+	.wrap[data-point='p-color_10'] .btn.ln.sp:not(:disabled):hover{background-color:#fff7fa} /* magenta-50 */
+	.wrap[data-point='p-color_11'] .btn.ln.sp:not(:disabled):hover{background-color:#f9f9f9} /* black-50 */
 }

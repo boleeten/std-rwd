@@ -72,11 +72,11 @@ html .pv-switch{display:none}   /* 예전 검은 설정 패널은 숨김 : 사�
 .ced-bar .ced-tool[aria-pressed="true"]{background:#ecf1fc;color:#2f5be0}
 .ced-bar .ced-tool[aria-pressed="true"] .ced-fill{fill:currentColor}
 .ced-bar .ced-tool:disabled{color:#b1b3b8;background:none;cursor:default}
-.ced-bar .ced-send{margin:0 2px;padding:0 10px;white-space:nowrap;background:#ecedf2;font-size:14px;font-weight:600;letter-spacing:-0.02em}
-.ced-bar .ced-send:hover{background:#dedee4}
+.ced-bar .ced-send{margin:0 2px;padding:0 10px;white-space:nowrap;background:#f1f1f5;font-size:14px;font-weight:600;letter-spacing:-0.02em}
+.ced-bar .ced-send:hover{background:#ecedf2}
 .ced-bar .ced-send:disabled{background:#f8f8fa;color:#b1b3b8;cursor:default}
-.ced-bar .ced-save{margin:0 2px;padding:0 10px;background:#181a1d;color:#fff;font-size:14px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
-.ced-bar .ced-save:hover{background:#54565b}
+.ced-bar .ced-save{margin:0 2px;padding:0 10px;background:#37393c;color:#fff;font-size:14px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+.ced-bar .ced-save:hover{background:#181a1d}
 .ced-bar .ced-save[hidden]{display:none}
 .ced-sheet__msg a{color:#486af4;text-decoration:underline}
 .ced-hist li span{display:block;margin-top:2px}
@@ -101,6 +101,7 @@ html .pv-switch{display:none}   /* 예전 검은 설정 패널은 숨김 : 사�
 
 /* 도구 막대를 닫은 뒤 다시 여는 버튼 */
 .ced-open{position:fixed;left:50%;bottom:24px;z-index:1002;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1px solid #ecedf2;border-radius:20px;background:#fff;box-shadow:0 6px 24px rgba(24,26,29,.14);transform:translateX(-50%);color:#181a1d;font-family:"Pretendard",sans-serif;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.ced-open:hover{background:#f8f8fa}
 .ced-open[hidden]{display:none}
 .ced-open svg{width:18px;height:18px}
 
@@ -118,8 +119,10 @@ html .pv-switch{display:none}   /* 예전 검은 설정 패널은 숨김 : 사�
 .ced-sheet li > div{flex:1;min-width:0}
 .ced-sheet__btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .ced-sheet__btns button{height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.ced-sheet__btns button.is-primary{border-color:#181a1d;background:#181a1d;color:#fff}
-.ced-sheet__btns button:disabled{border-color:#ecedf2;background:#f8f8fa;color:#b1b3b8;cursor:default}
+.ced-sheet__btns button:hover{background:#f8f8fa}
+.ced-sheet__btns button.is-primary{border-color:#37393c;background:#37393c;color:#fff}
+.ced-sheet__btns button.is-primary:hover{border-color:#181a1d;background:#181a1d}
+.ced-sheet__btns button:disabled,.ced-sheet__btns button:disabled:hover{border-color:#ecedf2;background:#f8f8fa;color:#b1b3b8;cursor:default}
 .ced-sheet__msg{margin-top:12px;font-size:13px;line-height:18px;color:#54565b}
 .ced-sheet__msg.is-error{color:#ed1c24}
 .ced-sheet__pass{display:flex;align-items:center;gap:10px;margin-top:16px}
@@ -152,7 +155,8 @@ html.ced-on .root-main #contents button{cursor:default}
 .ced-link__sel{flex:1;min-width:0;height:32px;padding:0 28px 0 10px;border:1px solid #dedee4;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%2354565B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;-webkit-appearance:none;appearance:none;font:inherit;font-size:13px;color:#181a1d;cursor:pointer}
 .ced-link__sel:focus,.ced-link__url:focus{border-color:#181a1d;outline:0}
 .ced-link__sel:disabled{color:#b1b3b8;cursor:default}
-.ced-link__save{flex:none;height:32px;padding:0 10px;border:0;border-radius:8px;background:#181a1d;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ced-link__save{flex:none;height:32px;padding:0 10px;border:0;border-radius:8px;background:#37393c;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ced-link__save:hover{background:#181a1d}
 .ced-link__save:disabled{background:#ecedf2;color:#b1b3b8;cursor:default}
 .ced-link__url{flex:0 0 100%;height:32px;padding:0 10px;border:1px solid #dedee4;border-radius:8px;font:inherit;font-size:13px;color:#181a1d}
 .ced-link__url[hidden]{display:none}
