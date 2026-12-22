@@ -1,5 +1,7 @@
 /* ==========================================================================
    [미리보기 전용] Claude 수정 요청 도구 - 실서버 반영 금지
+   - 화살표 아이콘을 눌러 켰을 때만 요소를 고를 수 있다. 처음에는 꺼져 있어 페이지의 링크·버튼이 평소처럼 눌린다
+   - 도구 막대와 'AI로 수정하기' 버튼은 끌어서 옮길 수 있다 (왼쪽 점 손잡이를 두 번 누르면 처음 자리)
    - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 바꿀 내용을 적는다. 한 번에 1개만 (다른 요소를 고르면 앞의 것은 빠진다)
    - 지우기 : 고른 요소를 목록에서 뺀다
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
@@ -19,7 +21,7 @@
 	var UNIT_IN = 'h2, h3, h4, p, img, input, select, textarea';         // 2순위
 	var UI = '.ced-layer, .ced-bar, .ced-open, .ced-sheet, .pv-switch';
 	var KEY = 'ced-closed';
-	var st = { on: true, anns: [], active: null };
+	var st = { on: true, pick: false, anns: [], active: null };
 
 	/* ---------- 아이콘 (아이콘 가이드 : 20px, 선 1.5, 둥근 끝) ---------- */
 	function ico(d) {
@@ -30,7 +32,8 @@
 		del: ico('<path d="M3.5 5.5h13M8 5.5V4h4v1.5M5.5 5.5l.8 10.5h7.4l.8-10.5M8.5 8.5v5M11.5 8.5v5"/>'),
 		chevron: ico('<path d="m6 12 4-4 4 4"/>'),
 		history: ico('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/>'),
-		close: ico('<path d="m5 5 10 10M15 5 5 15"/>')
+		close: ico('<path d="m5 5 10 10M15 5 5 15"/>'),
+		grip: ico('<path stroke-width="2" d="M8 5.5h0M12 5.5h0M8 10h0M12 10h0M8 14.5h0M12 14.5h0"/>')
 	};
 
 	/* ---------- 화면 만들기 ---------- */
@@ -48,7 +51,8 @@
 	bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Claude 수정 요청 도구');
 	bar.innerHTML =
 		'<div class="ced-more" id="cedMore" role="group" aria-label="사이트 설정" hidden></div>' +
-		'<button type="button" class="ced-tool ced-select" aria-label="요소 고르기" aria-pressed="true">' + ICON.select + '</button>' +
+		'<span class="ced-grip" title="끌어서 옮기기">' + ICON.grip + '</span>' +
+		'<button type="button" class="ced-tool ced-select" aria-label="요소 고르기" title="요소 고르기" aria-pressed="false">' + ICON.select + '</button>' +
 		'<button type="button" class="ced-menu" aria-expanded="false" aria-controls="cedMore">사이트 설정' + ICON.chevron + '</button>' +
 		'<button type="button" class="ced-tool ced-del" aria-label="고른 요소 빼기" disabled>' + ICON.del + '</button>' +
 		'<button type="button" class="ced-send" disabled>보내기</button>' +
@@ -66,6 +70,7 @@
 	doc.body.appendChild(openBtn); doc.body.appendChild(sheet);
 
 	var btnMenu = bar.querySelector('.ced-menu'), more = bar.querySelector('.ced-more');
+	var btnPick = bar.querySelector('.ced-select');
 	var btnDel = bar.querySelector('.ced-del'), btnSend = bar.querySelector('.ced-send'), btnSave = bar.querySelector('.ced-save');
 
 	/* ---------- 요소 정보 ---------- */
@@ -339,19 +344,95 @@
 		var n = typeof unsaved === 'function' ? unsaved().length : 0;
 		btnSave.hidden = !n;
 		btnSave.textContent = '저장' + (n > 1 ? ' ' + n : '');
+		placeTool();   // 저장 버튼이 생기면 막대가 넓어진다
 	}
 
 	/* ---------- 열고 닫기 ---------- */
 	function setOn(on) {
 		st.on = on;
 		if (!on) setMore(false);
-		root.classList.toggle('ced-on', on);
+		setPick(false);   // 열 때마다 고르기는 꺼진 채로 시작
 		layer.hidden = !on; bar.hidden = !on; openBtn.hidden = on; sheet.hidden = true;
 		hover.hidden = true;
 		if (!on && st.active) deactivate(st.active);
 		try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch (e) {}
 		if (on) placeAll();
+		placeTool();
 	}
+	/* 고르기 켜고 끄기 : 꺼도 이미 고른 요소와 적은 내용은 남는다 */
+	function setPick(v) {
+		st.pick = v;
+		root.classList.toggle('ced-on', v);
+		btnPick.setAttribute('aria-pressed', String(v));
+		hover.hidden = true;
+		if (!v && st.active) deactivate(st.active);
+	}
+
+	/* ---------- 끌어서 옮기기 ---------- */
+	// 자리는 가운데 x 와 위쪽 y 로 기억한다 (막대와 여는 버튼의 너비가 달라도 같은 자리에 보이게). 없으면 css 의 처음 자리
+	var POS_KEY = 'ced-pos', pos = null, drag = null, moved = false;
+	try { pos = JSON.parse(localStorage.getItem(POS_KEY)); } catch (e) {}
+	if (!pos || !isFinite(pos.x) || !isFinite(pos.y)) pos = null;
+	function clamp(v, min, max) { return Math.max(min, Math.min(v, max)); }
+	function placeTool() {
+		var n = st.on ? bar : openBtn;
+		var W = root.clientWidth, H = window.innerHeight;
+		if (!pos) {
+			[bar, openBtn].forEach(function (b) { b.style.left = b.style.top = b.style.bottom = ''; });
+			sheet.style.cssText = '';
+			bar.classList.remove('is-below');
+			return;
+		}
+		var half = n.offsetWidth / 2;
+		n.style.bottom = 'auto';
+		n.style.left = px(clamp(pos.x, half + 8, W - half - 8));
+		n.style.top = px(clamp(pos.y, 8, H - n.offsetHeight - 8));
+		// 사이트 설정과 확인 창은 막대 위쪽에, 자리가 모자라면 아래쪽에
+		var b = n.getBoundingClientRect(), below = H - b.bottom, sh = Math.min(420, W - 32) / 2;
+		bar.classList.toggle('is-below', !more.hidden && b.top < more.offsetHeight + 8 && below > b.top);
+		sheet.style.left = px(clamp(b.left + b.width / 2, sh + 16, W - sh - 16));
+		var up = b.top >= below;
+		sheet.style.top = up ? 'auto' : px(b.bottom + 8);
+		sheet.style.bottom = up ? px(H - b.top + 8) : 'auto';
+		sheet.style.maxHeight = px(Math.min(H * 0.6, (up ? b.top : below) - 24));
+	}
+	[bar, openBtn].forEach(function (n) {
+		n.addEventListener('pointerdown', function (e) {
+			moved = false;
+			if (e.button || e.target.closest('.ced-more')) return;
+			var b = n.getBoundingClientRect();
+			drag = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: b.left + b.width / 2, t: b.top, n: n };
+		});
+		// 끌고 난 뒤 따라오는 click 은 무시 (버튼 위를 잡고 끌어도 눌리지 않게)
+		n.addEventListener('click', function (e) { if (moved) { moved = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+	});
+	doc.addEventListener('pointermove', function (e) {
+		if (!drag || e.pointerId !== drag.id) return;
+		var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+		if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;   // 살짝 흔들린 것은 누르기로 본다
+		moved = true;
+		drag.n.classList.add('is-drag');
+		pos = { x: drag.cx + dx, y: drag.t + dy };
+		placeTool();
+	});
+	function dragEnd(e) {
+		if (!drag || e.pointerId !== drag.id) return;
+		var n = drag.n; drag = null;
+		n.classList.remove('is-drag');
+		if (!moved) return;
+		var b = n.getBoundingClientRect();
+		pos = { x: b.left + b.width / 2, y: b.top };
+		try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (err) {}
+	}
+	doc.addEventListener('pointerup', dragEnd);
+	doc.addEventListener('pointercancel', dragEnd);
+	bar.querySelector('.ced-grip').addEventListener('dblclick', function () {
+		pos = null;
+		try { localStorage.removeItem(POS_KEY); } catch (e) {}
+		placeTool();
+	});
+	window.addEventListener('resize', placeTool);
+
 	/* 사이트 설정 (모서리·썸네일 비율·썸네일 박스) : 미리보기 스크립트가 만든 설정 줄을 도구 막대 위로 옮겨 펼친다.
 	   도구를 닫으면 원래 자리(.pv-switch)로 돌려 놓는다 */
 	function setMore(open) {
@@ -365,11 +446,13 @@
 		more.hidden = !open;
 		bar.classList.toggle('is-more', open);
 		btnMenu.setAttribute('aria-expanded', String(open));
+		placeTool();
 	}
 
 	bar.addEventListener('click', function (e) {
 		var b = e.target.closest('button'); if (!b) return;
-		if (b === btnDel && st.active) remove(st.active);
+		if (b === btnPick) setPick(!st.pick);
+		else if (b === btnDel && st.active) remove(st.active);
 		else if (b === btnSend) openSheet();
 		else if (b === btnSave) openSave();
 		else if (b.classList.contains('ced-history')) openHistory();
@@ -380,7 +463,7 @@
 
 	/* ---------- 페이지 누르기 ---------- */
 	doc.addEventListener('click', function (e) {
-		if (!st.on || e.target.closest(UI) || !e.target.closest(SCOPE)) return;
+		if (!st.on || !st.pick || e.target.closest(UI) || !e.target.closest(SCOPE)) return;
 		e.preventDefault(); e.stopPropagation();          // 편집 중에는 링크·탭·슬라이드가 움직이지 않게
 		var t = pick(e.target);
 		if (!t) { if (st.active) deactivate(st.active); return; }
@@ -393,7 +476,7 @@
 	}, true);
 
 	doc.addEventListener('mousemove', function (e) {
-		var t = st.on && pick(e.target);
+		var t = st.on && st.pick && pick(e.target);
 		if (!t) { hover.hidden = true; return; }
 		var b = rectOf(t);
 		hover.style.left = px(b.x); hover.style.top = px(b.y); hover.style.width = px(b.w); hover.style.height = px(b.h);
