@@ -37,7 +37,6 @@ $(function () {
 		var s = p.ship || {};
 		if (s.type === 'cond') return (s.over / 10000) + '만원 이상 무료배송';
 		if (s.type === 'unit') return s.per + '개마다 배송비 부과';
-		if (s.type === 'ref') return '상품상세 참조';
 		return '';
 	}
 	function promo() { var d = C.data(); return d.promoBox && d.promo ? P.promos[d.promo] : null; }
