@@ -459,7 +459,6 @@
 .lyr_odr_recommend .gdsList-wrap > li{position:relative}
 .lyr_odr_recommend .gdsTitle-txt{overflow:hidden;font-size:13px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}/* [신규] 홍보 문구 */
 .btn-set .btn.w128{width:128px}
-.btn-set .btn.w140{width:140px}
 
 /* ==========================================================================
    [신규] 모바일 바텀 레이어 (Figma "팝업케이스 375")
