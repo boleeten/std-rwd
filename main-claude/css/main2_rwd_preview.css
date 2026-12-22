@@ -21,8 +21,13 @@
 .hd2 .gnb > li > a{display:block;padding:13px 0;line-height:22px}
 @media (min-width:1024px){
 	.hd2{height:130px}
-	.hd2.is-sticky .head-wrap{position:fixed;top:12px;left:50%;width:calc(100% - 48px);max-width:1468px;padding:0 36px;border-radius:20px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:12px 12px 30px rgba(0,0,0,.08);transform:translateX(-50%)}
+	.hd2.is-sticky .head-wrap{position:fixed;top:12px;left:50%;width:calc(100% - 48px);max-width:1452px;height:64px;padding:0 28px;border-radius:12px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:12px 12px 30px rgba(0,0,0,.08);transform:translateX(-50%)}
 	.wrap:not(.std-round) .hd2.is-sticky .head-wrap{border-radius:4px}
+	/* 내렸을 때는 한 줄 : 전체 카테고리 + 로고 + 아이콘 (메뉴 글자는 숨긴다) */
+	.hd2.is-sticky .head-top{height:64px;padding-left:40px}
+	.hd2.is-sticky .head-gnb{position:absolute;left:28px;top:20px;width:24px;height:24px;padding:0}
+	.hd2.is-sticky .gnb,.hd2.is-sticky .gnb-shop{display:none}
+	.hd2.is-sticky .hd-mega{top:64px}
 }
 @media (min-width:1024px) and (max-width:1399px){
 	.hd2 .head-gnb,.hd2 .gnb,.hd2 .gnb-shop{gap:14px}
@@ -36,29 +41,30 @@
 .hd-sub a{display:block;padding:9px 4px;border-radius:4px;line-height:20px}
 .hd-sub a:hover{background:#f8f8fa;font-weight:500}
 /* 전체 카테고리 */
-.hd-mega{position:absolute;left:0;top:118px;z-index:6;display:none;width:100%;min-height:606px;padding:20px 16px;border:1px solid #ecedf2;border-radius:4px;background:#fff;box-shadow:12px 12px 30px rgba(0,0,0,.08);font-size:14px;line-height:20px}
+.hd-mega{position:absolute;left:0;top:118px;z-index:6;display:none;width:100%;padding:20px;border:1px solid #ecedf2;border-radius:4px;background:#fff;box-shadow:12px 12px 30px rgba(0,0,0,.08);font-size:14px;line-height:20px}
 .std-round .hd-mega{border-radius:20px}
 .hd-mega.is-open{display:flex}
 .hd-mega a{display:block;padding:6px 4px;border-radius:6px}
-.hd-mega__lst{flex:none;width:170px;padding-right:16px;border-right:1px solid #ecedf2;font-weight:600}
+.hd-mega__lst{flex:none;width:170px;padding-right:20px;font-weight:600}
 .hd-mega__lst a{padding:10px 4px}
 .hd-mega__lst a:hover:after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px;vertical-align:-1px}
 .hd-mega a:hover{background:#f8f8fa}
-.hd-mega__col{flex:0 1 178px;padding:0 16px;border-right:1px solid #ecedf2;color:#54565b}
+.hd-mega__col{flex:0 1 178px;min-width:0;padding:0 20px;color:#74767c}
+.hd-mega__lst + .hd-mega__col{flex-basis:186px}
 .hd-mega__col strong{display:block;color:#181a1d}
 .hd-mega__col strong a{padding:12px 4px 8px}
-.hd-mega__col ul a:hover{color:#181a1d;font-weight:500}
-.hd-mega__col ul + strong{margin-top:16px}
+.hd-mega__col ul a:hover{color:#181a1d}
 .hd-mega__bn{flex:none;width:275px;margin:10px 0 0 auto}
 .hd-mega__bn a,.hd-mega__bn a:hover{padding:0;background:none}
-.hd-mega__bn img{width:275px;height:160px;border-radius:4px;object-fit:cover;object-position:50% 40%}
-.std-round .hd-mega__bn img{border-radius:16px}
+.hd-mega__bn img{width:275px;height:160px;border-radius:4px;object-fit:cover;object-position:50% 56%}
+.std-round .hd-mega__bn img{border-radius:12px}
 .hd-mega__bn span{display:block;overflow:hidden;margin-top:9px;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:1024px) and (max-width:1399px){.hd-mega__bn{display:none}}
 /* 검색 */
 .hd-search{position:absolute;right:170px;top:10px;z-index:7;display:none;width:362px;border:1px solid #ecedf2;border-radius:4px;background:#fff;box-shadow:2px 6px 24px rgba(0,0,0,.12)}
 .std-round .hd-search{border-radius:12px}
 .hd-search.is-open{display:block}
+@media (min-width:1024px){.hd2.is-sticky .hd-search{right:198px}} /* 떠 있는 헤더의 안쪽 여백 28 만큼 더 왼쪽 */
 .hd-search__inp{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid #dedee4}
 .hd-search__inp input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;line-height:20px}
 .hd-search__inp input::placeholder{color:#74767c}
