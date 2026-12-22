@@ -95,9 +95,7 @@
 		{ id: 'shipPaid', cat: 'ship', label: '배송비 절약상품 보기', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드홈', name: '하이백 메쉬 사무용 의자', img: 'main-claude/img/gds_cart_3.png', price: 128000, day: '2023.06.14', ship: { type: 'paid', fee: 3000 } },
 		{ id: 'shipUnit', cat: 'ship', label: 'N개마다 배송비 부과', type: 'single', sale: 'normal', state: 'on', stock: 99,
-		  brand: '스탠다드홈', name: '계단형 원목 책장', img: 'main-claude/img/gds_cart_7.png', price: 89000, day: '2023.06.14', ship: { type: 'unit', per: 2, fee: 3000 } },
-		{ id: 'ref', cat: 'ship', label: '상품상세 참조', type: 'single', sale: 'normal', state: 'on', stock: 99,
-		  brand: '스탠다드홈', name: '원목 바 스툴 의자', img: 'main-claude/img/gds_cart_5.png', price: 68000, day: '2023.06.14', ship: { type: 'ref', fee: 3000 } }
+		  brand: '스탠다드홈', name: '계단형 원목 책장', img: 'main-claude/img/gds_cart_7.png', price: 89000, day: '2023.06.14', ship: { type: 'unit', per: 2, fee: 3000 } }
 	];
 	function picks(list) {
 		return list.map(function (o) { return { v: o.name + (o.opt ? '-' + o.opt : ''), name: o.name, opt: o.opt || '', out: !!o.out, src: src(o.img || 'cart-claude/img/opt-gift.jpg') }; });
