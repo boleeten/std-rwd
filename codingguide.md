@@ -162,6 +162,13 @@
 | `indicator-bar`, `indicator-dot` | 메인 | 배너 진행 막대 / 모바일 띠배너 점 표시 | ❓ 미반영 |
 | `btn-more` (`pc-txt`, `mo-txt`) | 메인 | 코너 아래 더보기 버튼. PC·모바일 문구가 다를 때 나눠 씀 | ❓ 미반영 |
 | `.sp-wish[aria-pressed='true']` 그림 | 메인 | 찜 눌림 = Heart Fill 아이콘 (`ico-heart-fill.svg`, 영상 위 `ico-heart-fill-w.svg`) | ❓ 미반영 |
+| `tp-mall` | 종합몰 메인 | `.container.root-main`에 붙이면 종합몰 메인 모양이 된다. 이 메인의 신규 스타일은 모두 이 클래스 안에서만 적용돼 패션 메인에 영향이 없다 | ❓ 미반영 (`main-claude/css/main2_rwd_new.css`) |
+| `tp-slim`, `tp-dots`, `tp-page`, `tp-deal`, `tp-wide` | 종합몰 메인 | 낮은 메인 배너 / 점 표시 + 재생·정지 / 한 쪽씩 넘기는 상품 / 타임딜 큰 카드 / 브랜드 배너 + 상품 3개 | ❓ 미반영 |
+| `tp-tab`, `tp-line`, `tp-time`, `mnBx-title__time`, `mnBx-title__more` | 종합몰 메인 | 제목 줄 옆 탭 / 코너 위 구분선 / 제목 옆 남은 시간 / 제목 옆 전체보기 | ❓ 미반영 |
+| `mnTabs` + `data-style="box"` | 종합몰 메인 | 회색 바탕 묶음 탭 | ❓ 미반영 |
+| `mnAccor` (`-btn` `-cont`, 열림 `li.on`), `tp-cols` | 종합몰 메인 | 번호 목록을 누르면 상품이 바뀌는 코너. PC는 왼쪽 목록 + 오른쪽 상품, 태블릿·모바일은 펼침 목록 | ❓ 미반영 |
+| `tp-fill`, `n4` `n5` `n6`, `tp-icon`, `btn-side`, `btn-all` | 종합몰 메인 | 칸을 꽉 채우는 상품 줄, 한 줄 개수, 그림 바로가기, 양옆 화살표, 전체보기 버튼 | ❓ 미반영 |
+| `gdsTime`, `gdsTitle-promo`, `visual-plan` | 종합몰 메인 | 상품별 남은 시간 / 상품명 위 행사 문구 / 배너 아래 상품 묶음 | ❓ 미반영 |
 | `cart-empty` (`__tit` `__txt` `__btns`), `cart-bnr` | 장바구니 | 빈 장바구니 안내 / 띠배너 | ❓ 미반영 (`cart-claude/css/cart_rwd_new.css`) |
 | `promoBx` (`-tit` `-form` `-btn` `-done`, 적용되면 `is-done`) | 장바구니 | 프로모션 코드 입력 | ❓ 미반영 |
 | `cart-item soldout`, `pay-opt soldout`, `pay-opt__state` | 장바구니 | 품절·일시품절 | ❓ 미반영 |
@@ -496,6 +503,15 @@
 | 라운드/비율/막 바꾸기 버튼(`pv-switch`) | preview css·js | 사이트 설정을 시험하는 용도 |
 | 모바일 헤더·푸터(`mo-head type-main`, `mo-foot`), `pc-only` / `mo-only` | preview css | 헤더·푸터는 공통 파일이 넣는다 |
 | Claude 수정 요청 도구(`ced-*`: 아래 도구 막대, 번호, 말풍선) | `main_rwd_editor.css`·`main_rwd_editor.js` | 요소(링크·버튼·제목·이미지·영역)를 골라 바꿀 내용을 적는 도구. **고르기는 처음에 꺼져 있고 화살표 아이콘을 눌러야 켜진다**(꺼져 있으면 링크·버튼이 평소처럼 눌림, 2026-12-22). 도구 막대와 "AI로 수정하기" 버튼은 끌어서 옮길 수 있고 자리를 기억한다(왼쪽 점 손잡이를 두 번 누르면 처음 자리). 도구는 고르기·빼기·보내기·닫기만 둔다(펜·도형·글자는 쓰지 않기로 함, 2026-12-18). 번호를 누르면 번호 동그라미가 넓어지며 안에 X(빼기) 버튼이 보인다. 고르기와 빼기 사이의 **사이트 설정**을 누르면 도구 막대 위로 모서리·썸네일 비율·썸네일 막 설정이 펼쳐진다(미리보기 스크립트의 `.pv-switch` 줄을 옮겨 쓰고, 예전 왼쪽 아래 검은 패널은 숨김). 보내기는 중간 서버 `/server/api/claude-edit.js`(Vercel 프로젝트 `std-rwd-claude-edit`, 주소 `https://std-rwd-claude-edit.vercel.app/api/claude-edit`)를 거쳐 Claude에게 가고, 받은 HTML·CSS는 미리보기에만 적용된다(새로고침하면 원래대로, 되돌리기 있음). API 키·암호·워크스페이스 ID는 Vercel 환경 변수 `ANTHROPIC_API_KEY`, `EDIT_PASSCODE`, `ANTHROPIC_WORKSPACE_ID`에만 둔다. **저장**을 누르면 `/server/api/save.js`가 미리보기에 적용된 수정을 GitHub의 `main_rwd.html`(고른 요소 자리만 교체)과 `main_rwd_new.css`(맨 끝에 `[신규] Claude 수정 저장 날짜` 묶음으로 추가)에 커밋하고 gh-pages도 함께 올린다. GitHub 토큰은 Vercel 환경 변수 `GITHUB_TOKEN`에만 둔다. 도구 막대의 **기록**(시계 아이콘)은 `/server/api/history.js`로 수정 도구가 저장한 기록을 보여 주고, 저장 하나만 골라 되돌린다(그 저장이 바꾼 줄만 원래대로, 되돌린 것도 `Revert: 커밋번호`가 적힌 기록으로 남음. 같은 자리를 나중에 다시 고쳤으면 되돌리지 않는다). `main_rwd_editor.css`·`.js`를 고치면 `main_rwd.html`의 두 링크 끝 `?v=날짜시각`도 함께 올린다(GitHub Pages가 파일을 10분간 브라우저에 남겨 두어, 안 바꾸면 예전 도구가 보인다). Vercel 프로젝트는 GitHub 저장소와 연결되어 main에 올라갈 때마다 서버가 자동으로 다시 배포된다(Root Directory는 `server`여야 한다. `.`이면 서버가 사라져 보내기가 "Failed to fetch"로 실패한다). Claude에게는 화면이 아닌 파일 원본 HTML을 보내 미리보기 전용 클래스(`is-scroll`, `bleed` 등)가 저장되지 않게 한다. Claude는 고른 요소 하나만 바꾸므로, 형제·부모까지 바꿔야 하는 요청은 말풍선의 ↑(상위 요소로 넓히기)로 범위를 넓혀 보낸다. |
+
+#### 종합몰 메인 (`main2_rwd.html`, 2026-12-22)
+
+- 패션 메인을 대신하는 것이 아니라 **따로 하나 더 있는 메인**이다. 버튼·상품 카드·브랜드 컬러·모서리·비율 설정은 같은 스타일가이드를 쓴다.
+- CSS는 `main_rwd_new.css` 다음에 `main2_rwd_new.css`를 부른다(순서를 바꾸지 않는다). 패션 메인의 신규 스타일을 고치면 이 메인도 함께 바뀐다.
+- 헤더(전체 카테고리, 2차 메뉴, 검색, 최근 본 상품), 하단 바, TOP 버튼, "미리보기 설정"은 `main2_rwd_preview.css`·`.js`에 있는 **미리보기 전용**이다. 실서버는 공통 헤더 파일이 넣는다.
+- 라운드 설정이면 칩 탭 모서리는 시안(알약형)이 아니라 스타일가이드 값 10을 따른다.
+- 이미지는 `main-claude/img/m2/` → 실서버 `/fo/images/main/`.
+- 메인의 "AI로 수정하기" 도구는 이 페이지에 없다.
 
 - 실서버에 옮길 것은 `main_rwd_new.css`(→ `main.scss`)와 HTML의 `#contents` 안뿐이다. 이미지 경로 `../img/`는 `/fo/images/main/`으로 바꾼다.
 

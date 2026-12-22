@@ -1,0 +1,381 @@
+@charset "utf-8";
+/* ==========================================================================
+   [신규] 두 번째 메인 반응형 (main.scss 에 반영)
+   - main_rwd_new.css (첫 번째 메인) 다음에 부른다. 상품 카드, 탭, 띠배너, 화살표, 더보기 버튼은 그 파일의 것을 그대로 쓰고
+     여기에는 다른 부분만 적는다. 모두 .tp-mall 안에서만 적용되어 첫 번째 메인에는 영향이 없다.
+   - 분기점 : PC 1024px 이상(1920 시안) / 태블릿 600~1023px(960 시안) / 모바일 599px 이하(375 시안)
+   - 이미지 경로 ../img/ 는 실서버 반영 시 /fo/images/main/ 으로 바꾼다.
+   - 포인트 색은 sp-tx 클래스, 모서리는 .wrap 의 std-round 를 따른다.
+   ========================================================================== */
+
+/* ---------- 0. 코너 간격 / 제목 ---------- */
+.tp-mall .contents{padding-bottom:0;letter-spacing:-0.025em}
+.tp-mall .area_lv1 + .area_lv1,
+.tp-mall .area_lv1[data-anchor='module_1']{margin-top:0}
+.tp-mall .area_lv1 .mnBx{padding:100px 0}
+.tp-mall .area_lv1 .mnBx.tp-line{border-bottom:1px solid #ecedf2}           /* 코너 사이 얇은 선 */
+.tp-mall .area_lv1[data-anchor='module_0'] .mnBx{padding:0}
+.tp-mall .area_lv1[data-anchor='module_1'] .mnBx{padding:48px 0 0}
+.tp-mall .area_lv1[data-anchor='module_3'] .mnBx,
+.tp-mall .area_lv1[data-anchor='module_10'] .mnBx{padding:0}               /* 띠배너 */
+.tp-mall .mnBx-title{padding:0 0 28px}
+.tp-mall .mnBx-title.tp-tab{padding-bottom:24px}                              /* 제목 아래 탭이 있는 코너 */
+.tp-mall .mnBx-title h3{font-size:28px;line-height:40px;letter-spacing:-0.7px}
+.tp-mall .mnBx-title__head{position:relative;display:flex;align-items:center;gap:12px}
+.tp-mall .mnBx-title__time{color:#ef4646;font-size:28px;font-weight:600;line-height:40px;letter-spacing:-0.7px;font-variant-numeric:tabular-nums}
+.tp-mall .mnBx-title__more{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:2px;font-size:14px;line-height:20px;color:#37393c}
+.tp-mall .mnBx-title__more:after{content:'';width:12px;height:12px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px}
+.tp-mall .mnBx-cont .mnBx-wrap > .swiper-control{bottom:calc(100% + 28px)}
+.tp-mall .btn-more .btn em:after{background-image:url(../img/ico-arrow-next.svg)}
+.tp-mall .btn-more .btn{font-weight:600}
+
+/* 점 표시 + 재생/정지 (태블릿·모바일) */
+.tp-mall .tp-dots{display:none}
+.tp-mall .tp-dots .indicator-dot{display:flex;gap:6px}
+.tp-mall .tp-dots .indicator-dot span{width:6px;height:6px;border-radius:6px;background:rgba(24,26,29,.1)}
+.tp-mall .tp-dots .indicator-dot .on{width:12px;background:rgba(24,26,29,.9)}
+.tp-mall .tp-dots .auto button{display:block;width:16px;height:16px;background:url(../img/ico-stop.svg) no-repeat center/16px}
+.tp-mall .tp-dots .auto .play{display:none;background-image:url(../img/ico-play.svg)}
+.tp-mall .tp-dots .auto.paused .play{display:block}
+.tp-mall .tp-dots .auto.paused .stop{display:none}
+
+/* ---------- 1. 상품 카드 : 이미지를 칸에 꽉 채움 (tp-fill) ---------- */
+.tp-mall .gdsList.tp-fill .gdImg .img img{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.tp-mall .gdsList.tp-grid.n6 .gdsList-wrap{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 16px}
+.tp-mall .gdsList.tp-grid.n5 .gdsList-wrap{grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 16px}
+.tp-mall .gdsList.tp-grid.n4 .gdsList-wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
+/* 가로형 작은 상품 : 썸네일 110 */
+.tp-mall .gdsList.ssd.tp-fill ul{gap:16px}
+.tp-mall .gdsList.ssd.tp-fill .gdImg{width:110px}
+.tp-mall .gdsList.ssd.tp-fill .gdInfo{max-width:300px;padding-right:24px}
+.tp-mall .gdsList.ssd.tp-fill .gdsTitle{font-size:14px;line-height:20px}
+.tp-mall .gdsList.ssd.tp-fill .gdsPrice{gap:0 8px;margin-top:8px;font-size:15px;line-height:22px}
+.tp-mall .gdsList.ssd.tp-fill .gdsPrice-prc em:not(.ir){font-size:13px}
+.tp-mall .gdsList.ssd.tp-fill .gdsPrice-ori{font-size:13px;line-height:18px}
+
+/* ---------- 2. 메인 배너 : tp-peek tp-slim (낮은 가로형) ---------- */
+.tp-mall .visual-banner.tp-slim .swiper-slide{width:550px}
+.tp-mall .visual-banner.tp-slim .visual-wrap > a{aspect-ratio:550/270}
+.tp-mall .visual-banner.tp-slim .visual-img:after{display:none}
+.tp-mall .visual-banner.tp-slim .visual-txt{left:40px;right:170px;top:50%;bottom:auto;transform:translateY(-50%)}
+.tp-mall .visual-banner.tp-slim .visual-txt__brd{font-size:15px;line-height:22px}
+.tp-mall .visual-banner.tp-slim .visual-txt__tit{font-size:24px;line-height:32px;letter-spacing:-0.6px}
+.tp-mall .visual-banner.tp-slim .visual-txt__sub{font-size:15px;line-height:22px}
+.tp-mall .mnBx-cont .visual-banner.tp-slim .swiper > .swiper-control{margin-top:32px}
+.tp-mall .visual-banner.tp-slim .btn-all,
+.tp-mall .visual-banner.tp-slim .pg_num{display:none}
+
+/* ---------- 3. 바로가기 : 배경 없는 아이콘 (tp-icon) ---------- */
+.tp-mall .visual-quick.tp-icon .swiper-slide{width:64px}
+.tp-mall .visual-quick.tp-icon .visual-img{border-radius:0}
+.tp-mall .visual-quick.tp-icon .visual-img img{object-fit:contain}
+
+/* ---------- 4. 탭 ---------- */
+.tp-mall .mnTabs{margin-bottom:28px}
+/* 묶음 탭 (data-style='box') : 회색 바탕 안에서 고른 탭만 흰색 */
+.tp-mall .mnTabs[data-style='box'] .tablist{gap:0;width:max-content;padding:4px;border-radius:4px;background:#f1f1f5}
+.tp-mall .mnTabs[data-style='box'] button{height:42px;padding:10px 16px;border-radius:4px;font-size:15px;font-weight:600;line-height:22px;color:#74767c;white-space:nowrap}
+.tp-mall .mnTabs[data-style='box'] button[aria-selected='true']{background:#fff;box-shadow:1px 2px 4px rgba(17,17,17,.08);color:#181a1d}
+.wrap.std-round .tp-mall .mnTabs[data-style='box'] .tablist,
+.wrap.std-round .tp-mall .mnTabs[data-style='box'] button{border-radius:32px}
+@media (min-width:1024px){
+	.tp-mall .mnTabs.tp-side{bottom:calc(100% + 24px)}
+	.tp-mall .area_lv1[data-anchor='module_9'] .mnBx-title h3{line-height:50px}
+	.tp-mall .area_lv1[data-anchor='module_9'] .mnBx-title{padding-bottom:28px}
+	.tp-mall .area_lv1[data-anchor='module_9'] .mnTabs.tp-side{bottom:calc(100% + 28px)}
+}
+
+/* ---------- 5. 띠배너 ---------- */
+.tp-mall .visual-band .indicator{top:12px;right:12px}
+.tp-mall .visual-band .indicator-wrap{padding:3px 6px 3px 8px;font-size:13px;line-height:18px}
+.tp-mall .visual-band .visual-img img{object-position:50% 50%}
+
+/* ---------- 6. 한정 특가 : 3개씩 묶어 넘기기 (tp-cols) ---------- */
+.tp-mall .swiper.tp-cols .swiper-container > ul{gap:56px}
+.tp-mall .swiper.tp-cols .swiper-slide{width:calc((100% - 112px) / 3)}
+
+/* ---------- 7. 건강 세트 : mnAccor ---------- */
+.tp-mall .mnBx-title h3 + .mnBx-title__more{margin:0}
+.mnAccor > ul{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:60px}
+.mnAccor > ul > li{display:contents}
+.mnAccor-btn{grid-column:1;position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:28px 32px 28px 0;border-bottom:1px solid #dedee4;text-align:left;font-size:18px;font-weight:500;line-height:28px;letter-spacing:-0.45px;color:#54565b}
+.mnAccor-btn em{flex:none;min-width:28px;font-size:20px}
+.mnAccor > ul > li:last-child .mnAccor-btn{border-bottom:0}
+.mnAccor > ul > .on .mnAccor-btn{border-bottom:1px solid #37393c;font-weight:600;color:#181a1d}
+.mnAccor > ul > .on .mnAccor-btn:after{content:'';position:absolute;right:0;top:50%;width:20px;height:20px;margin-top:-10px;background:url(../img/m2/ico-arrow20.svg) no-repeat center/20px}
+.mnAccor-cont{grid-column:2;grid-row:1 / span 6;display:none;min-width:0}
+.mnAccor > ul > .on .mnAccor-cont{display:block}
+.tp-mall .area_lv1[data-anchor='module_5'] .mnBx-title{padding-bottom:24px}
+
+/* ---------- 8. 트렌드 : 10개씩 넘기기 (tp-page) ---------- */
+.tp-mall .swiper.tp-page .swiper-container > ul{gap:16px}
+.tp-mall .swiper.tp-page .swiper-slide{width:100%}
+.tp-mall .swiper.tp-page ~ .btn-more,
+.tp-mall .area_lv1[data-anchor='module_9'] .btn-more{margin-top:40px}
+
+/* ---------- 9. 타임딜 : 가로형 카드 (tp-deal) ---------- */
+.tp-mall .swiper.tp-deal .swiper-container > ul{gap:20px}
+.tp-mall .swiper.tp-deal .swiper-slide{display:flex;align-items:center;gap:40px;width:calc((100% - 20px) / 2);overflow:hidden;border:1px solid #dedee4;border-radius:4px;background:#fff}
+.tp-mall .swiper.tp-deal .gdImg{flex:none;width:280px;border-radius:0}
+.tp-mall .swiper.tp-deal .gdInfo{flex:1;min-width:0;max-width:330px;margin:0;padding-right:24px}
+.tp-mall .gdsTime{margin-bottom:32px;font-size:24px;line-height:32px;letter-spacing:-0.6px;color:#181a1d;font-variant-numeric:tabular-nums}
+.tp-mall .gdsTitle-promo{overflow:hidden;font-size:13px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}
+.tp-mall .btn-side button{position:absolute;z-index:4;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(24,26,29,.6) url(../img/m2/ico-prev-w.svg) no-repeat center/24px}
+.tp-mall .btn-side .swiper-button-prev{left:1px}
+.tp-mall .btn-side .swiper-button-next{right:0;background-image:url(../img/m2/ico-next-w.svg)}
+.tp-mall .btn-side button:disabled{opacity:.4;cursor:default}
+
+/* ---------- 10. 브랜드 특가 : expand-gds tp-wide ---------- */
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-wrap > a{aspect-ratio:460/170}
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-img{overflow:hidden;border-radius:4px}
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-img:after{background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 100%)}
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-img[data-dim='true']:after{background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 100%),rgba(24,26,29,.2)}
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-txt{align-items:flex-start;padding:0 32px;text-align:left}
+.tp-mall .visual-banner.expand-gds.tp-wide .visual-txt__tit{font-size:20px;line-height:28px;letter-spacing:-0.5px}
+.tp-mall .visual-banner.expand-gds.tp-wide .gdsList.ssd{margin-top:24px}
+
+/* ---------- 11. 소식 : visual-plan ---------- */
+.visual-plan > ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+.visual-plan .visual-wrap > a{display:block}
+.visual-plan .visual-img{display:block;overflow:hidden;aspect-ratio:720/440;border-radius:4px}
+.visual-plan .visual-img img{width:100%;height:100%;object-fit:cover}
+.visual-plan .visual-txt{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.visual-plan .visual-txt__tit{font-size:20px;font-weight:600;line-height:28px;letter-spacing:-0.5px;color:#181a1d}
+.visual-plan .visual-txt__sub{font-size:15px;line-height:22px;color:#54565b}
+.tp-mall .area_lv1[data-anchor='module_11'] .mnBx-title{padding-bottom:24px}
+
+/* ---------- 12. 라운드 설정 (.wrap.std-round) : 이 메인 시안 값 ---------- */
+.wrap.std-round .tp-mall .gdsList .gdImg{border-radius:20px}
+.wrap.std-round .tp-mall .visual-banner .gdsList.ssd .gdImg{border-radius:16px}
+.wrap.std-round .tp-mall .swiper.tp-deal .swiper-slide{border-radius:20px}
+.wrap.std-round .tp-mall .swiper.tp-deal .gdImg{border-radius:0}
+.wrap.std-round .tp-mall .visual-banner .visual-img{border-radius:16px}
+.wrap.std-round .tp-mall .visual-plan .visual-img{border-radius:20px}
+.wrap.std-round .tp-mall .visual-band .swiper-container{border-radius:16px}
+.wrap.std-round .tp-mall .gdsTags em{border-radius:6px}
+.wrap.std-round .tp-mall .swiper-control .btn-swipe button:first-child{border-radius:6px 0 0 6px}
+.wrap.std-round .tp-mall .swiper-control .btn-swipe button:last-child{border-radius:0 6px 6px 0}
+
+/* ==========================================================================
+   PC 좁은 화면 (1024~1499) : 시안이 없는 구간. 고정 폭을 비율로 줄이기만 한다
+   ========================================================================== */
+@media (min-width:1024px) and (max-width:1499px){
+	.tp-mall .visual-banner.tp-slim .swiper-slide{width:min(550px,42vw)}
+	.tp-mall .mnBx-cont .visual-banner.tp-slim .swiper > .swiper-control{margin-top:32px}
+	.tp-mall .gdsList.tp-grid .gdInfo{padding-right:8px}
+	.tp-mall .swiper.tp-cols .swiper-container > ul{gap:24px}
+	.tp-mall .swiper.tp-cols .swiper-slide{width:calc((100% - 48px) / 3)}
+	.tp-mall .gdsList.ssd.tp-fill .gdInfo{padding-right:0}
+	.mnAccor > ul{grid-template-columns:240px minmax(0,1fr);column-gap:32px}
+	.tp-mall .swiper.tp-deal .swiper-slide{gap:24px}
+	.tp-mall .swiper.tp-deal .gdImg{width:44%}
+	.tp-mall .swiper.tp-deal .gdInfo{padding-right:16px}
+}
+
+/* ==========================================================================
+   태블릿 + 모바일 (1023px 이하) : 960 시안
+   ========================================================================== */
+@media (max-width:1023px){
+	.tp-mall .area_lv1 .mnBx{padding:80px 0}
+	.tp-mall .area_lv1[data-anchor='module_1'] .mnBx{padding:70px 0 0}
+	.tp-mall .area_lv1[data-anchor='module_7'] .mnBx{padding:70px 0}
+	.tp-mall .area_lv1 + .area_lv1,
+	.tp-mall .area_lv1[data-anchor='module_1'],
+	.tp-mall .area_lv1[data-anchor='module_2']{margin-top:0}
+	.tp-mall .area_lv1[data-anchor='module_4'] .mnBx.tp-line,
+	.tp-mall .area_lv1[data-anchor='module_6'] .mnBx.tp-line{border-bottom:0}
+	.tp-mall .mnBx-title h3{font-size:24px;line-height:32px;letter-spacing:-0.6px}
+	.tp-mall .btn-more,
+	.tp-mall .swiper.tp-page ~ .btn-more{margin-top:40px}
+	.tp-mall .tp-dots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:40px}
+	.tp-mall .btn-side{display:none}
+
+	/* 메인 배너 */
+	.tp-mall .visual-banner.tp-slim .swiper-slide{width:460px}
+	.tp-mall .visual-banner.tp-slim .visual-wrap > a{aspect-ratio:460/226}
+	.tp-mall .visual-banner.tp-slim .visual-txt{left:40px;right:100px;bottom:auto}
+	.tp-mall .mnBx-cont .visual-banner.tp-slim .swiper > .swiper-control{margin:20px 20px 0}
+	.tp-mall .visual-banner.tp-slim .btn-swipe{display:none}
+
+	/* 바로가기 */
+	.tp-mall .visual-quick.tp-icon .swiper-container > ul{gap:40px}
+	.tp-mall .visual-quick.tp-icon .swiper-slide{width:56px}
+
+	/* 탭 */
+	.tp-mall .mnTabs{margin-bottom:28px}
+	.tp-mall .mnTabs[data-style='box'] .tablist{margin-right:20px;padding:4px}
+
+	/* 상품 목록 : 3열 */
+	.tp-mall .gdsList.tp-grid.n6 .gdsList-wrap,
+	.tp-mall .gdsList.tp-grid.n5 .gdsList-wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
+	.tp-mall .gdsList.tp-grid.n5 .gdsList-wrap > li:nth-child(n+10){display:none}
+
+	/* 띠배너 : 점 표시 */
+	.tp-mall .visual-band .visual-txt{left:80px}
+	.tp-mall .visual-band .indicator{display:none}
+	.tp-mall .visual-band .indicator-dot{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+	.tp-mall .visual-band .indicator-dot span{width:6px;height:6px;border-radius:6px;background:rgba(24,26,29,.1)}
+	.tp-mall .visual-band .indicator-dot span.on{width:12px;background:rgba(24,26,29,.9)}
+
+	/* 한정 특가 */
+	.tp-mall .swiper.tp-cols .swiper-container > ul{gap:56px}
+	.tp-mall .swiper.tp-cols .swiper-slide{width:380px}
+
+	/* 건강 세트 : 펼침 목록 */
+	.mnAccor > ul{display:block}
+	.mnAccor > ul > li{display:block;border-bottom:1px solid #dedee4}
+	.mnAccor > ul > li:last-child{border-bottom:0}
+	.mnAccor > ul > .on{border-bottom-color:#37393c}
+	.mnAccor-btn,
+	.mnAccor > ul > .on .mnAccor-btn{padding:24px 32px 24px 0;border-bottom:0;font-size:20px;font-weight:600;letter-spacing:-0.5px}
+	.mnAccor-btn{color:#74767c}
+	.mnAccor > ul > .on .mnAccor-btn:after{transform:rotate(-90deg)}
+	.mnAccor-cont{padding-bottom:32px}
+
+	/* 한 쪽씩 딱 맞게 넘기는 코너 (트렌드, 타임딜, 브랜드 특가) : 폭은 본문 폭 기준 */
+	.tp-mall .swiper.tp-page .swiper-container,
+	.tp-mall .swiper.tp-deal .swiper-container,
+	.tp-mall .visual-banner.tp-wide .swiper-container{margin:0;padding:0}
+	.tp-mall .swiper.tp-page .swiper-container > ul,
+	.tp-mall .swiper.tp-deal .swiper-container > ul,
+	.tp-mall .visual-banner.tp-wide .swiper-container > ul{width:100%;padding-right:0}
+
+	/* 트렌드 : 첫 묶음만 3열 3줄 */
+	.tp-mall .swiper.tp-page .swiper-slide + .swiper-slide{display:none}
+
+	/* 타임딜 : 위아래 2개씩 */
+	.tp-mall .area_lv1[data-anchor='module_7'] .mnBx-title{padding-bottom:28px}
+	.tp-mall .swiper.tp-deal .swiper-container > ul{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:100%;gap:16px 40px}
+	.tp-mall .swiper.tp-deal .swiper-slide{width:auto}
+	.tp-mall .swiper.tp-deal .gdImg{width:240px}
+	.tp-mall .gdsTime{margin-bottom:24px}
+
+	/* 브랜드 특가 : 2개씩 */
+	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-container > ul{gap:20px}
+	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-slide{width:calc((100% - 20px) / 2)}
+	.tp-mall .visual-banner.expand-gds.tp-wide .gdsList.ssd .gdImg{width:110px}
+
+	/* 소식 : 2열 */
+	.visual-plan > ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+}
+
+/* ==========================================================================
+   모바일 (599px 이하) : 375 시안
+   ========================================================================== */
+@media (max-width:599px){
+	.tp-mall .area_lv1 .mnBx{padding:60px 0}
+	.tp-mall .area_lv1[data-anchor='module_1'] .mnBx{padding:28px 0 0}
+	.tp-mall .area_lv1[data-anchor='module_7'] .mnBx{padding:60px 0}
+	.tp-mall .area_lv1[data-anchor='module_8'] .mnBx.tp-line{border-bottom:0}
+	.tp-mall .area_lv1[data-anchor='module_8'] .mnBx{padding-bottom:0}
+	.tp-mall .mnBx-title,
+	.tp-mall .area_lv1[data-anchor='module_5'] .mnBx-title,
+	.tp-mall .area_lv1[data-anchor='module_11'] .mnBx-title{padding-bottom:20px}
+	.tp-mall .mnBx-title.tp-tab{padding-bottom:16px}
+	.tp-mall .mnBx-title h3{font-size:20px;line-height:28px;letter-spacing:-0.5px}
+	.tp-mall .mnBx-title__more{display:none}
+	.tp-mall .swiper.tp-page ~ .btn-more,
+	.tp-mall .area_lv1[data-anchor] .btn-more{margin-top:32px}
+	.tp-mall .btn-more .btn{width:auto;min-width:160px}
+	.tp-mall .tp-dots{margin-top:32px}
+
+	/* 상품 목록 : 2열 */
+	.tp-mall .gdsList.tp-grid.n6 .gdsList-wrap,
+	.tp-mall .gdsList.tp-grid.n5 .gdsList-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 7px}
+	.tp-mall .gdsList.tp-grid.n6 .gdsList-wrap > li:nth-child(n+11),
+	.tp-mall .gdsList.tp-grid.n5 .gdsList-wrap > li:nth-child(n+9){display:none}
+	.tp-mall .gdsList.tp-grid .gdInfo{padding-right:16px}
+	.tp-mall .gdsList.tp-grid .gdsPrice-ori{width:100%}
+
+	/* 메인 배너 : 한 장 꽉 차게, 쪽 번호는 오른쪽 아래 */
+	.tp-mall .visual-banner.tp-slim .swiper-container > ul{width:100%}
+	.tp-mall .visual-banner.tp-slim .swiper-slide{width:100%}
+	.tp-mall .visual-banner.tp-slim .visual-wrap > a{aspect-ratio:375/184}
+	.tp-mall .visual-banner.tp-slim .visual-img{border-radius:0 !important}
+	.tp-mall .visual-banner.tp-slim .visual-txt{left:24px;right:120px;bottom:auto}
+	.tp-mall .visual-banner.tp-slim .visual-txt__brd{font-size:14px;line-height:20px}
+	.tp-mall .visual-banner.tp-slim .visual-txt__tit{font-size:20px;line-height:28px;letter-spacing:-0.5px;white-space:nowrap}
+	.tp-mall .visual-banner.tp-slim .visual-txt__sub{font-size:14px;line-height:20px;white-space:nowrap}
+	.tp-mall .mnBx-cont .visual-banner.tp-slim .swiper > .swiper-control{left:auto;right:0;bottom:0;margin:0}
+	.tp-mall .visual-banner.tp-slim .indicator-bar{display:none}
+	.tp-mall .visual-banner.tp-slim .indicator{gap:4px;height:24px;padding:0 8px;border-radius:2px 0 0 0;background:rgba(24,26,29,.6);font-size:13px;line-height:18px;color:rgba(255,255,255,.7)}
+	.tp-mall .visual-banner.tp-slim .indicator:before{display:none}
+	.tp-mall .visual-banner.tp-slim .btn-all{display:block;width:16px;height:16px;background:url(../img/m2/ico-plus-w.svg) no-repeat center/16px}
+	.tp-mall .visual-banner.tp-slim .pg_num{display:block}
+	.tp-mall .visual-banner.tp-slim .pg_num em{margin:0 2px}
+	.tp-mall .visual-banner.tp-slim .pg_num .now{font-weight:600;color:#fff}
+	.tp-mall .visual-banner.tp-slim .auto button{width:16px;height:16px;background-size:16px}
+
+	/* 바로가기 : 한 줄로 밀어 보기 */
+	.tp-mall .visual-quick.tp-icon .swiper-container{margin:0 -16px;padding:0 16px}
+	.tp-mall .visual-quick.tp-icon .swiper-container > ul{display:flex;gap:24px;width:max-content;padding-right:16px}
+	.tp-mall .visual-quick.tp-icon .swiper-slide{width:48px}
+	.tp-mall .visual-quick.tp-icon .visual-wrap > a{gap:4px}
+	.tp-mall .visual-quick.tp-icon .visual-txt__tit{font-size:13px;line-height:20px}
+
+	/* 탭 */
+	.tp-mall .mnTabs{margin-bottom:20px}
+	.tp-mall .mnTabs[data-style='box'] .tablist{margin-right:16px}
+	.tp-mall .mnTabs[data-style='box'] button{height:36px;padding:8px 16px;font-size:14px;font-weight:500;line-height:20px}
+
+	/* 띠배너 : 화면 끝까지 */
+	.tp-mall .visual-band .visual-txt{left:24px}
+	.tp-mall .visual-band .visual-img img{object-position:80% 50%}
+
+	/* 한정 특가 */
+	.tp-mall .swiper.tp-cols .swiper-container > ul{gap:16px}
+	.tp-mall .swiper.tp-cols .swiper-slide{width:300px}
+	.tp-mall .swiper.tp-cols .gdInfo{padding-right:0}
+	.tp-mall .swiper.tp-cols .gdsPrice{gap:0 8px;margin-top:6px}
+	.tp-mall .swiper.tp-cols .gdsPrice-ori{width:100%}
+
+	/* 건강 세트 */
+	.mnAccor-btn,
+	.mnAccor > ul > .on .mnAccor-btn{padding:16px 32px 16px 0;font-size:18px;font-weight:500;line-height:26px;letter-spacing:-0.45px}
+	.mnAccor-btn{color:#54565b}
+	.mnAccor > ul > .on .mnAccor-btn{font-weight:600}
+	.mnAccor-btn em{font-size:18px}
+	.mnAccor-cont{margin:0 -16px;padding:4px 16px 28px;overflow-x:auto;scrollbar-width:none}
+	.mnAccor-cont::-webkit-scrollbar{display:none}
+	.tp-mall .mnAccor .gdsList.tp-grid.n4 .gdsList-wrap{grid-template-columns:repeat(4,150px);gap:12px;width:max-content;padding-right:16px}
+
+	/* 트렌드 : 2줄로 밀어 보기 */
+	.tp-mall .swiper.tp-page .swiper-container{margin:0 -16px;padding:0 16px}
+	.tp-mall .swiper.tp-page .swiper-container > ul{width:max-content;padding-right:16px}
+	.tp-mall .swiper.tp-page .gdsList.tp-grid.n5 .gdsList-wrap{grid-template-columns:repeat(5,150px);gap:36px 7px}
+	.tp-mall .swiper.tp-page .gdsList.tp-grid.n5 .gdsList-wrap > li:nth-child(n){display:block}
+	.tp-mall .swiper.tp-page .swiper-slide{width:auto}
+
+	/* 타임딜 : 세로 카드, 가운데 한 장 */
+	.tp-mall .area_lv1[data-anchor='module_7'] .mnBx-title{padding-bottom:20px}
+	.tp-mall .mnBx-title.tp-time .mnBx-title__head{flex-direction:column;gap:4px}
+	.tp-mall .mnBx-title__time{font-size:32px;font-weight:400;line-height:44px;letter-spacing:-0.8px}
+	.tp-mall .swiper.tp-deal .swiper-container{margin:0 -16px;padding:0 calc(50% - 105px)}
+	.tp-mall .swiper.tp-deal .swiper-container > ul{display:flex;width:max-content;gap:16px;padding-right:calc(50vw - 121px)}
+	.tp-mall .swiper.tp-deal .swiper-slide{flex-direction:column;align-items:stretch;gap:0;width:242px}
+	.tp-mall .swiper.tp-deal .gdImg{width:100%}
+	.tp-mall .swiper.tp-deal .gdInfo{max-width:none;padding:24px 16px}
+	.tp-mall .gdsTime{margin-bottom:20px;font-size:20px;line-height:28px;letter-spacing:-0.5px}
+	.tp-mall .swiper.tp-deal .gdsTitle{font-size:15px;line-height:22px}
+	.tp-mall .swiper.tp-deal .gdsPrice{gap:0 8px;margin-top:8px;font-size:16px;line-height:24px}
+	.tp-mall .swiper.tp-deal .gdsPrice-prc em:not(.ir),
+	.tp-mall .swiper.tp-deal .gdsPrice-ori{font-size:14px;line-height:20px}
+
+	/* 브랜드 특가 : 한 묶음씩 */
+	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-container > ul{gap:16px}
+	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-slide{width:100%}
+	.tp-mall .visual-banner.expand-gds.tp-wide .visual-wrap > a{aspect-ratio:343/129}
+
+	/* 소식 : 1열 */
+	.visual-plan > ul{grid-template-columns:minmax(0,1fr);gap:24px}
+	.visual-plan .visual-txt{gap:4px}
+	.visual-plan .visual-txt__tit{font-size:18px;line-height:26px;letter-spacing:-0.45px}
+	.visual-plan .visual-txt__sub{font-size:14px;line-height:20px}
+
+	/* 라운드 설정 : 작은 화면은 한 단계 작게 (시안은 사각으로만 그려져 있음) */
+	.wrap.std-round .tp-mall .gdsList .gdImg,
+	.wrap.std-round .tp-mall .visual-plan .visual-img,
+	.wrap.std-round .tp-mall .swiper.tp-deal .swiper-slide{border-radius:16px}
+	.wrap.std-round .tp-mall .swiper.tp-deal .gdImg{border-radius:0}
+	.wrap.std-round .tp-mall .mnTabs[data-style='line'] button{border-radius:10px}
+}

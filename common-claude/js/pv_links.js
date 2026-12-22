@@ -24,6 +24,8 @@
 	var PAGES = {
 		main:   { name: '패션 메인', group: '전시', tag: 'rwd', path: 'main-claude/main_rwd.html',
 		          desc: 'PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.' },
+		main2:  { name: '종합몰 메인', group: '전시', tag: 'rwd', path: 'main-claude/main2_rwd.html',
+		          desc: '패션 메인과 다른 디자인의 메인. 같은 스타일가이드 사용. PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 12개, 전체 카테고리·검색·최근 본 상품 레이어 포함.' },
 		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
@@ -35,6 +37,7 @@
 
 	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
 	var LINKS = [
+		{ where: '종합몰 메인의 로고 (아래 줄보다 먼저)', sel: '.tp-mall .logo a, .tp-mall .mo-head__logo a', page: 'main2' },
 		{ where: '로고 (PC, 모바일)',           sel: '.head-wrap .logo a, .mo-head__logo a', page: 'main' },
 		{ where: '모바일 홈 버튼',               sel: '.mo-head__home',                       page: 'main' },
 		{ where: '헤더 장바구니 아이콘',         sel: '.head-util .cart a, .mo-head__util .cart a', page: 'cart' },
