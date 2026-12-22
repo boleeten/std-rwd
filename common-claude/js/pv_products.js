@@ -66,7 +66,14 @@
 		{ id: 'gift', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
 		  brand: '멀로', name: '멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S', img: 'cart-claude/img/gds-3.png', price: 165000, day: '2023.06.14', ship: { type: 'free' },
 		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' },
-		{ id: 'ref', label: '배송비 상세 참조', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		// 배송비 케이스 (cat:'ship') : 케이스 확인의 "배송비" 묶음에 모이고, 주문금액이 펼쳐진 채로 담긴다
+		{ id: 'shipCond', cat: 'ship', label: '3만원 이상 무료배송', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드룩', name: '그래픽 프린트 반팔 티셔츠', img: 'main-claude/img/gds_md_3.jpg', price: 19000, day: '2023.06.14', ship: { type: 'cond', over: 30000, fee: 3000 } },
+		{ id: 'shipPaid', cat: 'ship', label: '배송비 절약상품 보기', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드홈', name: '하이백 메쉬 사무용 의자', img: 'main-claude/img/gds_cart_3.png', price: 128000, day: '2023.06.14', ship: { type: 'paid', fee: 3000 } },
+		{ id: 'shipUnit', cat: 'ship', label: 'N개마다 배송비 부과', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드홈', name: '계단형 원목 책장', img: 'main-claude/img/gds_cart_7.png', price: 89000, day: '2023.06.14', ship: { type: 'unit', per: 2, fee: 3000 } },
+		{ id: 'ref', cat: 'ship', label: '상품상세 참조', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드홈', name: '원목 바 스툴 의자', img: 'main-claude/img/gds_cart_5.png', price: 68000, day: '2023.06.14', ship: { type: 'ref', fee: 3000 } }
 	];
 	PRODUCTS.forEach(function (p) {

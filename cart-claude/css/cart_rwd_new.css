@@ -112,7 +112,7 @@
 .pay-btm-cost__head .prc b{font-size:20px;line-height:28px}
 .pay-btm-cost__tog{grid-column:2;grid-row:1;align-self:center;width:16px;height:16px;border:1px solid #dedee4;border-radius:4px;background:#fff url(../img/acc-down.svg) no-repeat 50% 50%/12px}
 .pay-btm-cost__tog[aria-expanded="true"]{background-image:url(../img/acc-up.svg)}
-.pay-btm-cost__free{margin-top:6px;font-size:15px;line-height:22px;color:#74767c;text-align:right}/* [신규] */
+.pay-btm-cost__free{margin-top:6px;font-size:15px;line-height:17px;color:#74767c;text-align:right}/* [신규] */
 .pay-btm-cost__more{justify-self:end;margin-top:8px;font-size:14px;line-height:20px;color:#37393c;text-decoration:underline;text-underline-position:from-font}/* [신규] */
 .pay-btm-cost__detail{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:12px;border-radius:4px;background:#f8f8fa;font-size:15px;line-height:22px}
 .pay-btm-cost__detail div{display:flex;justify-content:space-between;gap:16px}
