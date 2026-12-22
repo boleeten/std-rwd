@@ -61,6 +61,8 @@
 		  brand: '스탠다드주얼리', name: '블루 스톤 드롭 원터치 귀걸이', img: 'main-claude/img/gds_style_3.png', price: 50000, day: '2023.06.14', ship: { type: 'cond', over: 100000, fee: 3000 },
 		  opts: [{ name: '소재', first: true, vals: [{ v: '실버' }, { v: '골드' }] }, { name: '색상', vals: [{ v: '블루' }, { v: '그린' }] }], pick: ['실버', '블루'],
 		  engrave: 'HAPPY DAY (명조체)', gift: '주얼리 파우치-네이비', wrap: '선물 포장지-아이보리', msg: '주문 제작 상품으로 출고까지 3일이 걸립니다.', nm: '3개 구매시 1개 무료' },
+		{ id: 'nm', label: 'N+M 행사', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드룩', name: '클래식 체크 울 머플러', img: 'main-claude/img/gds_cart_6.png', price: 39000, day: '2023.06.14', ship: { type: 'free' }, nm: '3개 구매시 1개 무료' },
 		{ id: 'gift', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
 		  brand: '멀로', name: '멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S', img: 'cart-claude/img/gds-3.png', price: 165000, day: '2023.06.14', ship: { type: 'free' },
 		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' },
