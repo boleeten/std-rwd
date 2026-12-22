@@ -15,6 +15,7 @@
    그 밖의 값
    ship 배송비 : free 무료 / cond 조건부 무료(over 원 이상) / paid 유료 / unit 개별단위(per 개마다) / ref 상품상세 참조
                  more:true 면 "배송비 절약상품 보기" 링크
+   priceTxt 가격 앞 글자 : 할인가 / 상품쿠폰가 / 중복쿠폰가 / 임직원가 (세트상품은 자동으로 세트가, 없으면 글자 없음)
    msg 배송 안내 문구, nm N+M 행사 문구(금액 계산은 하지 않음)
    ========================================================================== */
 (function () {
@@ -71,6 +72,15 @@
 		{ id: 'gift', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
 		  brand: '멀로', name: '멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S', img: 'cart-claude/img/gds-3.png', price: 165000, day: '2023.06.14', ship: { type: 'free' },
 		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공', gifts: [{ name: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' }] },
+		// 가격 표기 케이스 (cat:'price') : 가격 앞에 붙는 글자만 다르다. price 는 이미 할인된 금액으로 본다 (계산은 정책을 받은 뒤)
+		{ id: 'priceDc', cat: 'price', label: '할인가', priceTxt: '할인가', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드룩', name: '더블 브레스트 트렌치 코트', img: 'main-claude/img/gds_cart_8.png', price: 239000, day: '2023.06.14', ship: { type: 'free' } },
+		{ id: 'priceCpn', cat: 'price', label: '상품쿠폰가', priceTxt: '상품쿠폰가', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드백', name: '레더 브리프케이스', img: 'main-claude/img/gds_md_6.png', price: 319000, day: '2023.06.14', ship: { type: 'free' } },
+		{ id: 'priceCpn2', cat: 'price', label: '중복쿠폰가', priceTxt: '중복쿠폰가', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드백', name: '미니 토트 크로스백', img: 'main-claude/img/gds_md_1.jpg', price: 89000, day: '2023.06.14', ship: { type: 'free' } },
+		{ id: 'priceStaff', cat: 'price', label: '임직원가', priceTxt: '임직원가', type: 'single', sale: 'normal', state: 'on', stock: 99,
+		  brand: '스탠다드아웃도어', name: '후드 구스다운 패딩 점퍼', img: 'main-claude/img/gds_cart_2.png', price: 199000, day: '2023.06.14', ship: { type: 'free' } },
 		// 배송비 케이스 (cat:'ship') : 케이스 확인의 "배송비" 묶음에 모이고, 주문금액이 펼쳐진 채로 담긴다
 		{ id: 'shipCond', cat: 'ship', label: '3만원 이상 무료배송', type: 'single', sale: 'normal', state: 'on', stock: 99,
 		  brand: '스탠다드룩', name: '그래픽 프린트 반팔 티셔츠', img: 'main-claude/img/gds_md_3.jpg', price: 25000, day: '2023.06.14', ship: { type: 'cond', over: 30000, fee: 3000 } },

@@ -44,7 +44,9 @@ $(function () {
 	/* 받은 쿠폰 할인 : 상품마다 받은 쿠폰을 더한다 */
 	function hasCpn(pid, c) { var d = C.data(); return (c === 'rate' && !!d.cpnAll) || ((d.cpn || {})[pid] || []).indexOf(c) > -1; }
 	function gotCpn(pid) { return Object.keys(P.coupons).some(function (c) { return hasCpn(pid, c); }); }
-	/* "쿠폰 혜택가" 글자 : 20% 쿠폰을 받았고, 살 수 있는 옵션의 합이 쿠폰 조건 금액 이상일 때 (선택을 풀어도 글자는 그대로) */
+	/* 가격 앞 글자 : 할인 종류에 따라 하나. 없으면 판매가만 보인다. 상품에 정해 둔 글자(priceTxt) > 세트가 > 받은 쿠폰이면 상품쿠폰가 */
+	function priceTxt(p) { return p.priceTxt || (p.type === 'set' ? '세트가' : cpnPrice(p) ? '상품쿠폰가' : ''); }
+	/* 상품쿠폰가 : 20% 쿠폰을 받았고, 살 수 있는 옵션의 합이 쿠폰 조건 금액 이상일 때 (선택을 풀어도 글자는 그대로) */
 	function cpnPrice(p) {
 		var sum = 0;
 		C.data().items.forEach(function (i) { if (i.pid === p.id && i.state === 'on') sum += p.price * i.qty; });
@@ -103,7 +105,7 @@ $(function () {
 	function drawOpt(p, it) {
 		var ok = it.state === 'on', pr = promo(), low = ok && it.stock < P.low;
 		var d = {
-			cpn: ok && cpnPrice(p), hasOpt: p.type !== 'single', soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
+			priceTxt: ok && priceTxt(p), hasOpt: p.type !== 'single', soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
 			engrave: ok && it.engrave, gift: ok && it.gift, wrap: ok && it.wrap, reserve: ok && p.sale === 'reserve', msg: ok && p.msg,
 			nm: ok && p.nm, price: won(p.price * it.qty), promo: ok && it.on && pr && pr.name
 		};
@@ -316,6 +318,7 @@ $(function () {
 			'<div class="pvc-hd"><b>케이스 확인</b><span>미리보기 전용</span><button type="button" class="pvc-close" aria-label="닫기">×</button></div>' +
 			'<div class="pvc-cont">' +
 				'<div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div>' +
+				'<div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div>' +
 				'<div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div>' +
 				'<div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
 				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
