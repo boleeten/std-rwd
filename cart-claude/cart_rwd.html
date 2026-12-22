@@ -444,7 +444,7 @@
 						</div>
 					</div>
 					<div class="opt-slt-group"><!-- [신규] 옵션 선택. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
-						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션이 없어 비어 있음
+						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션 변경 버튼이 없어 이 팝업을 열지 않는다
 						     사은품, 포장지가 있는 상품은 그 뒤에 [신규] opt-slt tp-img 로 하나씩 더 붙는다 -->
 					</div>
 				</div>
@@ -761,7 +761,7 @@
 			<p class="pay-opt__nm sp-tx" data-if="nm"><em data-t="nm">{3개 구매시 1개 무료}</em></p><!-- [신규] [조건] N+M 행사 -->
 		</div>
 		<div class="pay-opt__btns"><!-- [신규] 버튼 묶음 -->
-			<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
+			<button type="button" class="btn mg ln" data-if="hasOpt" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button><!-- [조건] 옵션상품, 세트상품. 단일상품은 없음 -->
 			<button type="button" class="btn mg ln" data-if="onSale"><em>바로 구매</em></button>
 			<button type="button" class="btn mg ln" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_restock"><em>재입고 알림</em></button>
 			<button type="button" class="btn mg ln full" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_recommend"><em>추천상품 보기</em></button>
@@ -809,6 +809,6 @@
 <script src="../common-claude/js/pv_links.js?v=20261221143224"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
 <script src="../common-claude/js/pv_products.js?v=7"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
 <script src="js/cart_rwd.js?v=5"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
-<script src="js/cart_rwd_case.js?v=8"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
+<script src="js/cart_rwd_case.js?v=9"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
 </body>
 </html>

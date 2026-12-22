@@ -97,7 +97,7 @@ $(function () {
 	function drawOpt(p, it) {
 		var ok = it.state === 'on', pr = promo(), low = ok && it.stock < P.low;
 		var d = {
-			soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
+			hasOpt: p.type !== 'single', soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
 			engrave: ok && it.engrave, gift: ok && it.gift, wrap: ok && it.wrap, reserve: ok && p.sale === 'reserve', msg: ok && p.msg,
 			nm: ok && p.nm, price: won(p.price * it.qty), promo: ok && it.on && pr && pr.name
 		};
