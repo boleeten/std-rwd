@@ -20,6 +20,8 @@
 .pvc-seg button[aria-pressed="true"]{background:#181a1d;color:#fff}
 .pvc-tip{margin-top:6px;font-size:12px;color:#74767c}
 .pvc-tit{margin-top:16px}
+.pvc-tit:first-child{margin-top:0}
+.pvc-btns + .pvc-row{margin-top:16px}
 .pvc-add,.pvc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pvc-add button,.pvc-btns button{height:30px;padding:0 10px;border:1px solid #dedee4;border-radius:15px;background:#fff}
 .pvc-add button:before{content:"+ "}

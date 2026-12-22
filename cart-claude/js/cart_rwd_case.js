@@ -250,11 +250,11 @@ $(function () {
 		'<div class="pvc-box" id="pvc_box" role="region" aria-label="장바구니 케이스 확인 (미리보기 전용)" hidden>' +
 			'<div class="pvc-hd"><b>케이스 확인</b><span>미리보기 전용</span><button type="button" class="pvc-close" aria-label="닫기">×</button></div>' +
 			'<div class="pvc-cont">' +
+				'<div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add"></div>' +
+				'<div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
 				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
 				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
 				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p>' +
-				'<div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add"></div>' +
-				'<div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
 				'<div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul>' +
 			'</div></div></div>').appendTo('body');
 	P.list.forEach(function (p) { $('<button type="button">').text(p.label).attr('data-add', p.id).appendTo($panel.find('.pvc-add')); });
