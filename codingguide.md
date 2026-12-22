@@ -349,8 +349,8 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `common-claude/js/pv_products.js` | 예시 상품 데이터 + 담기 저장(`pvCart`). 메인·상품상세·장바구니가 같이 읽는다. 담기는 `pvCart.add('상품 id', { opt: ['블랙', 'S'], qty: 2 })`. 이 브라우저에만 저장된다 |
-| `cart-claude/js/cart_rwd_case.js` | 데이터로 장바구니를 그린다. 왼쪽 아래 **케이스 확인** 패널(끌어서 옮기기, 제목 줄 두 번 누르면 처음 자리) |
+| `common-claude/js/pv_products.js` | 예시 상품 데이터 + 담기 저장(`pvCart`). 메인·상품상세·장바구니가 같이 읽는다. 담기는 `pvCart.add('상품 id', { opt: ['블랙', 'S'], qty: 2 })`. 방금 담은 상품이 맨 위로 온다. 이 브라우저에만 저장된다 |
+| `cart-claude/js/cart_rwd_case.js` | 데이터로 장바구니를 그린다. 왼쪽 아래 **케이스 확인** 패널(끌어서 옮기기, 제목 줄 두 번 누르면 처음 자리). 추가하거나 바꾼 상품은 3초 동안 분홍색 막으로 표시 |
 | `cart-claude/css/cart_rwd_case.css` | 케이스 확인 패널 모양 |
 
 ### 10-4. 주문서, 로그인

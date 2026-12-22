@@ -111,11 +111,36 @@ $(function () {
 		$g.find('.pay-btm-cost__free, .pay-btm-cost__more, .pay-btm-cost__detail').prop('hidden', !op);
 		return $g;
 	}
+	/* 케이스 확인 패널에서 추가하거나 바꾼 곳을 3초 동안 분홍색 막으로 표시하고, 화면 밖이면 그 자리로 이동
+	   3초 안에 다시 그려도 처음부터 다시 시작하지 않게 시작 시각을 기억한다 */
+	var FLASH = 3000, flashed = {};
+	function flashEl(id) { return id === 'promo' ? $('.promoBx') : $list.find('.pay-btm-cost[data-p="' + id + '"]').closest('li'); }
+	function drawFlash() {
+		$.each(flashed, function (id, t) {
+			var past = Date.now() - t;
+			if (past >= FLASH) { delete flashed[id]; return; }
+			var $e = flashEl(id);
+			if ($e[0]) { $e[0].style.setProperty('--pv-flash', -past + 'ms'); $e.addClass('pv-flash'); }
+		});
+	}
+	function flash(id) {
+		var t = flashed[id] = Date.now(), $e = flashEl(id).removeClass('pv-flash');
+		if (!$e[0]) return;
+		void $e[0].offsetWidth; // 연달아 눌러도 막이 처음부터 다시 보이게
+		drawFlash();
+		setTimeout(function () { if (flashed[id] === t) { delete flashed[id]; flashEl(id).removeClass('pv-flash'); } }, FLASH);
+		var b = $e[0].getBoundingClientRect();
+		if (b.top < 60 || b.top > window.innerHeight * 0.6) {
+			window.scrollTo({ top: Math.max(0, b.top + window.scrollY - 80), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		}
+	}
+
 	function draw() {
 		var d = C.data(), r = calc(), s = r.sum, pr = promo();
 		// 다시 그려도 키보드 위치 유지
 		var sel = 'button, input, a', idx = $list.find(sel).index(document.activeElement), len = $list.find(sel).length;
 		$list.empty().append(r.groups.map(drawGroup));
+		drawFlash();
 		var $f = $list.find(sel);
 		if (idx > -1 && $f.length) ($f.length === len ? $f.eq(idx) : $('#cart_all')).trigger('focus');
 
@@ -313,8 +338,8 @@ $(function () {
 	$panel.on('click', '.pvc-open', function () { if (!moved) toggle(true); })
 		.on('click', '.pvc-close', function () { toggle(false); })
 		.on('click', '[data-login]', function () { var v = this.dataset.login === '1'; C.change(function (d) { d.login = v; }); })
-		.on('click', '[data-promo]', function () { var v = this.dataset.promo === '1'; C.change(function (d) { d.promoBox = v; if (!v) d.promo = ''; }); })
-		.on('click', '[data-add]', function () { C.add(this.dataset.add); })
+		.on('click', '[data-promo]', function () { var v = this.dataset.promo === '1'; C.change(function (d) { d.promoBox = v; if (!v) d.promo = ''; }); if (v) flash('promo'); })
+		.on('click', '[data-add]', function () { C.add(this.dataset.add); flash(this.dataset.add); })
 		.on('click', '[data-act]', function () {
 			var a = this.dataset.act;
 			if (a === 'all') C.all(); else if (a === 'reset') C.reset(); else C.change(function (d) { d.items = []; });
@@ -327,10 +352,12 @@ $(function () {
 				it.stock = v === 'low' ? 3 : v === 'on' ? 99 : 0;
 				if (it.on) it.qty = Math.min(it.qty, it.stock);
 			});
+			flash(it.pid);
 		})
 		.on('change', '[data-more]', function () {
 			var it = C.item($(this).closest('li').attr('data-k')), m = this.dataset.more, v = this.checked;
 			C.change(function () { it[m] = v ? P.find(it.pid)[m] || MORE[m][1] : ''; });
+			flash(it.pid);
 		});
 
 	C.onChange(draw);

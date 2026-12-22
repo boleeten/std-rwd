@@ -113,8 +113,8 @@
 			var p = find(pid);
 			if (!p) return;
 			var n = entry(p, o), old = data.items.filter(function (i) { return same(i, n); })[0];
-			if (old) old.qty = Math.min(old.qty + n.qty, old.stock || old.qty);
-			else data.items.push(n);
+			if (old) { old.qty = Math.min(old.qty + n.qty, old.stock || old.qty); data.items.splice(data.items.indexOf(old), 1); }
+			data.items.unshift(old || n); // 방금 담은 상품이 맨 위
 			save();
 		},
 		/* 옵션 변경 : 같은 옵션이 이미 있으면 수량을 합친다. 바꾼 옵션은 살 수 있는 상태가 된다 */

@@ -30,7 +30,13 @@
 .pvc-list div{display:flex;align-items:center;gap:8px;margin-top:4px}
 .pvc-list label{display:flex;align-items:center;gap:3px;white-space:nowrap}
 .pvc-list select{height:28px;padding:0 4px;border:1px solid #dedee4;border-radius:6px;background:#fff;font:inherit;color:inherit}
+/* 방금 추가하거나 바꾼 곳 : 분홍색 5% 막이 3초 뒤 사라짐 */
+.pv-flash{position:relative}
+.pv-flash:before{content:"";position:absolute;z-index:5;inset:0;border-radius:inherit;background:rgba(255,20,147,.05);pointer-events:none;animation:pvFlash 3s linear both;animation-delay:var(--pv-flash,0ms)}
+.cart-group > .pv-flash:before{inset:0 -12px 12px}/* 상품은 아래 구분선을 빼고, 좌우로 조금 넓게 */
+@keyframes pvFlash{0%,80%{opacity:1}100%{opacity:0}}
 @media (max-width:1023px){
 	.pvc{left:12px;bottom:136px}/* 하단 고정 결제바 위 */
 	.pvc-box{max-height:calc(100vh - 160px)}
+	.cart-group > .pv-flash:before{inset:0 0 6px}
 }
