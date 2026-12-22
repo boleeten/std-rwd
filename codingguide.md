@@ -512,6 +512,7 @@
 - 라운드 설정이면 칩 탭 모서리는 시안(알약형)이 아니라 스타일가이드 값 10을 따른다.
 - 이미지는 `main-claude/img/m2/` → 실서버 `/fo/images/main/`.
 - 메인의 "AI로 수정하기" 도구는 이 페이지에 없다.
+- 건강 세트 01~05와 행사 탭 6개는 키워드별 예시 상품이 HTML에 들어 있다(2026-12-22). `img/m2/gd_*.jpg` 26장은 Unsplash 무료 사진(unsplash.com/license)으로 **예시용**이다. 상품명·브랜드명·가격도 예시이니 실서버에서는 실제 상품 데이터로 바꾼다.
 
 - 실서버에 옮길 것은 `main_rwd_new.css`(→ `main.scss`)와 HTML의 `#contents` 안뿐이다. 이미지 경로 `../img/`는 `/fo/images/main/`으로 바꾼다.
 
