@@ -5,15 +5,24 @@
    - 고르기 : 페이지의 요소(코너, 버튼, 이미지, 글자 등)를 눌러 바꿀 내용을 적는다. 한 번에 1개만 (다른 요소를 고르면 앞의 것은 빠진다)
    - 지우기 : 고른 요소를 목록에서 뺀다
    - 보내기 : 중간 서버(/server, Vercel)를 거쳐 Claude에게 보내고, 받은 HTML·CSS를 미리보기에 바로 적용한다 (되돌리기 가능)
-   - 저장 : 적용한 수정을 GitHub 저장소의 main_rwd.html, main_rwd_new.css 에 커밋한다 (/server/api/save.js)
+   - 저장 : 적용한 수정을 GitHub 저장소의 그 페이지 HTML 과 신규 CSS 에 커밋한다 (/server/api/save.js)
    - 저장 기록 : 저장한 기록을 보고 하나씩 되돌린다 (/server/api/history.js)
    - 링크 : 링크(a)를 고르면 말풍선에 링크 칸이 생긴다. 페이지를 고르거나 주소를 넣어 저장하면 common-claude/js/pv_links.js 에 저장 (/server/api/link.js, Claude 를 부르지 않음)
    - API 키·GitHub 토큰은 이 파일에 없다. Vercel 환경 변수에만 있다
+   - 쓰는 페이지 : 패션 메인(main_rwd.html), 종합몰 메인(main2_rwd.html). 서버에 페이지 이름을 보내 그 페이지 파일에만 저장한다
+     새 페이지에 붙이려면 아래 PAGES 와 server/lib/github.js 의 PAGES 에 한 줄씩 추가
+   - 무한 루프 복사본(미리보기 js 가 붙인 [data-loop][aria-hidden="true"])을 골라도 원본 상품을 고른 것으로 저장한다
    ========================================================================== */
 (function () {
 	'use strict';
 
 	var doc = document, root = doc.documentElement;
+	var PAGES = {
+		main:  { html: 'main_rwd.html',  css: 'main_rwd_new.css' },
+		main2: { html: 'main2_rwd.html', css: 'main2_rwd_new.css' }
+	};
+	var PAGE = Object.keys(PAGES).filter(function (k) { return location.pathname.split('/').pop() === PAGES[k].html; })[0];
+	if (!PAGE) return;      // 모르는 페이지에서는 도구를 띄우지 않는다 (다른 페이지 파일에 저장되지 않게)
 	var SCOPE = '#contents';
 	var CORNER = '#contents .area_lv1';
 	// 이 태그 안을 누르면 그 태그 전체를 고른다 (링크 안의 이미지·글자를 눌러도 링크 하나로)
@@ -111,13 +120,47 @@
 	function pathOf(n) {
 		var parts = [], c = n.closest(CORNER);
 		while (n && n !== c && n.nodeType === 1) {
-			var i = 1;
-			for (var s = n; (s = s.previousElementSibling);) i++;
+			var i = idxOf(n);
 			var cls = n.classList.length ? '.' + n.classList[0] : '';
 			parts.unshift(n.tagName.toLowerCase() + cls + ':nth-child(' + i + ')');
 			n = n.parentElement;
 		}
 		return '[data-anchor="' + c.getAttribute('data-anchor') + '"]' + (parts.length ? ' > ' + parts.join(' > ') : '');
+	}
+	/* 무한 루프 : 앞뒤 복사본은 파일에 없으므로 세지 않는다. 복사본 안의 요소는 원본의 같은 자리로 본다 */
+	var CLONE = '[data-loop][aria-hidden="true"]';
+	function idxOf(n) {
+		if (n.hasAttribute('data-loop')) return +n.getAttribute('data-loop') + 1;
+		return [].filter.call(n.parentElement.children, function (k) { return k === n || !k.matches(CLONE); }).indexOf(n) + 1;
+	}
+	// 같은 상품의 다른 복사본에서 같은 자리에 있는 요소들
+	function twinsOf(n) {
+		var L = n.closest('[data-loop]'), steps = [];
+		if (!L) return [];
+		for (var e = n; e !== L; e = e.parentElement) steps.unshift([].indexOf.call(e.parentElement.children, e));
+		return [].filter.call(L.parentElement.children, function (k) { return k !== L && k.getAttribute('data-loop') === L.getAttribute('data-loop'); })
+			.map(function (k) { return steps.reduce(function (p, i) { return p && p.children[i]; }, k); })
+			.filter(function (k) { return k && k.tagName === n.tagName; });
+	}
+	// 바꾼 요소를 넣기 전에 원래 요소의 루프 표시를 이어 붙인다
+	function keepLoop(nodes, before) {
+		var hidden = before.closest(CLONE);
+		nodes.forEach(function (n) {
+			if (n.nodeType !== 1) return;
+			if (before.hasAttribute('data-loop')) {
+				n.setAttribute('data-loop', before.getAttribute('data-loop'));
+				if (before === hidden) n.setAttribute('aria-hidden', 'true');
+			}
+			if (hidden) [n].concat([].slice.call(n.querySelectorAll('a, button'))).forEach(function (b) { if (b.matches('a, button')) b.setAttribute('tabindex', '-1'); });
+		});
+		return nodes;
+	}
+	// 미리보기 스크립트가 바꾸는 글자(남은 시간, 쪽 번호)와 복사본을 뺀 글자 : 화면과 파일의 같은 요소인지 견줄 때 쓴다
+	function plain(n) {
+		if (n.closest('[data-time], .pg_num')) return '';
+		var c = n.cloneNode(true);
+		[].forEach.call(c.querySelectorAll(CLONE + ', [data-time], .pg_num'), function (x) { x.remove(); });
+		return norm(c.textContent);
 	}
 	function px(n) { return Math.round(n) + 'px'; }
 
@@ -224,7 +267,7 @@
 		if (!loc.steps.length) return '';
 		return '[data-anchor="' + loc.anchor + '"]' + loc.steps.map(function (s) { return ' > ' + s.tag + ':nth-child(' + s.i + ')'; }).join('');
 	}
-	function savedOf(sel) { return PV ? PV.saved.filter(function (l) { return l.sel === sel; })[0] : null; }
+	function savedOf(sel) { return PV ? PV.saved.filter(function (l) { return l.sel === sel && (l.at || 'main') === PAGE; })[0] : null; }
 	function linkSetup(a) {
 		var L = PV && linkOf(a.target);
 		a.link = L; a.linkSel = L ? linkSelOf(L) : '';
@@ -268,7 +311,7 @@
 		if (!a.link || !a.linkSel || a.lsave.disabled) return;
 		var v = linkValue(a), sel = a.linkSel;
 		var target = v.page ? PV.pages[v.page].name + ' 페이지' : v.url ? v.url : '연결 안 함 (저장한 링크 지우기)';
-		linkPending = { el: a.link, body: { sel: sel, where: elName(a.link), page: v.page || '', url: v.url || '' } };
+		linkPending = { el: a.link, body: { at: PAGE, sel: sel, where: elName(a.link), page: v.page || '', url: v.url || '' } };
 		showMsg('링크 저장', '<ol><li><div><b>' + esc(elName(a.link)) + '</b><span>' + esc(target) + '</span></div></li></ol>' +
 			'<p class="ced-sheet__note">링크 목록 파일(common-claude/js/pv_links.js)에 바로 저장합니다. 저장 기록에서 되돌릴 수 있습니다.</p>' + passField(),
 			'<button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__linkgo is-primary">저장하기</button>');
@@ -283,7 +326,7 @@
 			PV.saved.length = 0;
 			(data.saved || []).forEach(function (l) { PV.saved.push(l); });       // 화면의 목록도 서버와 같게
 			var sv = savedOf(job.body.sel);
-			job.el.setAttribute('href', sv ? PV.hrefOf(sv) || '#' : '#');
+			[job.el].concat(twinsOf(job.el)).forEach(function (n) { n.setAttribute('href', sv ? PV.hrefOf(sv) || '#' : '#'); });
 			if (st.active) linkSetup(st.active);
 			var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 			showMsg('링크를 저장했습니다', '<p class="ced-sheet__note">지금 화면에는 바로 걸었습니다. ' + (local
@@ -516,7 +559,7 @@
 	function locOf(n) {
 		var c = n.closest(CORNER), steps = [];
 		for (var e = n; e && e !== c; e = e.parentElement) {
-			steps.unshift({ tag: e.tagName.toLowerCase(), i: [].indexOf.call(e.parentElement.children, e) + 1 });
+			steps.unshift({ tag: e.tagName.toLowerCase(), i: idxOf(e) });
 		}
 		return { anchor: c.getAttribute('data-anchor'), steps: steps };
 	}
@@ -528,7 +571,7 @@
 			var k = e.children[loc.steps[i].i - 1];
 			e = k && k.tagName.toLowerCase() === loc.steps[i].tag ? k : null;
 		}
-		return e && norm(e.textContent) === norm(n.textContent) ? e : null;
+		return e && plain(e) === plain(n) ? e : null;
 	}
 
 	function requests() {
@@ -553,7 +596,7 @@
 		var p = n.parentElement;
 		if (!p || !p.closest(CORNER)) return '';
 		var open = function (e) { return e.outerHTML.slice(0, e.outerHTML.indexOf('>') + 1); };
-		var kids = [].map.call(p.children, function (k) { return k === n ? '  <!-- 고른 요소 -->' : '  ' + open(k) + '…'; });
+		var kids = [].filter.call(p.children, function (k) { return k === n || !k.matches(CLONE); }).map(function (k) { return k === n ? '  <!-- 고른 요소 -->' : '  ' + open(k) + '…'; });
 		return (open(p) + '\n' + kids.join('\n') + '\n</' + p.tagName.toLowerCase() + '>').slice(0, 3000);
 	}
 
@@ -636,7 +679,7 @@
 		var list = requests();
 		showMsg('Claude가 고치는 중…', '<p class="ced-sheet__note">' + list.length + '개 요소를 보냈습니다. 1분쯤 걸릴 수 있습니다.</p><div class="ced-spin" aria-hidden="true"></div>', ' ');
 		btnSend.disabled = true;
-		post(ENDPOINT, { requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, parent: r.parent, text: r.text }; }) })
+		post(ENDPOINT, { page: PAGE, requests: list.map(function (r) { return { no: r.no, element: r.element, path: r.path, html: r.html, parent: r.parent, text: r.text }; }) })
 			.then(function (data) {
 				if (!data.results) throw new Error('결과가 비어 있습니다.');
 				apply(data.results, list);
@@ -665,6 +708,12 @@
 				} else {
 					step.unsaveable++;
 				}
+				it.twins = twinsOf(before).map(function (t) {
+					var copy = keepLoop(nodes.map(function (n) { return n.cloneNode(true); }), t);
+					t.replaceWith.apply(t, copy);
+					return { before: t, after: copy };
+				});
+				keepLoop(nodes, before);
 				before.replaceWith.apply(before, nodes);
 				step.items.push(it);
 			}
@@ -677,6 +726,7 @@
 			step.style.textContent = fixUrls(step.css);
 			doc.head.appendChild(step.style);
 		}
+		if (step.items.length) doc.dispatchEvent(new CustomEvent('ced:change'));   // 미리보기 js 가 붙인 클래스를 다시 붙이게
 		var changed = step.items.length || step.css.trim();
 		if (changed) undoStack.push(step);
 		st.anns.slice().forEach(remove);                    // 보낸 요소는 정리
@@ -705,9 +755,11 @@
 		if (!step || step.saved) return;
 		undoStack.pop();
 		step.items.forEach(function (it) {
-			var first = it.liveAfter[0];
-			if (first && first.parentNode) first.parentNode.insertBefore(it.liveBefore, first);
-			it.liveAfter.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+			[{ before: it.liveBefore, after: it.liveAfter }].concat(it.twins).forEach(function (w) {
+				var first = w.after[0];
+				if (first && first.parentNode) first.parentNode.insertBefore(w.before, first);
+				w.after.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+			});
 			if (it.srcBefore) {
 				var f = it.srcAfter[0];
 				if (f && f.parentNode) f.parentNode.insertBefore(it.srcBefore, f);
@@ -725,7 +777,7 @@
 		var list = unsaved();
 		if (!list.length) return;
 		var n = list.reduce(function (c, s) { return c + s.items.filter(function (it) { return it.srcBefore; }).length; }, 0);
-		showMsg('GitHub에 저장', '<p class="ced-sheet__note">Claude가 바꾼 요소 ' + n + '개와 추가 CSS를 저장소(main_rwd.html, main_rwd_new.css)에 바로 반영합니다. 저장한 뒤에는 여기서 되돌릴 수 없습니다(GitHub 기록으로는 되돌릴 수 있음).</p>' + passField(),
+		showMsg('GitHub에 저장', '<p class="ced-sheet__note">Claude가 바꾼 요소 ' + n + '개와 추가 CSS를 저장소(' + PAGES[PAGE].html + ', ' + PAGES[PAGE].css + ')에 바로 반영합니다. 저장한 뒤에는 여기서 되돌릴 수 없습니다(GitHub 기록으로는 되돌릴 수 있음).</p>' + passField(),
 			'<button type="button" class="ced-sheet__close">닫기</button><button type="button" class="ced-sheet__dosave is-primary">저장하기</button>');
 		(sheet.querySelector('#cedPass') || sheet.querySelector('.ced-sheet__dosave')).focus();
 	}
@@ -734,6 +786,7 @@
 		var list = unsaved();
 		showMsg('GitHub에 저장하는 중…', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
 		post(SAVE_URL, {
+			page: PAGE,
 			steps: list.map(function (s) {
 				return {
 					css: s.css,
@@ -772,7 +825,7 @@
 	function loadHistory() {
 		if (!readPass()) return;
 		showMsg('저장 기록', '<div class="ced-spin" aria-hidden="true"></div>', ' ');
-		post(HISTORY_URL, { action: 'list' }).then(function (data) {
+		post(HISTORY_URL, { action: 'list', page: PAGE }).then(function (data) {
 			histList = data.saves || [];
 			if (!histList.length) { showMsg('저장 기록', '<p class="ced-sheet__note">아직 수정 도구로 저장한 기록이 없습니다.</p>'); return; }
 			var html = '<p class="ced-sheet__note">최근 저장부터 보입니다. 되돌리면 그 저장이 바꾼 부분만 원래대로 돌아가고, 다른 저장은 그대로 남습니다.</p><ol class="ced-hist">';

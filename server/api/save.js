@@ -1,11 +1,11 @@
 // [미리보기 전용] 메인 수정 요청 도구의 "저장" 서버 (Vercel Function)
 // - 미리보기에 적용한 Claude 수정(HTML·CSS)을 GitHub 저장소에 커밋한다. main 과 gh-pages 를 함께 올린다
-// - 바꿀 수 있는 파일은 메인 HTML과 메인 신규 CSS 두 개뿐이다
+// - 바꿀 수 있는 파일은 lib/github.js 의 PAGES 에 적은 페이지의 HTML과 신규 CSS뿐이다
 // - GitHub 토큰은 이 파일에 없다. Vercel 환경 변수 GITHUB_TOKEN 에만 둔다 (저장소 Contents 읽기·쓰기 권한)
 // - 고른 요소는 "코너(data-anchor) + 몇 번째 자식" 경로로 찾고, 태그와 글자가 맞을 때만 바꾼다
 import { parse } from "parse5";
 import { cors, json, passOk } from "../lib/http.js";
-import { gh, readFile, commitFiles, githubError, BRANCH, HTML_PATH, CSS_PATH, SAVE_PREFIX } from "../lib/github.js";
+import { gh, readFile, commitFiles, githubError, BRANCH, PAGES, pageKey, SAVE_PREFIX } from "../lib/github.js";
 
 const MAX_STEPS = 20;
 const MAX_ITEMS = 50;
@@ -86,6 +86,9 @@ async function handle(req) {
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: "보낸 내용을 읽을 수 없습니다." }, 400, h); }
+  const key = pageKey(body.page);
+  if (!key) return json({ error: "저장할 수 없는 페이지입니다." }, 400, h);
+  const page = PAGES[key];
   const steps = Array.isArray(body.steps) ? body.steps : [];
   if (!steps.length) return json({ error: "저장할 내용이 없습니다." }, 400, h);
   if (steps.length > MAX_STEPS || !steps.every(validStep)) return json({ error: "저장할 내용 형식이 맞지 않습니다." }, 400, h);
@@ -97,8 +100,8 @@ async function handle(req) {
     const head = await gh("GET", `/git/ref/heads/${BRANCH}`);
     const baseSha = head.object.sha;
 
-    let html = await readFile(HTML_PATH, baseSha);
-    let css = await readFile(CSS_PATH, baseSha);
+    let html = await readFile(page.html, baseSha);
+    let css = await readFile(page.css, baseSha);
     const origHtml = html, origCss = css;
     const today = new Date().toISOString().slice(0, 10);
     const lines = [];
@@ -114,7 +117,7 @@ async function handle(req) {
     if (html === origHtml && css === origCss) return json({ error: "바뀐 내용이 없어 저장하지 않았습니다." }, 400, h);
 
     const count = steps.reduce((n, s) => n + s.items.length, 0);
-    const c = await commitFiles(baseSha, { [HTML_PATH]: html, [CSS_PATH]: css }, `${SAVE_PREFIX} (요소 ${count}개)\n\n${lines.join("\n")}`);
+    const c = await commitFiles(baseSha, { [page.html]: html, [page.css]: css }, `${SAVE_PREFIX} (${page.name}, 요소 ${count}개)\n\n${lines.join("\n")}`);
     return json({ ok: true, commit: c.sha, url: c.url, pages: c.pages }, 200, h);
   } catch (err) {
     return githubError(err, json, h, "저장하지 못했습니다.");

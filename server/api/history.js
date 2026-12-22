@@ -4,10 +4,10 @@
 //            같은 자리를 나중에 다시 고쳤으면 되돌리지 않고 이유를 알려 준다
 import { structuredPatch, reversePatch, applyPatch } from "diff";
 import { cors, json, passOk } from "../lib/http.js";
-import { gh, readFile, commitFiles, githubError, BRANCH, HTML_PATH, CSS_PATH, LINKS_PATH, SAVE_PREFIX, LINK_PREFIX, REVERT_PREFIX } from "../lib/github.js";
+import { gh, readFile, commitFiles, githubError, BRANCH, PAGES, pageKey, pageOfTitle, LINKS_PATH, SAVE_PREFIX, LINK_PREFIX, REVERT_PREFIX } from "../lib/github.js";
 
 const LIST_SIZE = 30;
-const FILES = [HTML_PATH, CSS_PATH, LINKS_PATH];
+const FILES = [...Object.values(PAGES).flatMap((p) => [p.html, p.css]), LINKS_PATH];
 const isSave = (msg) => msg.startsWith(SAVE_PREFIX) || msg.startsWith(LINK_PREFIX);   // 수정 저장 + 링크 저장
 
 function parseSave(c) {
@@ -21,7 +21,8 @@ function parseSave(c) {
   };
 }
 
-async function list() {
+// key : 그 페이지에서 저장한 기록만. 없으면 모두
+async function list(key) {
   // 메인 폴더와 링크 목록 파일의 기록을 합쳐 최근 것부터
   const [a, b] = await Promise.all([
     gh("GET", `/commits?sha=${BRANCH}&path=main-claude&per_page=100`),
@@ -38,7 +39,7 @@ async function list() {
     if (m) reverted.add(m[1]);
   }
   return commits
-    .filter((c) => isSave(c.commit.message))
+    .filter((c) => isSave(c.commit.message) && (!key || pageOfTitle(c.commit.message.split("\n")[0]) === key))
     .slice(0, LIST_SIZE)
     .map((c) => ({ ...parseSave(c), reverted: reverted.has(c.sha) }));
 }
@@ -57,7 +58,8 @@ async function revert(sha) {
   if (!isSave(target.commit.message)) {
     return { status: 400, body: { error: "수정 도구로 저장한 기록만 되돌릴 수 있습니다." } };
   }
-  const already = (await list()).find((s) => s.sha === sha);
+  const page = pageOfTitle(target.commit.message.split("\n")[0]);
+  const already = (await list(page)).find((s) => s.sha === sha);
   if (already && already.reverted) return { status: 400, body: { error: "이미 되돌린 기록입니다." } };
 
   const parent = target.parents[0].sha;
@@ -77,7 +79,7 @@ async function revert(sha) {
   if (!changed) return { status: 400, body: { error: "이미 원래 상태라 되돌릴 것이 없습니다." } };
 
   const s = parseSave(target);
-  const msg = `${REVERT_PREFIX} (${new Date(s.date).toISOString().slice(0, 10)} 저장분)\n\n${s.requests.map((r) => "- " + r).join("\n")}\n\nRevert: ${sha}`;
+  const msg = `${REVERT_PREFIX} (${PAGES[page].name}, ${new Date(s.date).toISOString().slice(0, 10)} 저장분)\n\n${s.requests.map((r) => "- " + r).join("\n")}\n\nRevert: ${sha}`;
   const c = await commitFiles(head, files, msg);
   return { status: 200, body: { ok: true, commit: c.sha, url: c.url, pages: c.pages } };
 }
@@ -91,7 +93,11 @@ async function handle(req) {
   try { body = await req.json(); } catch (_) { return json({ error: "보낸 내용을 읽을 수 없습니다." }, 400, h); }
 
   try {
-    if (body.action === "list") return json({ saves: await list() }, 200, h);
+    if (body.action === "list") {
+      const key = pageKey(body.page);
+      if (!key) return json({ error: "기록을 볼 수 없는 페이지입니다." }, 400, h);
+      return json({ saves: await list(key) }, 200, h);
+    }
     if (body.action === "revert") {
       if (typeof body.sha !== "string" || !/^[0-9a-f]{40}$/.test(body.sha)) return json({ error: "기록 번호가 맞지 않습니다." }, 400, h);
       const r = await revert(body.sha);

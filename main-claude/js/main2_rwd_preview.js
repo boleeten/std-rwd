@@ -6,8 +6,13 @@ $(function () {
 	var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/* 1. 가로 넘김 목록 : 스크롤 상자로 만든다 (띠배너 제외) */
-	var $boxes = $('.tp-mall .swiper-container').not('.visual-band .swiper-container').addClass('is-scroll');
-	$boxes.not('.tp-peek .swiper-container').addClass('bleed');
+	function markBoxes() {
+		$('.tp-mall .swiper-container').not('.visual-band .swiper-container').addClass('is-scroll').not('.tp-peek .swiper-container').addClass('bleed');
+	}
+	markBoxes();
+	$(document).on('ced:change', markBoxes); // 수정 도구가 코너를 바꿔 넣은 뒤에도 모양 유지
+	// 수정 도구로 고르는 중에는 자동 넘김을 쉰다 (고르려는 요소가 움직이지 않게)
+	function editing() { return document.documentElement.classList.contains('ced-on'); }
 
 	function jump(box, left) { box.style.scrollBehavior = 'auto'; box.scrollLeft = left; box.style.scrollBehavior = ''; }
 	// 한 번에 넘어가는 거리와 쪽 수
@@ -45,7 +50,7 @@ $(function () {
 		$(box).on('scroll', draw);
 		$(window).on('resize', draw);
 		if ($auto.length) {
-			var play = function () { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (isPC()) return; var p = pager(box); goPage(box, (p.now + 1) % p.count); }, 3000); };
+			var play = function () { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (isPC() || editing()) return; var p = pager(box); goPage(box, (p.now + 1) % p.count); }, 3000); };
 			var stop = function () { clearInterval(timer); $auto.addClass('paused'); };
 			$auto.find('.stop').on('click', function () { stop(); $auto.find('.play').focus(); });
 			$auto.find('.play').on('click', function () { play(); $auto.find('.stop').focus(); });
@@ -61,9 +66,8 @@ $(function () {
 		$li.each(function (i) { $(this).attr('data-loop', i); });
 		var copy = function () { return $li.clone().attr('aria-hidden', 'true').find('a, button').attr('tabindex', '-1').end(); };
 		$ul.prepend(copy()).append(copy());
-		var $all = $ul.children();
 		// one : 한 묶음(원본 전체)의 폭, step : 한 번에 넘어가는 폭, count : 한 묶음의 쪽 수
-		function size() { var one = $all[total].offsetLeft - $all[0].offsetLeft, step = pages(box).step; return { one: one, step: step, count: Math.max(1, Math.round(one / step)) }; }
+		function size() { var $all = $ul.children(), one = $all[total].offsetLeft - $all[0].offsetLeft, step = pages(box).step; return { one: one, step: step, count: Math.max(1, Math.round(one / step) || 1) }; }
 		function draw() {
 			var z = size(), now = Math.round(box.scrollLeft / z.step) % z.count;
 			if ($dots.children().length !== z.count) $dots.html(new Array(z.count + 1).join('<span></span>'));
@@ -82,7 +86,7 @@ $(function () {
 		$(window).on('resize', reset);
 		$mod.find('.swiper-button-prev').on('click', function () { go(-1); });
 		$mod.find('.swiper-button-next').on('click', function () { go(1); });
-		function play() { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (!isPC()) go(1); }, 3000); }
+		function play() { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (!isPC() && !editing()) go(1); }, 3000); }
 		function stop() { clearInterval(timer); $auto.addClass('paused'); }
 		$auto.find('.stop').on('click', function () { stop(); $auto.find('.play').focus(); });
 		$auto.find('.play').on('click', function () { play(); $auto.find('.stop').focus(); });
@@ -92,13 +96,14 @@ $(function () {
 	/* 3. 메인 배너 : 가운데 정렬 + 끝없이 돌기 (앞뒤에 복사본을 붙인다) */
 	$('.visual-banner.tp-slim').each(function () {
 		var $root = $(this), box = $root.find('.swiper-container')[0], $ul = $(box).children('ul'), $li = $ul.children(), total = $li.length;
+		$li.each(function (i) { $(this).attr('data-loop', i); });
 		var copy = function () { return $li.clone().attr('aria-hidden', 'true').find('a').attr('tabindex', '-1').end(); };
 		$ul.prepend(copy()).append(copy());
-		var $all = $ul.children(), $bar = $root.find('.indicator-bar span'), $now = $root.find('.pg_num .now'), $auto = $root.find('.auto');
+		var $bar = $root.find('.indicator-bar span'), $now = $root.find('.pg_num .now'), $auto = $root.find('.auto');
 		var cur = total + 2, timer = null, settle = null;
 		$root.find('.pg_num .total').text(total);
-		function left(i) { var el = $all[i]; return el.offsetLeft - $all[0].offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2; }
-		function near() { var step = $all[1].offsetLeft - $all[0].offsetLeft; return Math.round((box.scrollLeft - left(0)) / step); }
+		function left(i) { var $all = $ul.children(), el = $all[i]; return el.offsetLeft - $all[0].offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2; }
+		function near() { var $all = $ul.children(), step = $all[1].offsetLeft - $all[0].offsetLeft; return Math.round((box.scrollLeft - left(0)) / step); }
 		function draw() { var i = ((cur % total) + total) % total; $bar.css('transform', 'scaleX(' + ((i + 1) / total) + ')'); $now.text(i + 1); }
 		function go(i) { cur = i; draw(); box.scrollTo({ left: left(i), behavior: 'smooth' }); }
 		$(box).on('scroll', function () {
@@ -111,7 +116,7 @@ $(function () {
 			}, 140);
 		});
 		$(window).on('resize', function () { jump(box, left(cur)); });
-		function play() { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { go(cur + 1); }, 3000); }
+		function play() { clearInterval(timer); $auto.removeClass('paused'); timer = setInterval(function () { if (!editing()) go(cur + 1); }, 3000); }
 		function stop() { clearInterval(timer); $auto.addClass('paused'); }
 		$root.find('.swiper-button-prev').on('click', function () { go(cur - 1); });
 		$root.find('.swiper-button-next').on('click', function () { go(cur + 1); });
@@ -131,7 +136,7 @@ $(function () {
 			$root.find('.pg_num .now').text(cur + 1);
 			$dots.removeClass('on').eq(cur).addClass('on');
 		}
-		function play() { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 3000); $auto.removeClass('paused'); }
+		function play() { clearInterval(timer); timer = setInterval(function () { if (!editing()) go(cur + 1); }, 3000); $auto.removeClass('paused'); }
 		function stop() { clearInterval(timer); $auto.addClass('paused'); }
 		$auto.find('.stop').on('click', stop);
 		$auto.find('.play').on('click', play);
@@ -238,11 +243,7 @@ $(function () {
 	];
 	function setCls(cls, on) { if (window.pvSetting) pvSetting.set(cls, on); else { $wrap.toggleClass(cls, on); } marks.forEach(function (f) { f(); }); }
 	var marks = [];
-	var $panel = $('<div class="pv-switch is-mini"></div>');
-	$('<button type="button" class="pv-switch__open" aria-expanded="false">미리보기 설정</button>').on('click', function () {
-		var mini = $panel.toggleClass('is-mini').hasClass('is-mini');
-		$(this).attr('aria-expanded', String(!mini)).text(mini ? '미리보기 설정' : '접기');
-	}).appendTo($panel);
+	var $panel = $('<div class="pv-switch"></div>'); // 화면에는 안 보이고, AI 수정 도구의 "사이트 설정"에 이 줄들이 들어간다
 	$.each(groups, function (i, g) {
 		var $box = $('<div class="pv-switch__row" role="group"></div>').attr('aria-label', g.label + ' 미리보기');
 		$('<span></span>').text(g.label).appendTo($box);
@@ -253,7 +254,7 @@ $(function () {
 	});
 	if (window.pvSetting) pvSetting.onChange(function () { marks.forEach(function (f) { f(); }); });
 	if (window.pvPoint) {
-		var $color = $('<div class="pv-switch__row" role="group" aria-label="브랜드 컬러 미리보기"><span>브랜드 컬러</span></div>');
+		var $color = $('<div class="pv-switch__row pv-switch__row--color" role="group" aria-label="브랜드 컬러 미리보기"><span>브랜드 컬러</span></div>');
 		var $chips = $('<div class="pv-color"></div>').appendTo($color);
 		$.each(pvPoint.list, function (i, c) {
 			$('<button type="button" class="pv-color__chip"></button>').attr({ 'data-point': c.id, 'aria-label': c.name + ' ' + c.color, title: c.name }).css('background-color', c.color).on('click', function () { pvPoint.set(c.id); }).appendTo($chips);
@@ -262,7 +263,7 @@ $(function () {
 		pvPoint.onChange(mark); mark(pvPoint.get());
 		$panel.append($color);
 	}
-	$('<button type="button">시안과 같게 (라운드 · 1:1 · 막)</button>').on('click', function () { groups.forEach(function (g) { setCls(g.cls, g.base); }); }).appendTo($panel);
+	$('<button type="button">시안과 같게 (라운드 · 1:1 · 막)</button>').on('click', function () { groups.forEach(function (g) { setCls(g.cls, g.base); }); }).appendTo($('<div class="pv-switch__row"></div>').appendTo($panel));
 	marks.forEach(function (f) { f(); });
 	$('body').append($panel);
 });

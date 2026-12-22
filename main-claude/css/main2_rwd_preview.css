@@ -166,11 +166,9 @@
 	.tp-mall .visual-quick.tp-icon .is-scroll{overflow-x:auto;overflow-y:hidden}
 }
 
-/* ---------- 미리보기 설정 상자 ---------- */
-.pv-switch.is-mini{padding:0}
-.pv-switch__open{height:36px !important;padding:0 14px !important;border:0 !important;background:none !important;color:#fff !important;font-weight:600}
-.pv-switch.is-mini > :not(.pv-switch__open){display:none}
-.pv-switch .pv-color{display:grid;grid-template-columns:repeat(6,20px);gap:8px}
-.pv-switch .pv-color__chip{width:20px;height:20px;padding:0;border:0;border-radius:50%}
-.pv-switch .pv-color__chip[aria-pressed='true']{border:0;box-shadow:0 0 0 2px #181a1d,0 0 0 4px #fff}
-@media (max-width:1023px){.pv-switch{left:64px;bottom:76px}}
+/* ---------- AI 수정 도구 : 태블릿·모바일은 하단 메뉴 위에 띄운다 ---------- */
+@media (max-width:1023px){
+	html .ced-bar,
+	html .ced-open{bottom:calc(76px + env(safe-area-inset-bottom))}
+	html .ced-sheet{bottom:calc(132px + env(safe-area-inset-bottom))}
+}

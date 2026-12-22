@@ -3,7 +3,7 @@
 // - 파일에서 @saved-links-start ~ @saved-links-end 사이만 바꾸고 나머지는 그대로 둔다
 // - Claude 를 부르지 않는다 (입력한 값을 그대로 저장). 저장 기록에 남아 되돌릴 수 있다
 import { cors, json, passOk } from "../lib/http.js";
-import { gh, readFile, commitFiles, githubError, BRANCH, LINKS_PATH, LINK_PREFIX } from "../lib/github.js";
+import { gh, readFile, commitFiles, githubError, BRANCH, PAGES, pageKey, LINKS_PATH, LINK_PREFIX } from "../lib/github.js";
 
 const START = "/* @saved-links-start */";
 const END = "/* @saved-links-end */";
@@ -48,6 +48,8 @@ async function handle(req) {
 
   let body;
   try { body = await req.json(); } catch (_) { return json({ error: "보낸 내용을 읽을 수 없습니다." }, 400, h); }
+  const at = pageKey(body.at);                                 // 링크가 있는 페이지 (page 는 눌렀을 때 가는 페이지)
+  if (!at) return json({ error: "링크를 저장할 수 없는 페이지입니다." }, 400, h);
   const sel = String(body.sel || "");
   const where = clean(body.where, 120);
   const page = String(body.page || "");
@@ -68,17 +70,17 @@ async function handle(req) {
       return json({ error: `링크 목록 파일의 PAGES 에 '${page}' 페이지가 없습니다.` }, 400, h);
     }
 
-    const rest = list.filter((l) => l && l.sel !== sel);
+    const rest = list.filter((l) => l && !(l.sel === sel && (l.at || "main") === at));
     const removed = rest.length !== list.length;
     if (!page && !url && !removed) return json({ error: "지울 링크가 없습니다." }, 400, h);
-    const next = page || url ? [...rest, { where, sel, ...(page ? { page } : { url }) }] : rest;
+    const next = page || url ? [...rest, { at, where, sel, ...(page ? { page } : { url }) }] : rest;
     if (next.length > MAX_LINKS) return json({ error: "저장한 링크가 너무 많습니다." }, 400, h);
 
     const out = writeSaved(src, a, b, next);
     if (out === src) return json({ error: "바뀐 내용이 없어 저장하지 않았습니다." }, 400, h);
 
     const target = page ? `${page} 페이지` : url ? url : "링크 지움";
-    const c = await commitFiles(baseSha, { [LINKS_PATH]: out }, `${LINK_PREFIX}\n\n- ${where || "링크"}: ${clean(target, 200)}`);
+    const c = await commitFiles(baseSha, { [LINKS_PATH]: out }, `${LINK_PREFIX} (${PAGES[at].name})\n\n- ${where || "링크"}: ${clean(target, 200)}`);
     return json({ ok: true, commit: c.sha, url: c.url, pages: c.pages, saved: next }, 200, h);
   } catch (err) {
     if (err instanceof SyntaxError) return json({ error: "링크 목록 파일의 저장 목록을 읽지 못했습니다(JSON 형식 오류)." }, 500, h);

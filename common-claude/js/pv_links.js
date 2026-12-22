@@ -46,7 +46,7 @@
 	];
 
 	/* 4. 수정 도구로 저장한 링크 : 메인의 "AI로 수정하기"에서 요소를 고르고 링크를 저장하면 서버(/server/api/link.js)가 이 목록만 바꾼다.
-	      한 줄에 하나, JSON 형식. page 는 위 PAGES 의 이름(main, cart …), url 은 직접 넣은 주소.
+	      한 줄에 하나, JSON 형식. at 은 링크가 있는 페이지, page 는 가는 페이지(둘 다 위 PAGES 의 이름), url 은 직접 넣은 주소.
 	      아래 두 표시 줄(@saved-links)은 지우지 않는다 */
 	/* @saved-links-start */
 	var SAVED_LINKS = [];
@@ -55,6 +55,9 @@
 	/* 저장소 맨 위 폴더 주소 : 이 파일(common-claude/js/)에서 두 단계 위 */
 	var me = document.currentScript || document.querySelector('script[src*="pv_links.js"]');
 	var root = new URL('../../', me.src);
+
+	/* 지금 연 페이지 이름 : 두 메인은 코너 번호(module_N)가 같아서, 저장한 링크는 저장한 페이지에만 건다 */
+	var HERE = Object.keys(PAGES).filter(function (k) { return PAGES[k].path && new URL(PAGES[k].path, root).pathname === location.pathname; })[0] || '';
 
 	function hrefOf(l) {
 		if (l.url) return /^\s*javascript:/i.test(l.url) ? '' : l.url;
@@ -74,7 +77,7 @@
 		});
 	}
 	LINKS.forEach(function (l) { link(l, false); });
-	SAVED_LINKS.forEach(function (l) { link(l, true); });
+	SAVED_LINKS.forEach(function (l) { if ((l.at || 'main') === HERE) link(l, true); });
 
 	/* 모바일 '이전 페이지' 버튼 : 브라우저 뒤로 가기 */
 	[].forEach.call(document.querySelectorAll('.mo-head__back'), function (a) {
@@ -83,5 +86,5 @@
 		});
 	});
 
-	window.pvLinks = { repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
+	window.pvLinks = { here: HERE, repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
 })();
