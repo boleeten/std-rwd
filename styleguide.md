@@ -75,7 +75,7 @@
 | Gray 채움 | `#F1F1F5` | `#ECEDF2` | 🆕 회색 채움 버튼 없음 |
 | Brand 테두리 | 선 `#1A55F9` | 배경 `#ECF1FC` | `btn sp ln` ✅. 오버 없음 🆕 |
 | Point 테두리 | 선 `#37393C` | 배경 `#F1F1F5` | `btn ln bk` ✅. 오버 없음 🆕 |
-| Gray 테두리 | 선 `#DEDEE4` | 배경 `#F8F8FA` | `btn ln` ✅. 오버 없음 🆕 |
+| Gray 테두리 | 선 `#DEDEE4` | 배경 `#F8F8FA` (선·글자는 그대로) | `btn ln` ✅. 오버 없음 🆕 → 메인·장바구니 신규 CSS에 추가(2026-12-22), `common.scss` 반영 필요 |
 | 비활성 | 배경 `#F1F1F5`, 선 `#DEDEE4`, 글자 `#B1B3B8` | — | `btn:disabled` 배경 `#F8F8FA`, 선 `#DEDEE4`, 글자 `#B1B3B8` 🔶 배경만 다름 |
 
 ### 1-4. 포인트 색 12가지 (Palette)
@@ -445,7 +445,7 @@ Size 28 / 22, Default(동그라미만) / Text(ON·OFF 글자). 실서버 토글 
 3. **초록**: Figma는 Success와 green-500이 `#23AB66`으로 맞춰졌다. 실서버 테마는 `#2BB870`. 팔레트의 RGB 표기는 아직 `rgb(31,193,110)`으로 다르다.
 4. **실서버와 높이가 다름**: 큰 버튼 54(실서버 56), 기본 버튼·입력창·셀렉트 42(실서버 44), 작은 버튼 26(실서버 24), 체크박스 22/18(실서버 24), 밑줄 탭 64/54/48/42(실서버 66/46). → **2026-12-16 결정: Figma 값을 따른다**(12장).
 5. **자간**: 가이드 -2.5% / 장바구니 Figma -2% / 실서버 -0.2px 고정.
-6. **Label 색 변수와 화면 라벨이 다름**: Gray_Hover 라벨 `#DEDEE4` ↔ 변수 `#ECEDF2`, Line Gray_Hover 라벨 `#F1F1F5` ↔ 변수 `#F8F8FA`, BG_Disable 라벨 `#ECEDF2` ↔ 변수 `#F1F1F5`.
+6. **Label 색 변수와 화면 라벨이 다름**: Gray_Hover 라벨 `#DEDEE4` ↔ 변수 `#ECEDF2`, Line Gray_Hover 라벨 `#F1F1F5` ↔ 변수 `#F8F8FA`(실제 버튼 Hover도 `#F8F8FA`라 코드는 이 값 사용), BG_Disable 라벨 `#ECEDF2` ↔ 변수 `#F1F1F5`.
 7. **아이콘 색 두 가지**: Color/Icon/Default `#121315` 와 `#181A1D`. 그 밖에 예전 변수(Icon/Secondary `#545461`, Quaternary `#A5A5AF`, Font/Primary `#111111`)가 남아 있다.
 8. **Label 글자 굵기**: 페이지 설명은 "Regular / Semibold"인데 L4~L6은 Medium. 변수의 숫자 굵기는 모두 400으로 들어가 있다.
 9. 예전 글자 스타일이 남아 있음: "Headline/H3_32_SB"(새 기준 H3는 36), "Title/T4_18_Rg"(새 기준 T4는 20), "Title/T2_24_Rg"(새 기준 T2는 28).

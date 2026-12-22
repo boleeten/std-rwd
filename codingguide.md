@@ -160,6 +160,7 @@
 | `visual-shorts`, `visual-shorts__media` | 메인 | 영상 + 상품 카드 코너 (기존 모듈에 맞는 것이 없음) | ❓ 미반영 |
 | `visual-txt__brd`, `visual-txt__logo` | 메인 | 배너 글자 위 브랜드명 줄 / 브랜드 로고 | ❓ 미반영 |
 | `indicator-bar`, `indicator-dot` | 메인 | 배너 진행 막대 / 모바일 띠배너 점 표시 | ❓ 미반영 |
+| `btn ln` 마우스오버 | 공통 | 회색 선 버튼에 마우스를 올리면 배경 `#F8F8FA`. 새 클래스 없음. `common.scss`에 반영 | ❓ 미반영 (`main_rwd_new.css`, `cart_rwd_new.css`) |
 | `btn-more` (`pc-txt`, `mo-txt`) | 메인 | 코너 아래 더보기 버튼. PC·모바일 문구가 다를 때 나눠 씀 | ❓ 미반영 |
 | `.sp-wish[aria-pressed='true']` 그림 | 메인 | 찜 눌림 = Heart Fill 아이콘 (`ico-heart-fill.svg`, 영상 위 `ico-heart-fill-w.svg`) | ❓ 미반영 |
 | `tp-mall` | 종합몰 메인 | `.container.root-main`에 붙이면 종합몰 메인 모양이 된다. 이 메인의 신규 스타일은 모두 이 클래스 안에서만 적용돼 패션 메인에 영향이 없다 | ❓ 미반영 (`main-claude/css/main2_rwd_new.css`) |

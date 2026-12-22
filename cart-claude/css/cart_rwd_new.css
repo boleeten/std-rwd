@@ -515,3 +515,8 @@
 	.layer-wrap.is-open .layer-box{animation:lyrUp .25s ease-out}
 	@keyframes lyrUp{from{transform:translateY(100%)}}
 }
+
+/* [신규] 회색 선 버튼(btn ln) 마우스오버 : 배경만 바뀐다 (Figma 04.Button Gray_Line Hover, styleguide 1-3). 손가락으로 누르는 기기는 제외. 공통 버튼이라 common.scss 에 반영 */
+@media (hover:hover){
+	.btn.ln:not(.sp):not(.bk):not(:disabled):hover{background-color:#f8f8fa}
+}
