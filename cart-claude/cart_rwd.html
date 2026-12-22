@@ -754,7 +754,7 @@
 			</div>
 			<p class="pay-opt__max" data-if="low">가능수량 : <span data-t="stock">{3}</span>개</p><!-- [신규] [조건] 재고 5개 미만 -->
 			<div class="pay-opt__price">
-				<span class="txt">쿠폰 혜택가</span>
+				<span class="txt" data-if="cpn">쿠폰 혜택가</span><!-- [조건] 상품 쿠폰이 적용됐을 때만. 할인이 없으면 판매가만 -->
 				<span class="gdsPrice-prc"><b data-t="price">0</b><em>원</em></span>
 				<span class="pay-opt__promo" data-if="promo"><span data-t="promo">{프로모션코드명}</span> 적용</span><!-- [신규] [조건] 프로모션 코드 적용 -->
 			</div>
@@ -809,6 +809,6 @@
 <script src="../common-claude/js/pv_links.js?v=20261221143224"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
 <script src="../common-claude/js/pv_products.js?v=7"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
 <script src="js/cart_rwd.js?v=5"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
-<script src="js/cart_rwd_case.js?v=9"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
+<script src="js/cart_rwd_case.js?v=10"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
 </body>
 </html>

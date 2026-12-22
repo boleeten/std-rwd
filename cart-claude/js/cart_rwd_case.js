@@ -44,6 +44,12 @@ $(function () {
 	/* 받은 쿠폰 할인 : 상품마다 받은 쿠폰을 더한다 */
 	function hasCpn(pid, c) { var d = C.data(); return (c === 'rate' && !!d.cpnAll) || ((d.cpn || {})[pid] || []).indexOf(c) > -1; }
 	function gotCpn(pid) { return Object.keys(P.coupons).some(function (c) { return hasCpn(pid, c); }); }
+	/* "쿠폰 혜택가" 글자 : 20% 쿠폰을 받았고, 살 수 있는 옵션의 합이 쿠폰 조건 금액 이상일 때 (선택을 풀어도 글자는 그대로) */
+	function cpnPrice(p) {
+		var sum = 0;
+		C.data().items.forEach(function (i) { if (i.pid === p.id && i.state === 'on') sum += p.price * i.qty; });
+		return hasCpn(p.id, 'rate') && sum >= P.coupons.rate.min;
+	}
 	function cpnDc(g) {
 		var dc = 0;
 		$.each(P.coupons, function (c, o) {
@@ -97,7 +103,7 @@ $(function () {
 	function drawOpt(p, it) {
 		var ok = it.state === 'on', pr = promo(), low = ok && it.stock < P.low;
 		var d = {
-			hasOpt: p.type !== 'single', soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
+			cpn: ok && cpnPrice(p), hasOpt: p.type !== 'single', soldout: !ok, onSale: ok, stateName: STATE[it.state], low: low, stock: it.stock, day: p.day,
 			engrave: ok && it.engrave, gift: ok && it.gift, wrap: ok && it.wrap, reserve: ok && p.sale === 'reserve', msg: ok && p.msg,
 			nm: ok && p.nm, price: won(p.price * it.qty), promo: ok && it.on && pr && pr.name
 		};
