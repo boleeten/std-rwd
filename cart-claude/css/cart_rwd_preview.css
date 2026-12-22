@@ -52,6 +52,17 @@ img{vertical-align:top;border:0}
 .chk input:focus-visible + label:before{outline:2px solid #181a1d;outline-offset:2px}
 .wrap.std-round .chk label:before{border-radius:50%}/* 라운드 설정 : 체크박스 동그라미 (실서버 값) */
 
+.btn:disabled{border:0 !important;background:#f1f1f5 !important;color:#b1b3b8 !important;cursor:default}
+
+/* ---------- [공통 대체] 입력창 ptxt pg (48) ---------- */
+.ptxt{position:relative;display:inline-flex;align-items:center;gap:12px;height:42px;padding:0 16px;border:1px solid #dedee4;border-radius:4px;background:#fff}
+.ptxt.pg{height:48px}
+.ptxt:focus-within{border-color:#37393c}
+.ptxt input{flex:1 1 auto;min-width:0;width:100%;border:0;outline:0;background:none;font-size:15px;line-height:22px}
+.ptxt input::placeholder{color:#74767c;opacity:1}
+.ptxt .del{flex:none;width:20px;height:20px;background:url(../img/inp-clear.svg) no-repeat}
+.wrap.std-round .ptxt{border-radius:10px}
+
 /* ---------- [공통 대체] 수량 qty ---------- */
 .qty{display:inline-flex;vertical-align:top}
 .qty .input{order:2;flex:1;min-width:0;border:1px solid #dedee4;border-width:1px 0;border-radius:0;text-align:center;font-size:13px;font-weight:500;line-height:18px;outline:0}
@@ -158,6 +169,7 @@ img{vertical-align:top;border:0}
 .layer-wrap.is-open{display:flex}
 .layer-box{display:flex;flex-direction:column;position:relative;width:480px;max-width:100%;max-height:100%;border-radius:4px;background:#fff;overflow:hidden}
 .layer-box.lg{width:900px}
+.layer-box.md{width:640px}
 .wrap.std-round .layer-box{border-radius:20px}/* 라운드 설정 : 모든 팝업 20 (2026-12-21 결정) */
 .layer-box_hd{flex:none;height:90px;padding:0 76px}
 .layer-box_hd .title{overflow:hidden;padding-top:33px;font-size:24px;font-weight:600;line-height:32px;letter-spacing:-0.025em;text-align:center;text-overflow:ellipsis;white-space:nowrap}

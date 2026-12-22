@@ -6,9 +6,10 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>STANDARD_V3 | 장바구니</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/cart_rwd_preview.css?v=6" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, odr, pay, standard.css) -->
+<link rel="stylesheet" href="css/cart_rwd_preview.css?v=7" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, odr, pay, standard.css) -->
 <link rel="stylesheet" href="../common-claude/css/pv_point.css?v=20261221b" type="text/css"><!-- 미리보기 전용 : 브랜드 컬러 12가지, 실서버 반영 금지 -->
-<link rel="stylesheet" href="css/cart_rwd_new.css?v=11" type="text/css"><!-- [신규] odr.scss 에 반영 -->
+<link rel="stylesheet" href="css/cart_rwd_new.css?v=12" type="text/css"><!-- [신규] odr.scss 에 반영 -->
+<link rel="stylesheet" href="css/cart_rwd_case.css?v=1" type="text/css"><!-- 미리보기 전용 : 케이스 확인 패널, 실서버 반영 금지 -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
@@ -38,7 +39,7 @@
 						<li><a href="#"><img src="img/ico-search.svg" alt=""><span class="ir">검색</span></a></li>
 						<li><a href="#"><img src="img/ico-login.svg" alt=""><span class="ir">로그인</span></a></li>
 						<li><a href="#"><img src="img/ico-mypage.svg" alt=""><span class="ir">마이페이지</span></a></li>
-						<li class="cart"><a href="#" aria-current="page"><img src="img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em>12</b></a></li>
+						<li class="cart"><a href="#" aria-current="page"><img src="img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em><span data-sum="items">0</span></b></a></li>
 						<li><a href="#"><img src="img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></a></li>
 					</ul>
 				</div>
@@ -66,7 +67,7 @@
 
 		<!-- CONTENT -->
 		<div id="contents" class="contents" role="main">
-			<div class="odr-wrap">
+			<div class="odr-wrap"><!-- [신규] 상태 클래스 : is-empty 빈 장바구니 / is-guest 로그인 전 / is-promo 프로모션 코드 사용 -->
 				<div class="odr-cont">
 					<!-- 제목과 단계 (PC) -->
 					<div class="odr-head">
@@ -80,7 +81,7 @@
 					</div>
 					<!-- // 제목과 단계 -->
 
-					<!-- [신규] 띠배너 (모바일) -->
+					<!-- [신규] 띠배너 : 모바일, 그리고 로그인 전 빈 장바구니(전체 폭). 로그인 후 빈 장바구니에는 없음 -->
 					<div class="cart-bnr">
 						<a href="#">
 							<img src="img/bnr-card.png" alt="">
@@ -89,215 +90,31 @@
 					</div>
 					<!-- // [신규] 띠배너 -->
 
+					<!-- [신규] 빈 장바구니 : odr-wrap 에 is-empty 일 때 -->
+					<div class="cart-empty">
+						<p class="cart-empty__tit">담긴 상품이 없습니다.</p>
+						<p class="cart-empty__txt">로그인 후 장바구니를 확인하세요.</p><!-- [조건] 로그인 전 -->
+						<div class="cart-empty__btns"><!-- 모바일만 -->
+							<a href="#" class="btn mg ln btn-home"><em>홈으로</em></a>
+							<a href="#" class="btn mg sp btn-login"><em>로그인</em></a><!-- [조건] 로그인 전 -->
+						</div>
+					</div>
+					<!-- // [신규] 빈 장바구니 -->
+
 					<!-- 장바구니 목록 -->
 					<div class="odr-base">
 						<div class="cart-all">
 							<div class="chk sd">
 								<input type="checkbox" id="cart_all">
-								<label for="cart_all">전체선택 (15/20)</label>
+								<label for="cart_all"><span>전체선택 (<span data-sum="on">0</span>/<span data-sum="all">0</span>)</span></label>
 							</div>
 							<ul class="cart-all__btn">
-								<li><button type="button">선택삭제</button></li>
-								<li><button type="button">품절삭제</button></li>
+								<li><button type="button" class="cart-del-on">선택삭제</button></li>
+								<li><button type="button" class="cart-del-out">품절삭제</button></li>
 							</ul>
 						</div>
 
-						<ul class="cart-group">
-							<!-- 배송그룹 1 -->
-							<li>
-								<div class="cart-item">
-									<div class="pay-gds">
-										<div class="gdImg"><a href="#"><span class="img"><img src="img/gds-1.png" alt=""></span></a></div>
-										<div class="gdInfo">
-											<a href="#" class="gdsTitle">
-												<span class="gdsTitle-brd">루에브르</span>
-												<span class="gdsTitle-title">[루에브르][NOIR 12/17 예약배송]Jardin Card Wallet FA6AR223_4color</span>
-											</a>
-											<div class="day">2023.06.14 출고예정</div>
-										</div>
-										<button type="button" class="btn sd ln sp gds-cpn" aria-haspopup="dialog" data-owns="lyr_odr_coupon"><em>쿠폰받기</em></button><!-- [신규] 쿠폰받기 -->
-									</div>
-									<div class="pay-opt">
-										<div class="pay-opt__info">
-											<div class="chk sd">
-												<input type="checkbox" id="crt_opt0" checked>
-												<label for="crt_opt0"><span>NOIR</span></label>
-											</div>
-										</div>
-										<div class="pay-opt__del"><button type="button" aria-label="NOIR 옵션 삭제"></button></div>
-										<!-- [신규] 예약·사은품 안내 -->
-										<div class="pay-opt__etc">
-											<p class="rsv"><b>예약상품</b>2023.06.14 출고 예정</p>
-											<p class="txt">해당 상품은 예약 상품으로 2022년 12월 17일에 순차적으로 출고 됩니다.(공휴일 제외)</p>
-										</div>
-										<div class="pay-opt__row"><!-- [신규] 수량 + 가격 한 줄 -->
-											<div class="pay-opt__qty">
-												<span class="qty sm"><!-- [신규] qty sm : 수량 32 (styleguide 12장) -->
-													<input type="text" class="input" id="qty_0" value="1" aria-label="수량입력">
-													<button type="button" class="minus" aria-label="수량감소"></button>
-													<button type="button" class="plus" aria-label="수량증가"></button>
-												</span>
-											</div>
-											<div class="pay-opt__price">
-												<span class="txt">쿠폰 혜택가</span>
-												<span class="gdsPrice-prc"><b>94,000</b><em>원</em></span>
-											</div>
-										</div>
-										<div class="pay-opt__btns"><!-- [신규] 버튼 묶음 -->
-											<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
-											<button type="button" class="btn mg ln"><em>바로 구매</em></button>
-										</div>
-									</div>
-								</div>
-								<div class="pay-btm-cost">
-									<div class="pay-btm-cost__head">
-										<strong class="tit">주문금액</strong>
-										<span class="prc"><b>91,050</b>원</span>
-										<button type="button" class="pay-btm-cost__tog" aria-expanded="false" aria-controls="cost_0"><span class="ir">주문금액 상세 보기</span></button>
-									</div>
-									<dl class="pay-btm-cost__detail" id="cost_0" hidden>
-										<div><dt>상품</dt><dd><b>94,000</b>원</dd></div>
-										<div><dt>배송비</dt><dd><b>0</b>원</dd></div>
-										<div><dt>할인</dt><dd><b>-2,950</b>원</dd></div>
-									</dl>
-								</div>
-							</li>
-							<!-- // 배송그룹 1 -->
-
-							<!-- 배송그룹 2 : 옵션 여러 개, 품절 옵션, 상세 펼침 -->
-							<li>
-								<div class="cart-item">
-									<div class="pay-gds">
-										<div class="gdImg"><a href="#"><span class="img"><img src="img/gds-2.png" alt=""></span></a></div>
-										<div class="gdInfo">
-											<a href="#" class="gdsTitle">
-												<span class="gdsTitle-brd">밤빛마켓</span>
-												<span class="gdsTitle-title">여성 겨울이너 도톰한 피치기모티셔츠</span>
-											</a>
-											<div class="day">2023.06.14 출고예정</div>
-										</div>
-										<button type="button" class="btn sd ln sp gds-cpn" aria-haspopup="dialog" data-owns="lyr_odr_coupon"><em>쿠폰받기</em></button>
-									</div>
-									<div class="pay-opt">
-										<div class="pay-opt__info">
-											<div class="chk sd">
-												<input type="checkbox" id="crt_opt1" checked>
-												<label for="crt_opt1"><span>브라운</span><span>사이즈 : S</span></label>
-											</div>
-										</div>
-										<div class="pay-opt__del"><button type="button" aria-label="브라운 사이즈 S 옵션 삭제"></button></div>
-										<div class="pay-opt__row">
-											<div class="pay-opt__qty">
-												<span class="qty sm">
-													<input type="text" class="input" id="qty_1" value="1" aria-label="수량입력">
-													<button type="button" class="minus" aria-label="수량감소"></button>
-													<button type="button" class="plus" aria-label="수량증가"></button>
-												</span>
-											</div>
-											<div class="pay-opt__price">
-												<span class="txt">쿠폰 혜택가</span>
-												<span class="gdsPrice-prc"><b>16,900</b><em>원</em></span>
-											</div>
-										</div>
-										<div class="pay-opt__btns">
-											<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
-											<button type="button" class="btn mg ln"><em>바로 구매</em></button>
-										</div>
-									</div>
-									<!-- [신규] 품절 옵션 -->
-									<div class="pay-opt soldout">
-										<div class="pay-opt__info">
-											<div class="chk sd">
-												<input type="checkbox" id="crt_opt2" disabled>
-												<label for="crt_opt2"><em class="pay-opt__state">일시품절</em><span>화이트</span><span>사이즈 : XL</span></label>
-											</div>
-										</div>
-										<div class="pay-opt__del"><button type="button" aria-label="화이트 사이즈 XL 옵션 삭제"></button></div>
-										<div class="pay-opt__btns">
-											<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
-											<button type="button" class="btn mg ln" aria-haspopup="dialog"><em>재입고 알림</em></button>
-											<button type="button" class="btn mg ln full" aria-haspopup="dialog" data-owns="lyr_odr_recommend"><em>추천상품 보기</em></button>
-										</div>
-									</div>
-									<!-- // [신규] 품절 옵션 -->
-								</div>
-								<div class="pay-btm-cost is-open">
-									<div class="pay-btm-cost__head">
-										<strong class="tit">주문금액</strong>
-										<span class="prc"><b>19,900</b>원</span>
-										<button type="button" class="pay-btm-cost__tog" aria-expanded="true" aria-controls="cost_1"><span class="ir">주문금액 상세 닫기</span></button>
-									</div>
-									<p class="pay-btm-cost__free">3만원 이상 무료배송</p><!-- [신규] -->
-									<a href="#" class="pay-btm-cost__more">배송비 절약상품 보기</a><!-- [신규] -->
-									<dl class="pay-btm-cost__detail" id="cost_1">
-										<div><dt>상품</dt><dd><b>16,900</b>원</dd></div>
-										<div><dt>배송비</dt><dd><b>3,000</b>원</dd></div>
-										<div><dt>할인</dt><dd><b>0</b>원</dd></div>
-									</dl>
-								</div>
-							</li>
-							<!-- // 배송그룹 2 -->
-
-							<!-- 배송그룹 3 : 사은품 -->
-							<li>
-								<div class="cart-item">
-									<div class="pay-gds">
-										<div class="gdImg"><a href="#"><span class="img"><img src="img/gds-3.png" alt=""></span></a></div>
-										<div class="gdInfo">
-											<a href="#" class="gdsTitle">
-												<span class="gdsTitle-brd">멀로</span>
-												<span class="gdsTitle-title">멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S</span>
-											</a>
-											<div class="day">2023.06.14 출고예정</div>
-										</div>
-										<button type="button" class="btn sd ln sp gds-cpn" aria-haspopup="dialog" data-owns="lyr_odr_coupon"><em>쿠폰받기</em></button>
-									</div>
-									<div class="pay-opt">
-										<div class="pay-opt__info">
-											<div class="chk sd">
-												<input type="checkbox" id="crt_opt3" checked>
-												<label for="crt_opt3"><span>단일상품</span></label>
-											</div>
-										</div>
-										<div class="pay-opt__del"><button type="button" aria-label="단일상품 삭제"></button></div>
-										<div class="pay-opt__etc">
-											<p class="gift"><em class="chip">사은품</em><span>구매고객 강아지 덴탈껌/고양이 장난감 리필 제공</span><button type="button" class="img-bt" aria-haspopup="dialog" aria-label="사은품 이미지 보기"></button></p>
-											<p class="rsv"><b>예약상품</b>2023.06.14 출고 예정</p>
-										</div>
-										<div class="pay-opt__row">
-											<div class="pay-opt__qty">
-												<span class="qty sm">
-													<input type="text" class="input" id="qty_3" value="1" aria-label="수량입력">
-													<button type="button" class="minus" aria-label="수량감소"></button>
-													<button type="button" class="plus" aria-label="수량증가"></button>
-												</span>
-											</div>
-											<div class="pay-opt__price">
-												<span class="txt">쿠폰 혜택가</span>
-												<span class="gdsPrice-prc"><b>165,000</b><em>원</em></span>
-											</div>
-										</div>
-										<div class="pay-opt__btns">
-											<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
-											<button type="button" class="btn mg ln"><em>바로 구매</em></button>
-										</div>
-									</div>
-								</div>
-								<div class="pay-btm-cost">
-									<div class="pay-btm-cost__head">
-										<strong class="tit">주문금액</strong>
-										<span class="prc"><b>165,000</b>원</span>
-										<button type="button" class="pay-btm-cost__tog" aria-expanded="false" aria-controls="cost_2"><span class="ir">주문금액 상세 보기</span></button>
-									</div>
-									<dl class="pay-btm-cost__detail" id="cost_2" hidden>
-										<div><dt>상품</dt><dd><b>165,000</b>원</dd></div>
-										<div><dt>배송비</dt><dd><b>0</b>원</dd></div>
-										<div><dt>할인</dt><dd><b>0</b>원</dd></div>
-									</dl>
-								</div>
-							</li>
-							<!-- // 배송그룹 3 -->
-						</ul>
+						<ul class="cart-group"></ul><!-- 배송그룹 : 맨 아래 틀(tpl_cart_group, tpl_cart_opt)로 채운다. 실서버는 개발에서 데이터 연결 -->
 					</div>
 					<!-- // 장바구니 목록 -->
 
@@ -409,14 +226,32 @@
 				<!-- 결제금액 : PC 오른쪽 고정, 태블릿·모바일은 목록 아래 -->
 				<div class="odr-fixed">
 					<div class="odr-fixed-contain">
+						<!-- [신규] 프로모션 코드 : 기본 / 입력 중 / 적용(is-done) -->
+						<div class="promoBx">
+							<h3 class="promoBx-tit">프로모션 코드</h3>
+							<div class="promoBx-form">
+								<span class="ptxt pg">
+									<label for="promo_code" class="ir">프로모션 코드</label>
+									<input type="text" id="promo_code" placeholder="프로모션 코드 입력" autocomplete="off">
+									<button type="button" class="del" aria-label="입력 지우기" hidden></button>
+								</span>
+								<button type="button" class="btn mg ln sp promoBx-btn"><em>적용하기</em></button>
+							</div>
+							<div class="promoBx-done" hidden><!-- [조건] 코드 적용됨 -->
+								<p class="promoBx-done__tit sp-tx"><b><span data-sum="promoName">{프로모션코드명}</span> 적용</b></p>
+								<p class="promoBx-done__txt"><span data-sum="promoRate">{30}</span>% 할인 혜택으로 최대 <span data-sum="promoMax">{10,000}</span>원 할인</p>
+								<button type="button" class="promoBx-done__del" aria-label="프로모션 코드 적용 취소"></button>
+							</div>
+						</div>
+						<!-- // [신규] 프로모션 코드 -->
 						<div class="payBx">
 							<dl class="payBx-price">
-								<dt><span class="pc-txt">최종 결제금액</span><span class="mo-txt">전체합계 <em>(총 99개)</em></span></dt>
-								<dd><span class="tit">상품금액</span><span class="prc"><b>250,050</b>원</span></dd>
-								<dd><span class="tit">배송비</span><span class="prc"><b>3,000</b>원</span></dd>
-								<dd><span class="tit">할인금액</span><span class="prc rd"><b>-10,000</b>원</span></dd>
-								<dd class="total"><span class="tit"><span class="pc-txt">총 3개</span><span class="mo-txt">주문금액</span></span><span class="prc"><b>249,950</b>원</span></dd>
-								<dd class="save"><span class="tit">적립예정금액</span><span class="prc"><b>5,000</b>원</span></dd>
+								<dt><span class="pc-txt">최종 결제금액</span><span class="mo-txt">전체합계 <em>(총 <span data-sum="cnt">0</span>개)</em></span></dt>
+								<dd><span class="tit">상품금액</span><span class="prc"><b data-sum="gds">0</b>원</span></dd>
+								<dd><span class="tit">배송비</span><span class="prc"><b data-sum="ship">0</b>원</span></dd>
+								<dd><span class="tit">할인금액</span><span class="prc rd"><b data-sum="dc">0</b>원</span></dd>
+								<dd class="total"><span class="tit"><span class="pc-txt">총 <span data-sum="cnt">0</span>개</span><span class="mo-txt">주문금액</span></span><span class="prc"><b data-sum="total">0</b>원</span></dd>
+								<dd class="save"><span class="tit">적립예정금액</span><span class="prc"><b data-sum="save">0</b>원</span></dd>
 							</dl>
 							<div class="payBx-btns">
 								<button type="button" class="btn pg sp"><em>구매하기</em></button>
@@ -429,7 +264,7 @@
 
 				<!-- [신규] 모바일 하단 고정 결제바 : 결제금액 버튼이 화면에 보이면 숨김 -->
 				<div class="payBx-float" aria-hidden="true">
-					<p class="payBx-float__info"><span class="cnt">총 <b>3</b>개</span><span class="prc"><b>249,950</b>원</span></p>
+					<p class="payBx-float__info"><span class="cnt">총 <b data-sum="cnt">0</b>개</span><span class="prc"><b data-sum="total">0</b>원</span></p>
 					<div class="payBx-float__btns">
 						<button type="button" class="btn mg ln" tabindex="-1"><em>선물하기</em></button>
 						<button type="button" class="btn mg sp" tabindex="-1"><em>구매하기</em></button>
@@ -609,34 +444,43 @@
 						</div>
 					</div>
 					<div class="opt-slt-group"><!-- [신규] 옵션 선택. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
-						<div class="opt-slt">
-							<button type="button" class="opt-slt__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="opt_list0"><span class="ir">색상 : </span><span class="opt-slt__val">브라운</span></button>
-							<ul class="opt-slt__list" id="opt_list0" role="listbox" aria-label="색상" hidden>
-								<li role="option" aria-selected="true"><span class="name">브라운</span></li>
-								<li role="option" aria-selected="false"><span class="name">화이트</span></li>
-								<li role="option" aria-selected="false"><span class="name">블랙</span></li>
-							</ul>
-						</div>
-						<div class="opt-slt">
-							<button type="button" class="opt-slt__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="opt_list1"><span class="ir">사이즈 : </span><span class="opt-slt__val">S</span></button>
-							<ul class="opt-slt__list" id="opt_list1" role="listbox" aria-label="사이즈" hidden>
-								<li role="option" aria-selected="false"><span class="name">XXS</span><span class="etc">12/31 출고</span></li>
-								<li role="option" aria-selected="false"><span class="name">XS</span><span class="etc">재고 3개</span></li>
-								<li role="option" aria-selected="true"><span class="name">S</span></li>
-								<li role="option" aria-selected="false" aria-disabled="true"><span class="name">M(품절)</span><button type="button" class="etc-btn" aria-haspopup="dialog">재입고알림</button></li>
-							</ul>
-						</div>
+						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션이 없어 비어 있음 -->
 					</div>
 				</div>
 			</div>
 			<div class="btn-set full">
 				<button type="button" class="btn pg ln" data-lyr-close><em>취소</em></button>
-				<button type="button" class="btn pg sp"><em>변경</em></button>
+				<button type="button" class="btn pg sp opt-apply"><em>변경</em></button>
 			</div>
 			<button type="button" class="layer-close" aria-label="닫기"></button>
 		</div>
 	</div>
 	<!-- // 옵션변경 -->
+
+	<!-- 재입고 알림신청 : 시안에 닫기(X) 버튼이 없다. 바깥 누르기나 Esc 로 닫는다 -->
+	<div class="layer-wrap" id="lyr_odr_restock" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_restock_tit">
+		<div class="layer-box md">
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_restock_tit">재입고 알림신청</h3></div>
+			<div class="layer-box_cont bar_scr">
+				<div class="lyr_odr_restock">
+					<p class="rst-gds"><span class="rst-gds__tit">{상품명}</span><span class="rst-gds__opt">{옵션 / 옵션}</span></p>
+					<dl class="rst-info">
+						<div><dt>이름(ID)</dt><dd>홍길동(honggildong)</dd></div>
+						<div><dt>휴대폰 번호</dt><dd>010-9999-9999</dd></div>
+					</dl>
+					<div class="ntcLst">
+						<span>재입고 알림은 회원정보에 등록된 휴대폰번호로 발송됩니다.</span>
+						<span>신청내역은 재입고 알림 기간 만료 또는 알림 문자 발송 시 삭제됩니다.</span>
+						<span>알림을 받으신 뒤에 품절이 발생할 수 있으며, 판매가는 신청 시점과 차이가 있을 수 있습니다.</span>
+					</div>
+				</div>
+			</div>
+			<div class="btn-set full">
+				<button type="button" class="btn pg sp" data-lyr-close><em>알림신청</em></button>
+			</div>
+		</div>
+	</div>
+	<!-- // 재입고 알림신청 -->
 
 	<!-- 추천상품 보기 -->
 	<div class="layer-wrap" id="lyr_odr_recommend" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_recommend_tit">
@@ -834,8 +678,124 @@
 </div>
 <!-- // WRAP -->
 
+<!-- ==========================================================================
+     장바구니 틀 (HTML 원본). 화면에는 안 보이고 cart_rwd_case.js 가 복사해서 채운다.
+     data-if="이름" : 그 조건일 때만 나오는 줄 / data-t="이름" : 데이터가 들어갈 자리
+     실서버에서는 data-if, data-t 를 빼고 개발에서 조건과 데이터를 연결한다.
+     ========================================================================== -->
+
+<!-- 배송그룹 1개 = 상품 1개. 옵션이 여러 개면 pay-opt 가 반복된다 -->
+<template id="tpl_cart_group">
+	<li>
+		<div class="cart-item"><!-- 상품 전체가 품절·일시품절이면 [신규] soldout 추가 -->
+			<div class="pay-gds">
+				<div class="gdImg"><a href="#">
+					<span class="state" data-if="soldout"><em data-t="stateName">일시품절</em></span><!-- [조건] 품절, 일시품절 -->
+					<span class="img"><img src="" alt=""></span>
+				</a></div>
+				<div class="gdInfo">
+					<a href="#" class="gdsTitle">
+						<span class="gdsTitle-brd" data-t="brand">{브랜드명}</span>
+						<span class="gdsTitle-title" data-t="name">{상품명}</span>
+					</a>
+					<div class="day" data-if="day"><span data-t="day">{2023.06.14}</span> 출고예정</div><!-- [조건] 판매중 -->
+				</div>
+				<button type="button" class="btn sd ln sp gds-cpn" aria-haspopup="dialog" data-owns="lyr_odr_coupon" data-if="onSale"><em>쿠폰받기</em></button><!-- [신규] [조건] 판매중 -->
+			</div>
+			<!-- 여기에 pay-opt (tpl_cart_opt) 반복 -->
+		</div>
+		<div class="pay-btm-cost">
+			<div class="pay-btm-cost__head">
+				<strong class="tit">주문금액</strong>
+				<span class="prc"><b data-t="total">0</b>원</span>
+				<button type="button" class="pay-btm-cost__tog" aria-expanded="false"><span class="ir">주문금액 상세 보기</span></button>
+			</div>
+			<p class="pay-btm-cost__free" data-if="shipTxt" data-t="shipTxt">{3만원 이상 무료배송}</p><!-- [신규] [조건] 조건부 무료 / 개별단위 / 상품상세 참조. 펼쳤을 때만 -->
+			<a href="#" class="pay-btm-cost__more" data-if="shipMore">배송비 절약상품 보기</a><!-- [신규] [조건] 유료배송. 펼쳤을 때만 -->
+			<dl class="pay-btm-cost__detail" hidden>
+				<div><dt>상품</dt><dd><b data-t="gds">0</b>원</dd></div>
+				<div><dt>배송비</dt><dd><b data-t="ship">0</b>원</dd></div>
+				<div data-if="dcRow"><dt>할인</dt><dd><b data-t="dc">0</b>원</dd></div><!-- [조건] 할인이 있거나 선택한 상품이 없을 때 -->
+			</dl>
+		</div>
+	</li>
+</template>
+
+<!-- 옵션 한 줄 -->
+<template id="tpl_cart_opt">
+	<div class="pay-opt"><!-- 품절·일시품절이면 [신규] soldout 추가 -->
+		<div class="pay-opt__info">
+			<div class="chk sd">
+				<input type="checkbox">
+				<label>
+					<em class="pay-opt__state" data-if="soldout" data-t="stateName">일시품절</em><!-- [신규] [조건] 품절, 일시품절 -->
+					<!-- 옵션 이름 span 반복.  단일 : 단일상품 / 옵션 : 옵션값 | 옵션명 : 옵션값 / 세트 : [신규] label 에 is-set, span.set 구성품명-구성품옵션명 (한 줄씩) -->
+				</label>
+			</div>
+		</div>
+		<div class="pay-opt__del"><button type="button" aria-label="옵션 삭제"></button></div>
+		<div class="pay-opt__etc" data-if="etc"><!-- [신규] [조건] 아래 중 하나라도 있을 때 -->
+			<p class="pay-opt__line" data-if="engrave"><em class="chip">각인</em><span data-t="engrave">{각인 메세지와 폰트}</span></p>
+			<p class="pay-opt__line" data-if="gift"><em class="chip">사은품</em><span data-t="gift">{사은품명-사은품옵션명}</span><button type="button" class="img-bt" aria-haspopup="dialog" aria-label="사은품 이미지 보기"></button></p>
+			<p class="pay-opt__line" data-if="wrap"><em class="chip">포장지</em><span data-t="wrap">{포장지명-포장지옵션명}</span><button type="button" class="img-bt" aria-haspopup="dialog" aria-label="포장지 이미지 보기"></button></p>
+			<p class="rsv" data-if="reserve"><b>예약상품</b><span data-t="day">{2023.06.14}</span> 출고 예정</p>
+			<p class="pay-opt__low" data-if="low"><span><span data-t="stock">{3}</span>개 남음</span></p><!-- [조건] 재고 5개 미만 -->
+			<p class="txt" data-if="msg" data-t="msg">{배송 안내}</p>
+		</div>
+		<div class="pay-opt__row" data-if="onSale"><!-- [신규] 수량 + 가격. [조건] 판매중 -->
+			<div class="pay-opt__qty">
+				<span class="qty sm"><!-- [신규] qty sm : 수량 32 (styleguide 12장) -->
+					<input type="text" class="input" value="1" inputmode="numeric" aria-label="수량입력">
+					<button type="button" class="minus" aria-label="수량감소"></button>
+					<button type="button" class="plus" aria-label="수량증가"></button>
+				</span>
+			</div>
+			<p class="pay-opt__max" data-if="low">가능수량 : <span data-t="stock">{3}</span>개</p><!-- [신규] [조건] 재고 5개 미만 -->
+			<div class="pay-opt__price">
+				<span class="txt">쿠폰 혜택가</span>
+				<span class="gdsPrice-prc"><b data-t="price">0</b><em>원</em></span>
+				<span class="pay-opt__promo" data-if="promo"><span data-t="promo">{프로모션코드명}</span> 적용</span><!-- [신규] [조건] 프로모션 코드 적용 -->
+			</div>
+			<p class="pay-opt__nm sp-tx" data-if="nm"><em data-t="nm">{3개 구매시 1개 무료}</em></p><!-- [신규] [조건] N+M 행사 -->
+		</div>
+		<div class="pay-opt__btns"><!-- [신규] 버튼 묶음 -->
+			<button type="button" class="btn mg ln" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button>
+			<button type="button" class="btn mg ln" data-if="onSale"><em>바로 구매</em></button>
+			<button type="button" class="btn mg ln" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_restock"><em>재입고 알림</em></button>
+			<button type="button" class="btn mg ln full" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_recommend"><em>추천상품 보기</em></button>
+		</div>
+	</div>
+</template>
+
+<!-- 옵션변경 팝업의 옵션 선택 1개. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
+<template id="tpl_opt_slt">
+	<div class="opt-slt">
+		<p class="opt-slt__tit" data-if="set" data-t="name">{구성 그룹명}</p><!-- [신규] [조건] 세트상품 -->
+		<button type="button" class="opt-slt__btn" aria-haspopup="listbox" aria-expanded="false"><span class="ir"><span data-t="name">{옵션명}</span> : </span><span class="opt-slt__val" data-t="val">{옵션값}</span></button>
+		<ul class="opt-slt__list" role="listbox" hidden>
+			<!-- 옵션값 반복. 품절은 aria-disabled="true" + "(품절)" + 재입고알림 -->
+		</ul>
+	</div>
+</template>
+
+<!-- 세트상품 옵션값 1개 (상품 정보가 보이는 형태) -->
+<template id="tpl_opt_gds">
+	<li role="option" aria-selected="false" class="tp-gds"><!-- [신규] tp-gds -->
+		<span class="opt-gds__img"><img src="" alt=""></span>
+		<span class="opt-gds__info">
+			<span class="brd" data-t="brand">{브랜드명}</span>
+			<span class="tit" data-t="title">{상품명 옵션값}</span>
+			<b class="prc" data-t="price">{0}원</b>
+			<span class="star"><em class="ir">별점</em>4.5 (3,000)</span>
+		</span>
+		<span class="etc" data-if="etc" data-t="etc">{재고 3개}</span>
+	</li>
+</template>
+
 <script src="../common-claude/js/pv_point.js?v=20261221d"></script><!-- 미리보기 전용 : 메인 사이트 설정에서 고른 브랜드 컬러 적용, 실서버 반영 금지 -->
 <script src="../common-claude/js/pv_links.js?v=20261221143224"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
-<script src="js/cart_rwd.js?v=3"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
+<script src="../common-claude/js/pv_products.js?v=1"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
+<script src="js/cart_rwd.js?v=4"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
+<script src="js/cart_rwd_case.js?v=1"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
 </body>
 </html>
