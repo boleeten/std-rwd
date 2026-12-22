@@ -1,7 +1,7 @@
 /* ==========================================================================
    [미리보기 전용] 실서버에 올리지 마세요. (실제 상품·장바구니 데이터는 개발에서 연결)
    상품 데이터 + 장바구니 담기 : 메인, 상품상세, 장바구니가 이 파일 하나를 같이 읽는다.
-   담은 상품은 이 브라우저에만 저장된다 (localStorage 'std-cart').
+   담은 상품은 이 브라우저에만 저장된다 (localStorage 'std-cart-2').
 
    상품 한 개는 서로 독립인 네 가지로 정한다 (겹칠 수 있음)
    1) type  구성      : 'single' 단일 / 'option' 옵션 / 'set' 세트
@@ -77,7 +77,9 @@
 	var PROMOS = { FLASH15: { name: 'FLASH15', rate: 15, max: 10000 } };
 
 	/* ---------- 장바구니 저장 ---------- */
-	var KEY = 'std-cart', seq = 0, listeners = [];
+	// 처음 담겨 있는 상품(sample)을 바꾸면 KEY 끝 번호를 올린다 : 예전에 저장된 장바구니 대신 새 구성이 보인다
+	var KEY = 'std-cart-2', seq = 0, listeners = [];
+	try { localStorage.removeItem('std-cart'); } catch (e) {}
 	function entry(p, o) {
 		o = o || {};
 		return { k: 'c' + Date.now().toString(36) + (seq++), pid: p.id, opt: o.opt || (p.pick || []).slice(), qty: o.qty || 1, on: p.state === 'on',
