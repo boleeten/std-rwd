@@ -160,9 +160,8 @@
 			var cnt = c.tabs
 				? '<b>' + countOf(c) + '</b>개 (탭 ' + c.tabs.length + '개)'
 				: '<b>' + n + '</b> / ' + c.max + '개';
-			return '<tr class="adm-row' + (c.show ? '' : ' is-off') + (c.sel ? ' is-sel' : '') + '" data-i="' + i + '"' + (hit(c) ? '' : ' hidden') + '>' +
+			return '<tr class="adm-row' + (c.show ? '' : ' is-off') + '" data-i="' + i + '"' + (hit(c) ? '' : ' hidden') + '>' +
 				'<td><span class="adm-handle" aria-hidden="true" title="끌어서 순서 바꾸기"></span></td>' +
-				'<td><label class="apop-chk"><input type="checkbox" data-sel="' + i + '"' + (c.sel ? ' checked' : '') + ' aria-label="' + esc(c.name) + ' 선택"><i aria-hidden="true"></i></label></td>' +
 				'<td class="num">' + (i + 1) + '</td>' +
 				'<td><button type="button" class="adm-row__open" data-open="' + i + '" data-tab="0" aria-haspopup="dialog">' + esc(c.name) + '</button></td>' +
 				'<td><div class="adm-row__sum"><span class="adm-lab">' + esc(c.type) + (c.sub ? ' · ' + esc(c.sub.split(' · ')[0]) : '') + '</span>' + summary(c) + '</div>' +
@@ -174,26 +173,16 @@
 		}).join('');
 		syncRows();
 	}
-	// 도구줄 : 고른 개수, 전체선택 상태, 노출 개수
+	// 도구줄 : 노출 개수
 	function syncRows() {
-		var vis = corners.filter(hit), sel = vis.filter(function (c) { return c.sel; }).length;
-		var all = $('#rowAll');
-		all.checked = sel > 0 && sel === vis.length;
-		all.indeterminate = sel > 0 && sel < vis.length;
-		$('#rowTool').hidden = !sel;
-		$('#rowCnt').textContent = sel + '개 선택';
+		var vis = corners.filter(hit);
 		$('#rowInfo').textContent = '코너 ' + corners.length + '개 중 ' + (word || typ ? vis.length + '개 보기' : corners.filter(function (c) { return c.show; }).length + '개 노출');
 		$('#rowEmpty').hidden = vis.length > 0;
 		$('#cnt-main').textContent = corners.length;
 	}
 	var cornerBox = $('#cornerList');
 	cornerBox.addEventListener('change', function (e) {
-		var i = e.target.getAttribute('data-show'), k = e.target.getAttribute('data-sel'), tr = e.target.closest('tr');
-		if (k != null) {
-			corners[k].sel = e.target.checked;
-			tr.classList.toggle('is-sel', e.target.checked);
-			syncRows();
-		}
+		var i = e.target.getAttribute('data-show'), tr = e.target.closest('tr');
 		if (i == null) return;
 		corners[i].show = e.target.checked;
 		tr.classList.toggle('is-off', !e.target.checked);
@@ -210,26 +199,10 @@
 	});
 	sortable(cornerBox, 'tr', '.adm-handle', function (order) { reorder(corners, order); renderCorners(); dirty(); });
 
-	$('#rowAll').addEventListener('change', function () {
-		var on = this.checked;
-		corners.filter(hit).forEach(function (c) { c.sel = on; });
-		renderCorners();
-	});
-	$('#rowTool').addEventListener('click', function (e) {
-		var v = e.target.getAttribute('data-bulk');
-		if (!v) return;
-		var list = corners.filter(function (c) { return hit(c) && c.sel; });
-		list.forEach(function (c) { c.show = v === 'on'; c.sel = false; });
-		renderCorners(); dirty();
-		$('#rowAll').focus();
-		toast('코너 ' + list.length + '개를 ' + (v === 'on' ? '노출로' : '숨김으로') + ' 바꿨습니다 (저장 전)');
-	});
-
 	/* 검색 : 코너 이름, 종류, 탭 이름. 걸러 보는 동안은 순서를 바꿀 수 없다 */
 	function filter(w, t) {
 		word = w; typ = t;
 		cornerBox.classList.toggle('is-search', !!(word || typ));
-		corners.forEach(function (c) { if (!hit(c)) c.sel = false; });
 		renderCorners();
 	}
 	function search(v) {
