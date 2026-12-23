@@ -450,6 +450,7 @@
 	(function () {
 		var API = 'https://std-rwd-claude-edit.vercel.app/api/gnb'; // 암호를 묻지 않는다 (2026-12-23 디자이너 결정)
 		var LIMIT = { menu: 12, name: 40 }; // 이름 글자 수. 서버와 같은 값
+		var DUP = '중복됨 · 같은 단계에 같은 이름이 있습니다. 다른 이름을 입력해 주세요.';
 		var STEP = 28; // STEP : 한 단계 들여쓰기 (admin.css 의 .adm-tree 와 같은 값)
 		var GNB = window.pvGnb;
 		if (!GNB) return;
@@ -509,7 +510,28 @@
 		   o : { max(가장 깊은 단계), lv(단계 이름), cnt(단계별 개수, 서버와 같은 값), add, fold(버튼), none(비었을 때 문구) } */
 		function boxes($tree, o) {
 			// tree : 보이는 순서대로 한 줄씩 { name, d(단계 0~2), page, show, open }. 바로 뒤에 이어지는 더 깊은 줄이 하위다
-			var tree = [];
+			var tree = [], cur = null; // cur : 마지막에 고치거나 옮긴 줄. 이름이 겹치면 이 줄에 안내한다
+			function dups() { // 상위가 같은 줄끼리 이름이 겹치는지 본다 (앞뒤 빈칸, 영문 대소문자는 구분하지 않음)
+				var seen = {}, list = [];
+				tree.forEach(function (n, i) {
+					var t = n.name.replace(/\s+/g, ' ').trim().toLowerCase(), k = parent(i) + '/' + t;
+					if (t) (seen[k] = seen[k] || []).push(i);
+				});
+				Object.keys(seen).forEach(function (k) {
+					var keep = seen[k].filter(function (i) { return tree[i] !== cur; })[0];
+					if (seen[k].length > 1) seen[k].forEach(function (i) { if (i !== keep) list.push(i); });
+				});
+				return list;
+			}
+			function mark() { // 겹치는 줄에 빨간 테두리와 안내를 붙인다
+				var bad = dups();
+				$$('[data-i]', $tree).forEach(function (li) {
+					var on = bad.indexOf(itemOf(li)) > -1, msg = $('.adm-tree__msg', li);
+					li.classList.toggle('is-dup', on);
+					$('[data-g="name"]', li).setAttribute('aria-invalid', on);
+					if (msg.textContent !== (on ? DUP : '')) msg.textContent = on ? DUP : '';
+				});
+			}
 			function end(i) { var k = i + 1; while (k < tree.length && tree[k].d > tree[i].d) k++; return k; } // 하위까지 포함한 묶음의 끝
 			function deep(i) { return Math.max.apply(null, tree.slice(i, end(i)).map(function (n) { return n.d; })) - tree[i].d; } // 묶음 안의 하위 단계 수
 			function parent(i) { var k = i - 1; while (k >= 0 && tree[k].d >= tree[i].d) k--; return k; }
@@ -522,6 +544,7 @@
 			}
 			function move(i, to, d) { // i 번 묶음을 to 번 줄 앞(묶음을 빼기 전 번호)에 d 단계로 넣는다. 새 줄 번호를 돌려준다
 				var len = end(i) - i, diff = d - tree[i].d, block = tree.splice(i, len);
+				cur = block[0];
 				if (to > i) to -= len;
 				block.forEach(function (n) { n.d += diff; });
 				tree.splice.apply(tree, [to, 0].concat(block));
@@ -539,8 +562,9 @@
 						'<span class="adm-tree__sp"></span>' + pageShow(n) +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--add" data-g="kid" title="하위 카테고리 추가" aria-label="' + nm + ' 하위 카테고리 추가"' + (n.d === o.max ? ' disabled' : '') + '></button>' +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--more" data-g="menu" title="더보기" aria-label="' + nm + ' 더보기" aria-expanded="false"></button>' +
-					'</div></li>' + (n.d === 0 && n.open && !kids ? '<li class="adm-tree__none">하위 카테고리 없음</li>' : '');
+					'</div><p class="adm-tree__msg" aria-live="polite"></p></li>' + (n.d === 0 && n.open && !kids ? '<li class="adm-tree__none">하위 카테고리 없음</li>' : '');
 				}).join('') || '<li class="adm-tree__none">' + o.none + '</li>');
+				mark();
 				if (!o.fold) return;
 				var fold = tree.some(function (n, i) { return n.open && end(i) > i + 1; });
 				$(o.fold).textContent = fold ? '모두 접기' : '모두 펼치기';
@@ -564,8 +588,8 @@
 			});
 			$tree.addEventListener('input', function (e) {
 				if (e.target.getAttribute('data-g') !== 'name') return;
-				tree[itemOf(e.target)].name = e.target.value;
-				e.target.classList.remove('is-err'); drawSave();
+				cur = tree[itemOf(e.target)]; cur.name = e.target.value;
+				e.target.classList.remove('is-err'); mark(); drawSave();
 			});
 			$tree.addEventListener('change', function (e) {
 				var g = e.target.getAttribute('data-g'), n = tree[itemOf(e.target)];
@@ -577,7 +601,7 @@
 				if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.target.getAttribute('data-g') !== 'name') return;
 				e.preventDefault();
 				var i = itemOf(e.target);
-				if (tree[i].name.trim()) add(end(i), tree[i].d);
+				if (tree[i].name.trim() && dups().indexOf(i) < 0) add(end(i), tree[i].d); // 이름이 비었거나 겹치면 먼저 고치게 한다
 			});
 
 			/* 더보기 메뉴 : 끌기 어려울 때(키보드 등) 같은 일을 한다 */
@@ -687,12 +711,12 @@
 			})();
 
 			function wrong() { // 이름과 개수가 맞지 않으면 그 칸을 보여 준다
-				var bad = -1, msg = '', cnt = [0, 0, 0];
+				var bad = -1, msg = '', cnt = [0, 0, 0], dup = dups();
 				tree.some(function (n, i) {
 					var len = Array.from(n.name.trim()).length, max = n.d ? LIMIT.name : LIMIT.menu;
 					cnt[n.d]++; if (n.d < 2) cnt[2] = 0; if (!n.d) cnt[1] = 0;
 					msg = !len ? '이름을 넣어 주세요' : len > max ? o.lv[n.d] + '명은 ' + max + '자까지 넣을 수 있습니다' :
-						cnt[n.d] > o.cnt[n.d] ? o.lv[n.d] + '는 ' + (n.d ? '한 카테고리에 ' : '') + o.cnt[n.d] + '개까지 넣을 수 있습니다' : '';
+						cnt[n.d] > o.cnt[n.d] ? o.lv[n.d] + '는 ' + (n.d ? '한 카테고리에 ' : '') + o.cnt[n.d] + '개까지 넣을 수 있습니다' : dup.indexOf(i) > -1 ? '중복된 이름이 있습니다. 다른 이름을 입력해 주세요' : '';
 					if (msg) bad = i;
 					return !!msg;
 				});
@@ -702,7 +726,7 @@
 				$('[data-i="' + bad + '"] [data-g="name"]', $tree).classList.add('is-err');
 				return true;
 			}
-			return { set: function (list) { tree = list; drawTree(); }, list: function () { return tree; }, wrong: wrong };
+			return { set: function (list) { tree = list; cur = null; drawTree(); }, list: function () { return tree; }, wrong: wrong };
 		}
 		cates = boxes($('#gnbTree'), { max: 2, lv: ['대카테고리', '중카테고리', '소카테고리'], cnt: [12, 10, 30], add: '#gnbAdd', fold: '#gnbFold', none: '카테고리가 없습니다.' });
 		shops = boxes($('#gnbShop'), { max: 0, lv: ['쇼핑 메뉴'], cnt: [6], add: '#gnbShopAdd', none: '쇼핑 메뉴가 없습니다.' });
