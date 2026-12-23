@@ -318,7 +318,7 @@ $(function () {
 			'<div class="pvc-hd"><b>케이스 확인</b><span>미리보기 전용</span><button type="button" class="pvc-close" aria-label="닫기">×</button></div>' +
 			'<div class="pvc-cont">' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
-				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div></section>' +
+				'<div class="pvc-row pvc-login" hidden><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div></section>' +
@@ -334,6 +334,7 @@ $(function () {
 	function drawPanel() {
 		if (!$panel || $panel.find('.pvc-box').prop('hidden')) return;
 		var d = C.data();
+		$panel.find('.pvc-login').prop('hidden', d.items.length > 0); // 로그인 전/후는 빈 장바구니에서만 화면이 다르다
 		$panel.find('[data-login]').each(function () { $(this).attr('aria-pressed', (this.dataset.login === '1') === !!d.login); });
 		$panel.find('[data-promo]').each(function () { $(this).attr('aria-pressed', (this.dataset.promo === '1') === !!d.promoBox); });
 		var cpnOn = !!d.cpnAll || !$.isEmptyObject(d.cpn || {});

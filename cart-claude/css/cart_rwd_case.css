@@ -17,6 +17,7 @@
 .pvc-cont::-webkit-scrollbar{display:none}
 .pvc-grp{flex:none;padding:12px;border-radius:12px;background:#fff}
 .pvc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pvc-row[hidden]{display:none}
 .pvc-row + .pvc-row,.pvc-btns + .pvc-row{margin-top:8px}
 .pvc-seg{display:flex;border:1px solid #dedee4;border-radius:6px;overflow:hidden}
 .pvc-seg button{height:30px;padding:0 10px}
