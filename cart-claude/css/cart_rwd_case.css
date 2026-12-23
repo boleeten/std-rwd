@@ -6,22 +6,22 @@
 .pvc{position:fixed;z-index:900;left:20px;bottom:20px;font-size:13px;line-height:18px;letter-spacing:-0.025em;color:#181a1d}
 .pvc button{white-space:nowrap}
 .pvc-open{height:40px;padding:0 16px;border-radius:20px;background:#181a1d;color:#fff;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-.pvc-box{display:flex;flex-direction:column;width:320px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 40px));border-radius:12px;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.24);overflow:hidden}
-.pvc-hd{display:flex;flex:none;align-items:center;gap:8px;padding:12px 8px 12px 16px;border-bottom:1px solid #ecedf2;font-size:14px}
-.pvc-hd span{font-size:12px;color:#74767c}
+.pvc-box{display:flex;flex-direction:column;width:320px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 40px));border-radius:16px;background:#eaedfe;box-shadow:0 8px 32px rgba(0,0,0,.24);overflow:hidden}
+.pvc-hd{display:flex;flex:none;align-items:center;gap:8px;padding:8px 8px 4px 20px;font-size:14px}
+.pvc-hd span{font-size:12px;color:#54565b}
 .pvc-close{width:32px;height:32px;margin-left:auto;font-size:20px;line-height:1}
 .pvc-open,.pvc-hd{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}/* 잡고 끌어서 옮기기 */
 .pvc.is-drag .pvc-open,.pvc.is-drag .pvc-hd{cursor:grabbing}
-.pvc-cont{padding:12px 16px 16px;overflow-y:auto}
+/* 제목 묶음마다 흰 라운드 박스 하나 : 패널 좌우 여백 8, 박스 사이 8 (스크롤 막대는 숨겨서 좌우 여백을 같게) */
+.pvc-cont{display:flex;flex-direction:column;gap:8px;padding:4px 8px 8px;overflow-y:auto;scrollbar-width:none}
+.pvc-cont::-webkit-scrollbar{display:none}
+.pvc-grp{flex:none;padding:12px;border-radius:12px;background:#fff}
 .pvc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pvc-row + .pvc-row{margin-top:8px}
 .pvc-seg{display:flex;border:1px solid #dedee4;border-radius:6px;overflow:hidden}
 .pvc-seg button{height:30px;padding:0 10px}
 .pvc-seg button[aria-pressed="true"]{background:#181a1d;color:#fff}
 .pvc-tip{margin-top:6px;font-size:12px;color:#74767c}
-.pvc-tit{margin-top:16px}
-.pvc-tit:first-child{margin-top:0}
-.pvc-btns + .pvc-row{margin-top:16px}
 .pvc-add,.pvc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pvc-add button,.pvc-btns button{height:30px;padding:0 10px;border:1px solid #dedee4;border-radius:15px;background:#fff}
 .pvc-add button:before{content:"+ "}

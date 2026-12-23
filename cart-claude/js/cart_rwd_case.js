@@ -316,17 +316,17 @@ $(function () {
 		'<div class="pvc-box" id="pvc_box" role="region" aria-label="장바구니 케이스 확인 (미리보기 전용)" hidden>' +
 			'<div class="pvc-hd"><b>케이스 확인</b><span>미리보기 전용</span><button type="button" class="pvc-close" aria-label="닫기">×</button></div>' +
 			'<div class="pvc-cont">' +
-				'<div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div>' +
-				'<div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div>' +
-				'<div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div>' +
-				'<div class="pvc-tit"><b>옵션 변경 팝업 바로 열기</b></div><div class="pvc-btns"><button type="button" data-optlyr="option">옵션</button><button type="button" data-optlyr="set">세트상품</button><button type="button" data-optlyr="optGift">사은품</button><button type="button" data-optlyr="optWrap">포장지</button></div>' +
-				'<div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
-				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>옵션 변경 팝업 바로 열기</b></div><div class="pvc-btns"><button type="button" data-optlyr="option">옵션</button><button type="button" data-optlyr="set">세트상품</button><button type="button" data-optlyr="optGift">사은품</button><button type="button" data-optlyr="optWrap">포장지</button></div></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div></section>' +
+				'<section class="pvc-grp"><div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
 				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
 				'<div class="pvc-row"><b>받은 쿠폰</b><span class="pvc-seg"><button type="button" data-cpn-all="0">없음</button><button type="button" data-cpn-all="1">적용</button></span></div>' +
 				'<p class="pvc-tip pvc-tip--cpn">20% 쿠폰 : 상품금액 2만원 이상, 최대 20,000원. 상품의 쿠폰받기로도 하나씩 적용됩니다. 품절·일시품절은 살 수 없어 할인 0원으로 나옵니다.</p>' +
-				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p>' +
-				'<div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul>' +
+				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul></section>' +
 			'</div></div></div>').appendTo('body');
 	P.list.forEach(function (p) { $('<button type="button">').text(p.label).attr('data-add', p.id).appendTo($panel.find('.pvc-add[data-cat="' + (p.cat || '') + '"]')); });
 	var MORE = { engrave: ['각인', '각인메세지와 폰트를 이렇게 적어서 기록됩니다.'], gift: ['사은품'], wrap: ['포장지'] };
