@@ -61,9 +61,8 @@ em{font-style:normal}
 .adm-nav__btn[aria-current="page"] b{font-weight:600}
 .adm-nav__tit{padding:28px 0 10px 12px;font-size:16px;font-weight:600}
 .adm-nav__btn--lab .adm-ic{color:#54565B}
-.adm-nav__note{margin-top:auto;padding:20px 12px 0;font-size:13px;color:#74767C}
 .adm.is-fold .adm-nav__btn{width:48px}
-.adm.is-fold .adm-nav__btn span,.adm.is-fold .adm-nav__btn b,.adm.is-fold .adm-nav__tit,.adm.is-fold .adm-nav__btn--lab,.adm.is-fold .adm-nav__note{display:none}
+.adm.is-fold .adm-nav__btn span,.adm.is-fold .adm-nav__btn b,.adm.is-fold .adm-nav__tit,.adm.is-fold .adm-nav__btn--lab{display:none}
 
 /* 본문 : 둥근 흰 판. 이 안에서만 스크롤된다 */
 .adm-cont{margin:0 16px 16px 0;border-radius:16px;background:#fff;overflow-y:auto}
