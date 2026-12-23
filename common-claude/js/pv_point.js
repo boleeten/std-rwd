@@ -3,6 +3,7 @@
    브랜드 컬러 선택 저장 : 고른 색(p-color_0~11)을 이 브라우저에 기억해 두고,
    이 파일을 부르는 모든 페이지(메인, 장바구니)의 .wrap[data-point] 를 바꾼다.
    공통 설정(std-round 모서리, std-rectangle 썸네일 비율, std-dim 썸네일 박스)도 같은 방식으로 기억한다.
+   고르는 곳은 관리자(admin-claude/admin.html) > 사이트 설정. 열려 있는 다른 탭도 바로 따라 바뀐다.
    실서버에서는 관리자 설정이 data-point 값과 .wrap 클래스를 넣는다.
    ========================================================================== */
 (function () {
@@ -49,7 +50,7 @@
 	window.addEventListener('storage', function (e) { if (e.key === KEY && valid(e.newValue)) apply(e.newValue); });
 })();
 
-// 공통 설정 (std-round / std-rectangle / std-dim) : 메인에서 바꾼 값을 기억해 다른 페이지에도 적용
+// 공통 설정 (std-round / std-rectangle / std-dim) : 관리자에서 바꾼 값을 기억해 모든 페이지에 적용
 (function () {
 	var KEY = 'std-setting';
 	var CLS = ['std-round', 'std-rectangle', 'std-dim'];
@@ -74,7 +75,8 @@
 		apply(o);
 	}
 	function has(cls) { return typeof load()[cls] === 'boolean'; }
-	window.pvSetting = { set: set, has: has, onChange: function (fn) { listeners.push(fn); } };
+	function get(cls) { return load()[cls]; } // true / false, 고른 적 없으면 undefined
+	window.pvSetting = { set: set, get: get, has: has, onChange: function (fn) { listeners.push(fn); } };
 	apply(load());
 	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
 })();

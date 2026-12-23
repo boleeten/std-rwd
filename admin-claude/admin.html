@@ -39,7 +39,7 @@
 			<button type="button" class="adm-icbtn" id="admSearchDel" aria-label="검색어 지우기" hidden><svg class="adm-ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
 		</div>
 		<div class="adm-hd__util">
-			<span class="adm-hd__badge">UI 데모 · 저장되지 않음</span>
+			<span class="adm-hd__badge">UI 데모 · 사이트 설정만 저장</span>
 			<a class="adm-hd__view" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
 			<a class="adm-hd__view adm-hd__view--ln" href="../index.html">목록보기</a>
 		</div>
@@ -97,24 +97,24 @@
 			</div>
 		</section>
 
-		<!-- 사이트 설정 (임시 화면) -->
+		<!-- 사이트 설정 : 고르면 메인·장바구니에 바로 적용 -->
 		<section class="adm-view" data-view="site" hidden>
 			<div class="adm-view__hd">
 				<h2>사이트 설정</h2>
-				<p>지금은 메인의 "AI로 수정하기 &gt; 사이트 설정"에 있는 항목입니다. 관리자로 옮기면 모든 방문자에게 같은 설정이 보입니다.</p>
+				<p>고르면 바로 저장되고 패션 메인, 종합몰 메인, 장바구니에 모두 적용됩니다. 지금은 이 브라우저에서만 보입니다.</p>
 			</div>
 			<div class="adm-box adm-set">
 				<div class="adm-set__row">
 					<strong>모서리</strong>
 					<div class="adm-seg" role="radiogroup" aria-label="모서리">
-						<label><input type="radio" name="setRound" value="rect" checked><span>사각</span></label>
+						<label><input type="radio" name="setRound" value="rect"><span>사각</span></label>
 						<label><input type="radio" name="setRound" value="round"><span>라운드</span></label>
 					</div>
 				</div>
 				<div class="adm-set__row">
 					<strong>상품 썸네일 비율</strong>
 					<div class="adm-seg" role="radiogroup" aria-label="상품 썸네일 비율">
-						<label><input type="radio" name="setRatio" value="1" checked><span>1:1</span></label>
+						<label><input type="radio" name="setRatio" value="1"><span>1:1</span></label>
 						<label><input type="radio" name="setRatio" value="34"><span>3:4</span></label>
 					</div>
 				</div>
@@ -201,8 +201,8 @@
 
 <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
 
-<script src="../common-claude/js/pv_point.js?v=20261221d"></script>
+<script src="../common-claude/js/pv_point.js?v=20261223a"></script>
 <script src="../common-claude/js/pv_links.js?v=20261222c"></script>
-<script src="js/admin.js?v=20261223c"></script>
+<script src="js/admin.js?v=20261223d"></script>
 </body>
 </html>

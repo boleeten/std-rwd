@@ -22,6 +22,8 @@
 		main2: { html: 'main2_rwd.html', css: 'main2_rwd_new.css' }
 	};
 	var PAGE = Object.keys(PAGES).filter(function (k) { return location.pathname.split('/').pop() === PAGES[k].html; })[0];
+	var HIDDEN = true;      // 수정 도구 숨김 (2026-12-23 디자이너 요청). 다시 쓰려면 false
+	if (HIDDEN) return;
 	if (!PAGE) return;      // 모르는 페이지에서는 도구를 띄우지 않는다 (다른 페이지 파일에 저장되지 않게)
 	var SCOPE = '#contents';
 	var CORNER = '#contents .area_lv1';

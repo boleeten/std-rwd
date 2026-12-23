@@ -488,24 +488,40 @@
 	});
 
 	/* ----------------------------------------------------------------------
-	   3. 사이트 설정 (임시) : 화면에서만 바뀐다. 메인의 실제 설정은 건드리지 않는다
+	   3. 사이트 설정 : 고르는 즉시 이 브라우저에 저장되고 메인·장바구니에 적용된다 (common-claude/js/pv_point.js).
+	      모든 방문자에게 같은 설정을 보이려면 서버 저장이 필요하다 (admin-plan.md 의 site.json)
 	   ---------------------------------------------------------------------- */
-	var COLORS = (window.pvPoint && window.pvPoint.list) || [];
-	var curColor = (function () { try { return localStorage.getItem('std-point') || 'p-color_0'; } catch (e) { return 'p-color_0'; } })();
-	function renderChips() {
-		$('#colorChips').innerHTML = COLORS.map(function (c) {
-			return '<button type="button" style="background:' + c.color + '" data-color="' + c.id + '" aria-pressed="' + (c.id === curColor) + '" aria-label="' + c.name + ' ' + c.color + '"></button>';
+	(function () {
+		var PT = window.pvPoint, ST = window.pvSetting;
+		if (!PT || !ST) return;
+		function radio(name, v, on, off) { // 고른 적 없으면 아무것도 선택하지 않는다 (화면마다 시안 기본값이 다름)
+			$$('[name="' + name + '"]').forEach(function (r) { r.checked = v !== undefined && r.value === (v ? on : off); });
+		}
+		function draw() {
+			var id = null;
+			try { id = localStorage.getItem('std-point'); } catch (e) {}
+			var c = PT.list.filter(function (x) { return x.id === id; })[0] || PT.list[0];
+			radio('setRound', ST.get('std-round'), 'round', 'rect');
+			radio('setRatio', ST.get('std-rectangle'), '34', '1');
+			$('#setDim').checked = ST.get('std-dim') !== false; // 모든 화면의 기본값이 켬
+			$$('#colorChips [data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === c.id)); });
+			$('#colorName').textContent = '선택: ' + c.name + ' (' + c.color + ')';
+		}
+		function done(name) { draw(); toast(name + ' 설정을 메인과 장바구니에 적용했습니다'); }
+		$('#colorChips').innerHTML = PT.list.map(function (c) {
+			return '<button type="button" style="background:' + c.color + '" data-color="' + c.id + '" aria-label="' + c.name + ' ' + c.color + '"></button>';
 		}).join('');
-		var c = COLORS.filter(function (x) { return x.id === curColor; })[0];
-		$('#colorName').textContent = c ? '선택: ' + c.name + ' (' + c.color + ')' : '';
-	}
-	renderChips();
-	$('#colorChips').addEventListener('click', function (e) {
-		var b = e.target.closest('[data-color]');
-		if (!b) return;
-		curColor = b.getAttribute('data-color'); renderChips();
-		$('[data-color="' + curColor + '"]').focus();
-	});
+		$('#colorChips').addEventListener('click', function (e) {
+			var b = e.target.closest('[data-color]');
+			if (!b) return;
+			PT.set(b.getAttribute('data-color')); done('브랜드 컬러');
+		});
+		$$('[name="setRound"]').forEach(function (r) { r.addEventListener('change', function () { ST.set('std-round', r.value === 'round'); done('모서리'); }); });
+		$$('[name="setRatio"]').forEach(function (r) { r.addEventListener('change', function () { ST.set('std-rectangle', r.value === '34'); done('상품 썸네일 비율'); }); });
+		$('#setDim').addEventListener('change', function () { ST.set('std-dim', this.checked); done('썸네일 회색 막'); });
+		PT.onChange(draw); ST.onChange(draw); // 다른 탭에서 바뀌면 따라 바뀐다
+		draw();
+	})();
 
 	/* ----------------------------------------------------------------------
 	   4. 페이지·링크 (임시) : pv_links.js 내용 그대로
