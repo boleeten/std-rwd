@@ -510,10 +510,10 @@
 		function boxes($tree, o) {
 			// tree : 보이는 순서대로 한 줄씩 { name, d(단계 0~2), page, show, open }. 바로 뒤에 이어지는 더 깊은 줄이 하위다
 			var tree = [], cur = null; // cur : 마지막에 고치거나 옮긴 줄. 이름이 겹치면 이 줄에 안내한다
-			function dups() { // 상위와 상관없이 같은 단계 전체에서 이름이 겹치는 줄 { 줄 번호: 먼저 있던 줄 번호 } (앞뒤 빈칸, 영문 대소문자는 구분하지 않음)
+			function dups() { // 상위가 같은 줄끼리 이름이 겹치는 줄 { 줄 번호: 먼저 있던 줄 번호 } (앞뒤 빈칸, 영문 대소문자는 구분하지 않음)
 				var seen = {}, list = {};
 				tree.forEach(function (n, i) {
-					var t = n.name.replace(/\s+/g, ' ').trim().toLowerCase(), k = n.d + '/' + t;
+					var t = n.name.replace(/\s+/g, ' ').trim().toLowerCase(), k = parent(i) + '/' + t;
 					if (t) (seen[k] = seen[k] || []).push(i);
 				});
 				Object.keys(seen).forEach(function (k) {

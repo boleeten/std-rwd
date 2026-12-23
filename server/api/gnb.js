@@ -21,7 +21,7 @@ function list(v, max, what) {
   if (v.length > max) throw new Bad(`${what}는 ${max}개까지 넣을 수 있습니다.`);
   return v;
 }
-// 상위와 상관없이 같은 단계에서 이름이 겹치면 받지 않는다 (관리자 화면의 dups 와 같은 기준)
+// 상위가 같은 이름끼리 겹치면 받지 않는다. 여성 > 의류, 남성 > 의류는 된다 (관리자 화면의 dups 와 같은 기준)
 function unique(arr, what) {
   if (new Set(arr.map((m) => m.name.toLowerCase())).size !== arr.length) throw new Bad(`중복된 ${what} 이름이 있습니다. 다른 이름을 입력해 주세요.`);
   return arr;
@@ -41,17 +41,14 @@ function menu(m, what) {
 }
 function read(body) {
   if (!body || typeof body !== "object") throw new Bad("보낸 내용을 읽을 수 없습니다.");
-  const cate = list(body.cate, LIMIT.cate, "대카테고리").map((m) => ({
-      ...menu(m, "대카테고리"),
-      sub: list(m.sub, LIMIT.sub, "중카테고리").map((s) => ({
-        ...link(s, LIMIT.name, "중카테고리"),
-        items: list(s.items, LIMIT.item, "소카테고리").map((t) => link(typeof t === "string" ? { name: t } : t, LIMIT.name, "소카테고리")),
-      })),
-    }));
-  const sub = cate.flatMap((m) => m.sub);
-  unique(cate, "대카테고리"); unique(sub, "중카테고리"); unique(sub.flatMap((s) => s.items), "소카테고리");
   return {
-    cate,
+    cate: unique(list(body.cate, LIMIT.cate, "대카테고리").map((m) => ({
+      ...menu(m, "대카테고리"),
+      sub: unique(list(m.sub, LIMIT.sub, "중카테고리").map((s) => ({
+        ...link(s, LIMIT.name, "중카테고리"),
+        items: unique(list(s.items, LIMIT.item, "소카테고리").map((t) => link(typeof t === "string" ? { name: t } : t, LIMIT.name, "소카테고리")), "소카테고리"),
+      })), "중카테고리"),
+    })), "대카테고리"),
     shop: unique(list(body.shop, LIMIT.shop, "쇼핑 메뉴").map((m) => menu(m, "쇼핑 메뉴")), "쇼핑 메뉴"),
   };
 }
