@@ -169,7 +169,6 @@ $(function () {
 		var empty = !d.items.length;
 		$wrap.toggleClass('is-empty', empty).toggleClass('is-guest', !d.login).toggleClass('is-promo', !!d.promoBox && !empty);
 		$('.payBx .total .prc').toggleClass('sp-tx', empty);
-		if (empty) $('.payBx-float').attr('aria-hidden', true);
 
 		var ok = d.items.filter(function (i) { return i.state === 'on'; }), n = ok.filter(on).length;
 		$('#cart_all').prop({ checked: ok.length > 0 && n === ok.length, disabled: !ok.length });

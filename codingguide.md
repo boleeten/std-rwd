@@ -172,6 +172,7 @@
 | `mnAccor` (`-btn` `-cont`, 열림 `li.on`), `tp-cols` | 종합몰 메인 | 번호 목록을 누르면 상품이 바뀌는 코너. PC는 왼쪽 목록 + 오른쪽 상품, 태블릿·모바일은 펼침 목록 | ❓ 미반영 |
 | `tp-fill`, `n4` `n5` `n6`, `tp-icon`, `btn-side`, `btn-all` | 종합몰 메인 | 칸을 꽉 채우는 상품 줄, 한 줄 개수, 그림 바로가기, 양옆 화살표, 전체보기 버튼 | ❓ 미반영 |
 | `gdsTime`, `gdsTitle-promo`, `visual-plan` | 종합몰 메인 | 상품별 남은 시간 / 상품명 위 행사 문구 / 배너 아래 상품 묶음 | ❓ 미반영 |
+| 카드형 디자인 (`cart_rwd_card.css`), `payBx-float` (`__inner` `__txt` `__btns`) | 장바구니 | 회색 바탕 `#F1F1F5` + 흰 카드(라운드 12, `std-round` 20), 옵션 회색 박스, 합계 박스는 브랜드 컬러 8%, 모든 화면 폭에 하단 고정 결제바 (네이버 주문/결제 컨셉, 2026-12-23) | ❓ 미반영 (`cart-claude/css/cart_rwd_card.css`) |
 | `cart-empty` (`__tit` `__txt` `__btns`), `cart-bnr` | 장바구니 | 빈 장바구니 안내 / 띠배너 | ❓ 미반영 (`cart-claude/css/cart_rwd_new.css`) |
 | `promoBx` (`-tit` `-form` `-btn` `-done`, 적용되면 `is-done`) | 장바구니 | 프로모션 코드 입력 | ❓ 미반영 |
 | `cart-item soldout`, `pay-opt soldout`, `pay-opt__state` | 장바구니 | 품절·일시품절 | ❓ 미반영 |

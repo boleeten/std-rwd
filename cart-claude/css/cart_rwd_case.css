@@ -3,10 +3,10 @@
    [미리보기 전용] 실서버에 올리지 마세요.
    장바구니 케이스 확인 패널 (디자인 요소가 아님)
    ========================================================================== */
-.pvc{position:fixed;z-index:900;left:20px;bottom:20px;font-size:13px;line-height:18px;letter-spacing:-0.025em;color:#181a1d}
+.pvc{position:fixed;z-index:900;left:20px;bottom:106px;font-size:13px;line-height:18px;letter-spacing:-0.025em;color:#181a1d}
 .pvc button{white-space:nowrap}
 .pvc-open{height:40px;padding:0 16px;border-radius:20px;background:#181a1d;color:#fff;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-.pvc-box{display:flex;flex-direction:column;width:320px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 40px));border-radius:16px;background:#eaedfe;box-shadow:0 8px 32px rgba(0,0,0,.24);overflow:hidden}
+.pvc-box{display:flex;flex-direction:column;width:320px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 126px));border-radius:16px;background:#eaedfe;box-shadow:0 8px 32px rgba(0,0,0,.24);overflow:hidden}
 .pvc-hd{display:flex;flex:none;align-items:center;gap:8px;padding:8px 8px 4px 20px;font-size:14px}
 .pvc-hd span{font-size:12px;color:#54565b}
 .pvc-close{width:32px;height:32px;margin-left:auto;font-size:20px;line-height:1}
@@ -37,10 +37,8 @@
 /* 방금 추가하거나 바꾼 곳 : 분홍색 5% 막이 3초 뒤 사라짐 */
 .pv-flash{position:relative}
 .pv-flash:before{content:"";position:absolute;z-index:5;inset:0;border-radius:inherit;background:rgba(255,20,147,.05);pointer-events:none;animation:pvFlash 3s linear both;animation-delay:var(--pv-flash,0ms)}
-.cart-group > .pv-flash:before{inset:0 -12px 12px}/* 상품은 아래 구분선을 빼고, 좌우로 조금 넓게 */
 @keyframes pvFlash{0%,80%{opacity:1}100%{opacity:0}}
 @media (max-width:1023px){
-	.pvc{left:12px;bottom:136px}/* 하단 고정 결제바 위 */
+	.pvc{left:12px;bottom:92px}/* 하단 고정 결제바 위 */
 	.pvc-box{max-height:calc(100vh - 160px)}
-	.cart-group > .pv-flash:before{inset:0 0 6px}
 }
