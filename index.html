@@ -169,7 +169,8 @@
 				desc.appendChild(document.createTextNode(p.desc || ''));
 				if (p.desc) desc.title = p.desc;
 				var btns = el('div', 'idx-row__btns'), view = el('a', null, '화면 보기'), code = el('a', null, '코드 보기');
-				view.href = p.path; code.href = L.repo + p.path; code.target = '_blank'; code.rel = 'noopener';
+				view.href = p.path; code.href = L.repo + p.path;
+				[name, view, code].forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });/* 모두 새 창으로 */
 				btns.appendChild(view); btns.appendChild(code);
 				[name, desc, el('span', 'idx-row__path', p.path), btns].forEach(function (x) { li.appendChild(x); });
 				ul.appendChild(li);
