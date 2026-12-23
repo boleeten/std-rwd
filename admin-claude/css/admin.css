@@ -119,7 +119,7 @@ em{font-style:normal}
 .adm-handle{display:flex;align-items:center;justify-content:center;width:20px;height:33px;cursor:grab;touch-action:none}
 @media (hover:hover){
 	.adm-handle{opacity:0}
-	tr:hover .adm-handle,li:hover > .adm-handle,.adm-gnb__row:hover .adm-handle,.adm-tree__row:hover .adm-handle,.is-drag .adm-handle{opacity:1}
+	tr:hover .adm-handle,li:hover > .adm-handle,.adm-tree__row:hover .adm-handle,.is-drag .adm-handle{opacity:1}
 }
 .is-search .adm-handle{visibility:hidden}
 
@@ -128,19 +128,9 @@ em{font-style:normal}
 .adm-box__tit{padding:12px 20px;border-bottom:1px solid #ECEDF2;font-size:14px;font-weight:600}
 .adm-box__tit span{font-weight:400;font-size:13px;color:#74767C}
 
-/* GNB 메뉴 : 입력칸은 마우스를 올리거나 누를 때만 테두리가 보인다 */
-.adm-gnb li{position:relative;border-bottom:1px solid #ECEDF2;background:#fff}
-.adm-gnb__row{display:grid;grid-template-columns:20px 220px 1fr 200px auto 32px;align-items:center;gap:12px;height:48px;padding:0 20px 0 8px}
-.adm-gnb li:hover{z-index:1;box-shadow:inset 1px 0 0 #DADCE0,inset -1px 0 0 #DADCE0,0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
-.adm-gnb li.is-drag{z-index:2;box-shadow:0 2px 6px 2px rgba(60,64,67,.25)}
-.adm-gnb li.is-off{background:#F2F6FC}
-.adm-gnb .apop-inp,.adm-gnb .apop-sel{width:100%;height:36px;border-color:transparent;background-color:transparent}
-.adm-gnb .apop-inp{font-weight:600}
-.adm-gnb li.is-off .apop-inp{font-weight:400}
-.adm-gnb li:hover .apop-inp,.adm-gnb li:hover .apop-sel{border-color:#DEDEE5;background-color:#fff}
-.adm-gnb .apop-inp:focus,.adm-gnb .apop-sel:focus{border-color:#181A1D;background-color:#fff}
+/* GNB 메뉴 */
 .adm-gnb__add{margin:12px 20px 0}
-/* 카테고리 트리 : 한 단계에 28px 들여쓴다 (admin.js 의 STEP 과 같은 값) */
+/* 박스 목록 (카테고리, 쇼핑 메뉴) : 한 단계에 28px 들여쓴다 (admin.js 의 STEP 과 같은 값) */
 .adm-box__tit .adm-chipbtn{float:right;margin:-3px 0}
 .adm-tree{position:relative;margin:12px 20px 0;padding:8px;border-radius:8px;background:#F8F8FA}
 .adm-tree__li{position:relative}
@@ -276,7 +266,7 @@ em{font-style:normal}
 .apop-del,.apop-card__x{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%}
 .apop-del::before,.apop-card__x::before{content:"";width:20px;height:20px;background:url(../img/ico-trash.svg) 50% 50%/20px no-repeat}
 .apop-del:hover,.apop-card__x:hover{background:rgba(24,26,29,.08)}
-.apop-card:hover .apop-del::before,.apop-card:hover .apop-card__x::before,.adm-gnb li:hover .apop-del::before{filter:brightness(.5)}
+.apop-card:hover .apop-del::before,.apop-card:hover .apop-card__x::before{filter:brightness(.5)}
 @media (hover:hover){
 	.apop-card__drag{opacity:0}
 	.apop-card:hover .apop-card__drag,.apop-card.is-drag .apop-card__drag{opacity:1}
