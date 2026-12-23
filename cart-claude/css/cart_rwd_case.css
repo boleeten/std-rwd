@@ -17,7 +17,7 @@
 .pvc-cont::-webkit-scrollbar{display:none}
 .pvc-grp{flex:none;padding:12px;border-radius:12px;background:#fff}
 .pvc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pvc-row + .pvc-row{margin-top:8px}
+.pvc-row + .pvc-row,.pvc-btns + .pvc-row{margin-top:8px}
 .pvc-seg{display:flex;border:1px solid #dedee4;border-radius:6px;overflow:hidden}
 .pvc-seg button{height:30px;padding:0 10px}
 .pvc-seg button[aria-pressed="true"]{background:#181a1d;color:#fff}
@@ -26,14 +26,12 @@
 .pvc-add button,.pvc-btns button{height:30px;padding:0 10px;border:1px solid #dedee4;border-radius:15px;background:#fff}
 .pvc-add button:before{content:"+ "}
 .pvc-btns button{border-radius:6px;background:#f1f1f5;border-color:#f1f1f5;font-weight:600}
-/* 담긴 상품 : 상품 케이스 하나에 박스 하나 */
-.pvc-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.pvc-list li{padding:10px 12px 12px;border:1px solid #d9e0fd;border-radius:8px;background:#f6f8ff}
-.pvc-list .none{color:#74767c;text-align:center}
-.pvc-list p{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pvc-list div{display:flex;align-items:center;gap:8px;margin-top:8px}
-.pvc-list label{display:flex;align-items:center;gap:3px;white-space:nowrap}
-.pvc-list select{height:28px;padding:0 4px;border:1px solid #dedee4;border-radius:6px;background:#fff;font:inherit;color:inherit}
+/* 담긴 상품 모든 상태보기 : 한 상품에 함께 나오는 정보 이름 + 담아서 보는 버튼 */
+.pvc-full{margin-top:8px;padding:10px 12px 12px;border:1px solid #d9e0fd;border-radius:8px;background:#f6f8ff}
+.pvc-full p{font-size:12px;color:#54565b}
+.pvc-full ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:6px}
+.pvc-full li:before{content:"· "}
+.pvc-full button{width:100%;height:32px;margin-top:10px;border-radius:6px;background:#181a1d;color:#fff;font-weight:600}
 /* 방금 추가하거나 바꾼 곳 : 분홍색 5% 막이 3초 뒤 사라짐 */
 .pv-flash{position:relative}
 .pv-flash:before{content:"";position:absolute;z-index:5;inset:0;border-radius:inherit;background:rgba(255,20,147,.05);pointer-events:none;animation:pvFlash 3s linear both;animation-delay:var(--pv-flash,0ms)}

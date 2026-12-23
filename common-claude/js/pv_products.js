@@ -60,24 +60,21 @@
 		{ id: 'out', label: '품절', type: 'option', sale: 'normal', state: 'out', stock: 0,
 		  brand: '스탠다드룩', name: '클래식 워싱 데님 재킷', img: 'main-claude/img/gds_cart_4.png', price: 119000, day: '2023.06.14', ship: { type: 'free' },
 		  opts: [{ name: '색상', first: true, vals: [{ v: '블루' }, { v: '블랙' }] }, { name: '사이즈', vals: SIZE }], pick: ['블루', 'XL'] },
-		{ id: 'low', label: '5개 미만', type: 'option', sale: 'normal', state: 'on', stock: 2,
-		  brand: '스탠다드슈즈', name: '소프트 레더 모카신 로퍼', img: 'main-claude/img/gds_md_5.png', price: 89000, day: '2023.06.14', ship: { type: 'unit', per: 2, fee: 3000 },
-		  opts: [{ name: '색상', first: true, vals: [{ v: '브라운' }, { v: '블랙' }] }, { name: '사이즈', vals: [{ v: '250' }, { v: '260' }, { v: '270', out: true }] }], pick: ['브라운', '260'] },
-		{ id: 'extra', label: '각인·사은품·포장지', type: 'option', sale: 'normal', state: 'on', stock: 3,
+		// 선택적으로 노출되는 정보를 모두 가진 상품 (cat:'full') : 케이스 확인의 "담긴 상품 모든 상태보기". 재고 3개라 남은수량·가능수량이 나오고, 프로모션은 예시 코드를 적용해 보여 준다
+		{ id: 'full', cat: 'full', label: '모든 상태', type: 'option', sale: 'normal', state: 'on', stock: 3,
 		  brand: '스탠다드주얼리', name: '블루 스톤 드롭 원터치 귀걸이', img: 'main-claude/img/gds_style_3.png', price: 50000, day: '2023.06.14', ship: { type: 'cond', over: 100000, fee: 3000 },
 		  opts: [{ name: '소재', first: true, vals: [{ v: '실버' }, { v: '골드' }] }, { name: '색상', vals: [{ v: '블루' }, { v: '그린' }] }], pick: ['실버', '블루'],
 		  engrave: 'HAPPY DAY (명조체)', gift: '주얼리 파우치-네이비', wrap: '선물 포장지-아이보리', msg: '주문 제작 상품으로 출고까지 3일이 걸립니다.', nm: '3개 구매시 1개 무료' },
-		{ id: 'optGift', label: '옵션 + 사은품', type: 'option', sale: 'normal', state: 'on', stock: 99,
+		// 상품 담기 버튼에는 없는 상품 (cat:'hide') : 옵션 변경 팝업 바로 열기(optGift, optWrap)와 처음 담겨 있는 상품(gift)으로만 쓴다
+		{ id: 'optGift', cat: 'hide', label: '옵션 + 사은품', type: 'option', sale: 'normal', state: 'on', stock: 99,
 		  brand: '밤빛마켓', name: '여성 겨울이너 도톰한 피치기모티셔츠', img: 'cart-claude/img/gds-2.png', price: 16900, day: '2023.06.14', ship: { type: 'free' },
 		  opts: [{ name: '색상', first: true, vals: [{ v: '브라운' }, { v: '화이트' }, { v: '블랙' }] }], pick: ['브라운'],
 		  gift: '코튼 에코백-아이보리', gifts: [{ name: '코튼 에코백', opt: '아이보리' }, { name: '니트 세탁망과 섬유 향수, 보풀 제거기가 들어 있는 겨울 의류 관리 세트', opt: '라벤더' }, { name: '코튼 에코백', opt: '블랙', out: true }] },
-		{ id: 'optWrap', label: '옵션 + 포장지', type: 'option', sale: 'normal', state: 'on', stock: 99,
+		{ id: 'optWrap', cat: 'hide', label: '옵션 + 포장지', type: 'option', sale: 'normal', state: 'on', stock: 99,
 		  brand: '밤빛마켓', name: '여성 겨울이너 도톰한 피치기모티셔츠', img: 'cart-claude/img/gds-2.png', price: 16900, day: '2023.06.14', ship: { type: 'free' },
 		  opts: [{ name: '색상', first: true, vals: [{ v: '브라운' }, { v: '화이트' }, { v: '블랙' }] }], pick: ['브라운'],
 		  wrap: '선물 포장지-아이보리' },
-		{ id: 'nm', label: 'N+M 행사', type: 'single', sale: 'normal', state: 'on', stock: 99,
-		  brand: '스탠다드룩', name: '클래식 체크 울 머플러', img: 'main-claude/img/gds_cart_6.png', price: 39000, day: '2023.06.14', ship: { type: 'free' }, nm: '3개 구매시 1개 무료' },
-		{ id: 'gift', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
+		{ id: 'gift', cat: 'hide', label: '단일 + 사은품 + 예약', type: 'single', sale: 'reserve', state: 'on', stock: 99,
 		  brand: '멀로', name: '멀로 강아지 패딩 겨울옷 일체형 발열 소형견 중형견 대형견 아인 푸퍼 4 라임 스톤 S', img: 'cart-claude/img/gds-3.png', price: 165000, day: '2023.06.14', ship: { type: 'free' },
 		  gift: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공', gifts: [{ name: '구매고객 강아지 덴탈껌/고양이 장난감 리필 제공' }] },
 		// 가격 표기 케이스 (cat:'price') : 가격 앞에 붙는 글자만 다르다. price 는 이미 할인된 금액으로 본다 (계산은 정책을 받은 뒤)
@@ -172,7 +169,7 @@
 		},
 		change: function (fn) { fn(data); save(); },
 		reset: function () { data = sample(); save(); },
-		all: function () { data.items = PRODUCTS.map(function (p) { return entry(p); }); save(); },
+		all: function () { data.items = PRODUCTS.filter(function (p) { return p.cat !== 'hide'; }).map(function (p) { return entry(p); }); save(); },
 		onChange: function (fn) { listeners.push(fn); }
 	};
 	// 다른 탭(메인, 상품상세)에서 담으면 이 탭도 따라 바뀐다

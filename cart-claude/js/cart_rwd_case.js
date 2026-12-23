@@ -311,49 +311,35 @@ $(function () {
 	/* ==========================================================================
 	   케이스 확인 패널
 	   ========================================================================== */
+	var FULL = ['각인', '사은품', '포장지', '배송안내', '남은수량', 'N+M 프로모션', '가능수량', '프로모션'];
 	var $panel = $('<div class="pvc">' +
 		'<button type="button" class="pvc-open" aria-expanded="false" aria-controls="pvc_box">케이스 확인</button>' +
 		'<div class="pvc-box" id="pvc_box" role="region" aria-label="장바구니 케이스 확인 (미리보기 전용)" hidden>' +
 			'<div class="pvc-hd"><b>케이스 확인</b><span>미리보기 전용</span><button type="button" class="pvc-close" aria-label="닫기">×</button></div>' +
 			'<div class="pvc-cont">' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div>' +
+				'<div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>상품 담기</b></div><div class="pvc-add" data-cat=""></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>가격 표기</b></div><div class="pvc-add" data-cat="price"><button type="button" data-add="single">할인 없음</button><button type="button" data-add="set">세트가</button></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>배송비</b></div><div class="pvc-add" data-cat="ship"></div></section>' +
 				'<section class="pvc-grp"><div class="pvc-tit"><b>옵션 변경 팝업 바로 열기</b></div><div class="pvc-btns"><button type="button" data-optlyr="option">옵션</button><button type="button" data-optlyr="set">세트상품</button><button type="button" data-optlyr="optGift">사은품</button><button type="button" data-optlyr="optWrap">포장지</button></div></section>' +
-				'<section class="pvc-grp"><div class="pvc-tit"><b>장바구니 전체</b></div><div class="pvc-btns"><button type="button" data-act="all">모든 케이스 담기</button><button type="button" data-act="empty">비우기</button><button type="button" data-act="reset">처음으로</button></div></section>' +
-				'<section class="pvc-grp"><div class="pvc-row"><b>로그인</b><span class="pvc-seg"><button type="button" data-login="0">로그인 전</button><button type="button" data-login="1">로그인 후</button></span></div>' +
-				'<div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
+				'<section class="pvc-grp"><div class="pvc-row"><b>프로모션 코드</b><span class="pvc-seg"><button type="button" data-promo="0">없음</button><button type="button" data-promo="1">사용</button></span></div>' +
 				'<div class="pvc-row"><b>받은 쿠폰</b><span class="pvc-seg"><button type="button" data-cpn-all="0">없음</button><button type="button" data-cpn-all="1">적용</button></span></div>' +
 				'<p class="pvc-tip pvc-tip--cpn">20% 쿠폰 : 상품금액 2만원 이상, 최대 20,000원. 상품의 쿠폰받기로도 하나씩 적용됩니다. 품절·일시품절은 살 수 없어 할인 0원으로 나옵니다.</p>' +
 				'<p class="pvc-tip pvc-tip--promo">예시 코드 : <b>FLASH15</b> (다른 값은 실패 알림)</p></section>' +
-				'<section class="pvc-grp"><div class="pvc-tit"><b>담긴 상품 상태 바꾸기</b></div><ul class="pvc-list"></ul></section>' +
+				'<section class="pvc-grp"><div class="pvc-tit"><b>담긴 상품 모든 상태보기</b></div><div class="pvc-full"><p>선택적으로 노출되는 정보</p><ul>' + FULL.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button type="button" data-full>한 상품에 모두 보기</button></div></section>' +
 			'</div></div></div>').appendTo('body');
 	P.list.forEach(function (p) { $('<button type="button">').text(p.label).attr('data-add', p.id).appendTo($panel.find('.pvc-add[data-cat="' + (p.cat || '') + '"]')); });
-	var MORE = { engrave: ['각인', '각인메세지와 폰트를 이렇게 적어서 기록됩니다.'], gift: ['사은품'], wrap: ['포장지'] };
 
 	function drawPanel() {
 		if (!$panel || $panel.find('.pvc-box').prop('hidden')) return;
-		var d = C.data(), fid = $(document.activeElement).attr('data-fid');
+		var d = C.data();
 		$panel.find('[data-login]').each(function () { $(this).attr('aria-pressed', (this.dataset.login === '1') === !!d.login); });
 		$panel.find('[data-promo]').each(function () { $(this).attr('aria-pressed', (this.dataset.promo === '1') === !!d.promoBox); });
 		var cpnOn = !!d.cpnAll || !$.isEmptyObject(d.cpn || {});
 		$panel.find('[data-cpn-all]').each(function () { $(this).attr('aria-pressed', (this.dataset.cpnAll === '1') === cpnOn); });
 		$panel.find('.pvc-tip--cpn').prop('hidden', !cpnOn);
 		$panel.find('.pvc-tip--promo').prop('hidden', !d.promoBox);
-		var $ul = $panel.find('.pvc-list').empty();
-		if (!d.items.length) $ul.append('<li class="none">담긴 상품이 없습니다.</li>');
-		d.items.forEach(function (it) {
-			var p = P.find(it.pid), v = it.state !== 'on' ? it.state : it.stock < P.low ? 'low' : 'on';
-			var $li = $('<li>').attr('data-k', it.k).append($('<p>').text(p.type === 'single' ? p.label : p.label + ' · ' + optText(p, it)));
-			var $s = $('<select>').attr({ 'data-fid': it.k + 's', 'aria-label': p.label + ' 재고 상태' });
-			[['on', '판매중'], ['low', '3개 남음'], ['temp', '일시품절'], ['out', '품절']].forEach(function (o) { $('<option>').val(o[0]).text(o[1]).appendTo($s); });
-			var $c = $('<div>').append($s.val(v));
-			$.each(MORE, function (m, t) {
-				$('<label>').append($('<input type="checkbox">').attr({ 'data-more': m, 'data-fid': it.k + m }).prop('checked', !!it[m]), t[0]).appendTo($c);
-			});
-			$ul.append($li.append($c));
-		});
-		if (fid) $panel.find('[data-fid="' + fid + '"]').trigger('focus');
 	}
 	function toggle(open) {
 		$panel.find('.pvc-box').prop('hidden', !open);
@@ -431,20 +417,10 @@ $(function () {
 			var a = this.dataset.act;
 			if (a === 'all') C.all(); else if (a === 'reset') C.reset(); else C.change(function (d) { d.items = []; });
 		})
-		.on('change', 'select', function () {
-			var it = C.item($(this).closest('li').attr('data-k')), v = this.value;
-			C.change(function () {
-				it.state = v === 'low' ? 'on' : v;
-				it.on = it.state === 'on';
-				it.stock = v === 'low' ? 3 : v === 'on' ? 99 : 0;
-				if (it.on) it.qty = Math.min(it.qty, it.stock);
-			});
-			flash(it.pid);
-		})
-		.on('change', '[data-more]', function () {
-			var it = C.item($(this).closest('li').attr('data-k')), m = this.dataset.more, v = this.checked;
-			C.change(function () { var p = P.find(it.pid); it[m] = v ? p[m] || MORE[m][1] || p.picks[m][0].v : ''; });
-			flash(it.pid);
+		.on('click', '[data-full]', function () { // 늘 같은 모습 : 있던 것은 빼고 새로 담는다. 프로모션은 예시 코드를 적용해야 보인다
+			C.change(function (d) { d.items = d.items.filter(function (i) { return i.pid !== 'full'; }); d.promoBox = true; d.promo = Object.keys(P.promos)[0]; });
+			C.add('full');
+			flash('full');
 		});
 
 	C.onChange(draw);
