@@ -28,8 +28,6 @@
 		          desc: '패션 메인과 다른 디자인의 메인. 같은 스타일가이드 사용. PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 12개, 전체 카테고리·검색·최근 본 상품 레이어 포함.' },
 		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
-		cart2:  { name: '장바구니 (주문서 컨셉)', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart2_rwd.html',
-		          desc: '기능과 케이스는 장바구니와 같고 모양만 다른 디자인. 네이버 주문/결제 화면 컨셉. 회색 바탕 + 흰 카드, 모든 화면 폭에 하단 고정 결제바.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
 		login:  { name: '로그인', group: '', tag: 'rwd', path: '', desc: '' },
 		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' },
