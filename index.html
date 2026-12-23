@@ -22,7 +22,7 @@
 	.idx{display:grid;grid-template-columns:256px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr);height:100vh}
 	/* 머리 : 제목 | 검색 | 저장소 */
 	.idx-hd{grid-column:1/3;display:flex;align-items:center;gap:24px;padding:0 16px 0 0}
-	.idx-hd h1{flex:none;width:232px;padding-left:26px;font-size:18px;font-weight:700;white-space:nowrap}
+	.idx-hd h1{flex:none;width:232px;padding-left:24px;font-size:18px;font-weight:700;white-space:nowrap}
 	.idx-hd h1 span{font-weight:400;color:#54565b}
 	.idx-search{flex:1;max-width:720px;display:flex;align-items:center;gap:12px;height:48px;padding:0 4px 0 16px;border-radius:24px;background:#e9eef6;color:#54565b}
 	.idx-search:focus-within{background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 2px 6px 1px rgba(60,64,67,.12)}
@@ -33,11 +33,13 @@
 	.idx-repo{flex:none;display:flex;align-items:center;height:40px;margin-left:auto;padding:0 20px;border-radius:20px;background:#d3e3fd;font-weight:600}
 	.idx-repo:hover{background:#c2dbff}
 
-	/* 왼쪽 메뉴 */
-	.idx-nav{display:flex;flex-direction:column;padding:8px 16px 16px 0;overflow-y:auto}
-	.idx-nav button{display:flex;align-items:center;gap:16px;width:100%;height:32px;padding:0 12px 0 26px;border-radius:0 16px 16px 0;text-align:left;white-space:nowrap;color:#37393c}
+	/* 왼쪽 메뉴 : 관리자 화면과 같은 값 (높이 44, 간격 4, 글자 16, 라운드 12) */
+	.idx-nav{display:flex;flex-direction:column;padding:8px 12px 16px;overflow-y:auto}
+	.idx-nav li + li{margin-top:4px}
+	.idx-nav button{display:flex;align-items:center;gap:16px;width:100%;height:44px;padding:0 14px 0 12px;border-radius:12px;font-size:16px;text-align:left;white-space:nowrap;color:#37393c}
+	.idx-nav .ic{width:24px;height:24px}
 	.idx-nav button span{flex:1}
-	.idx-nav button b{font-size:12px;font-weight:400}
+	.idx-nav button b{font-size:14px;font-weight:400}
 	.idx-nav button:hover{background:#e9eef6}
 	.idx-nav button[aria-current]{background:#d3e3fd;color:#001d35;font-weight:600}
 	.idx-nav button[aria-current] b{font-weight:600}
@@ -85,7 +87,9 @@
 		.idx-nav::-webkit-scrollbar{display:none}
 		.idx-nav .ic{display:none}
 		.idx-nav ul{display:flex;gap:8px}
-		.idx-nav button{gap:6px;width:auto;height:34px;padding:0 14px;border:1px solid #cdd0d3;border-radius:17px;background:#fff}
+		.idx-nav button{gap:6px;width:auto;height:34px;padding:0 14px;border:1px solid #cdd0d3;border-radius:17px;background:#fff;font-size:14px}
+		.idx-nav button b{font-size:12px}
+		.idx-nav li + li{margin-top:0}
 		.idx-nav button[aria-current]{border-color:#d3e3fd;background:#d3e3fd}
 		.idx-cont{margin:0 8px 16px;overflow:visible}
 		.idx-group h3{padding-left:16px;padding-right:16px}
