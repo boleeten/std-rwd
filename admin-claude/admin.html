@@ -32,7 +32,8 @@
 			<button type="button" class="adm-icbtn" id="admMenu" aria-label="메뉴 접기/펼치기" aria-expanded="true" aria-controls="admNav"><svg class="adm-ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
 			<h1 class="adm-hd__logo">STANDARD <span>관리자</span></h1>
 		</div>
-		<div class="adm-search" role="search">
+		<!-- 코너 검색 : 숨김 (2026-12-23 요청). 다시 쓰려면 hidden 만 지운다 -->
+		<div class="adm-search" role="search" hidden>
 			<svg class="adm-ic" aria-hidden="true"><use href="#ic-search"/></svg>
 			<label class="ir" for="admSearch">코너 검색</label>
 			<input type="text" id="admSearch" placeholder="코너 검색" autocomplete="off">
