@@ -166,6 +166,25 @@
 	.tp-mall .visual-quick.tp-icon .is-scroll{overflow-x:auto;overflow-y:hidden}
 }
 
+/* 손으로 넘긴 뒤 상품이 왼쪽 선에 맞춰 멈추게 (실서버는 Swiper 가 맞춘다). 메인 배너와 바로가기는 제외 */
+@media (max-width:1023px){
+	.tp-mall .swiper.tp-cols .is-scroll,
+	.tp-mall .swiper.tp-page .is-scroll,
+	.tp-mall .swiper.tp-deal .is-scroll,
+	.tp-mall .visual-banner.tp-wide .is-scroll{scroll-snap-type:x mandatory}
+	.tp-mall .swiper.tp-cols .swiper-slide,
+	.tp-mall .swiper.tp-page .swiper-slide,
+	.tp-mall .swiper.tp-deal .swiper-slide,
+	.tp-mall .visual-banner.tp-wide .swiper-slide{scroll-snap-align:start}
+	.tp-mall .swiper.tp-deal .is-scroll,
+	.tp-mall .visual-banner.tp-wide .is-scroll{scroll-padding:0} /* 좌우 여백이 없는 코너 */
+}
+@media (max-width:599px){
+	.tp-mall .swiper.tp-page .swiper-slide{scroll-snap-align:none} /* 트렌드 : 묶음이 화면보다 넓어 상품마다 맞춘다 */
+	.tp-mall .swiper.tp-page .gdsList-wrap > li{scroll-snap-align:start}
+	.tp-mall .swiper.tp-deal .swiper-slide{scroll-snap-align:center} /* 오늘만 이 가격 : 가운데 한 장 */
+}
+
 /* ---------- AI 수정 도구 : 태블릿·모바일은 하단 메뉴 위에 띄운다 ---------- */
 @media (max-width:1023px){
 	html .ced-bar,

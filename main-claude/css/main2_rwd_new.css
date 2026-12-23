@@ -335,7 +335,8 @@
 	.mnAccor-btn{color:#54565b}
 	.mnAccor > ul > .on .mnAccor-btn{font-weight:600}
 	.mnAccor-btn em{font-size:18px}
-	.mnAccor-cont{margin:0 -16px;padding:4px 16px 28px;overflow-x:auto;scrollbar-width:none}
+	.mnAccor-cont{margin:0 -16px;padding:4px 16px 28px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 16px} /* [신규] 넘긴 뒤 상품이 왼쪽 선에 맞춰 멈춤 */
+	.mnAccor-cont .gdsList-wrap > li{scroll-snap-align:start}
 	.mnAccor-cont::-webkit-scrollbar{display:none}
 	.tp-mall .mnAccor .gdsList.tp-grid.n4 .gdsList-wrap{grid-template-columns:repeat(4,150px);gap:12px;width:max-content;padding-right:16px}
 
