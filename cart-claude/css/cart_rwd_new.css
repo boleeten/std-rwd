@@ -7,9 +7,9 @@
    색 : 포인트색이 필요한 곳은 sp-tx, sp-bg 클래스(테마)를 쓴다.
    ========================================================================== */
 
-/* ---------- 틀 (PC) : 왼쪽 목록 + 오른쪽 결제금액(420) ---------- */
+/* ---------- 틀 (PC) : 1280 = 왼쪽 목록 800 + 간격 60 + 오른쪽 결제금액 420 ---------- */
 .root-odr .contents{padding-bottom:120px}
-.odr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:60px;align-items:start;max-width:1420px;margin:40px auto 0}
+.odr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:60px;align-items:start;max-width:1280px;margin:40px auto 0}
 .odr-cont{display:contents}
 .odr-head{grid-column:1 / -1;grid-row:1}
 .cart-bnr{display:none}
@@ -18,10 +18,10 @@
 .odr-product{grid-column:1;grid-row:4;margin-top:48px}
 .odr-fixed{grid-column:2;grid-row:2 / 5;align-self:stretch}
 .odr-fixed-contain{position:sticky;top:20px}
-@media (min-width:1024px) and (max-width:1499px){
-	.odr-wrap{padding:0 40px;max-width:1500px}
+@media (min-width:1024px) and (max-width:1359px){
+	.odr-wrap{padding:0 40px;max-width:1360px}
 }
-@media (min-width:1024px) and (max-width:1319px){
+@media (min-width:1024px) and (max-width:1199px){
 	.odr-wrap{grid-template-columns:minmax(0,1fr) 340px;column-gap:40px}
 }
 
