@@ -1,7 +1,7 @@
 /* ==========================================================================
    [미리보기 전용] 실서버에 올리지 마세요.
    실서버는 cmUI 기능을 쓴다 : 수량 setPlus/setMinus, 펼침 toggleCont, 찜 wishBtns,
-   추천상품 가로 넘김 swiper(data-slider). 전체선택은 개발에서 연결.
+   추천상품 가로 넘김 swiper(data-slider). 전체선택과 하단 고정 결제바는 개발에서 연결.
    ========================================================================== */
 $(function () {
 	// 수량, 전체선택, 삭제, 주문금액 펼침은 cart_rwd_case.js 에 있다 (장바구니를 데이터로 다시 그리기 때문)
@@ -84,4 +84,13 @@ $(function () {
 		closeSlt($s);
 		$s.find('.opt-slt__btn').trigger('focus');
 	});
+
+	// [신규] 태블릿·모바일 하단 고정 결제바 : 결제금액 버튼이 화면에 보이거나 그보다 아래로 내려가면 숨김. 항상 보이는 화면(cart2_rwd.html)은 aria-hidden 이 없어 제외
+	var $float = $('.payBx-float[aria-hidden]'), btns = document.querySelector('.payBx-btns');
+	if ($float.length && btns && 'IntersectionObserver' in window) {
+		new IntersectionObserver(function (en) {
+			var e = en[0], hide = e.isIntersecting || e.boundingClientRect.top < 0;
+			$float.attr('aria-hidden', hide || $('.odr-wrap').hasClass('is-empty')).find('button').attr('tabindex', hide ? -1 : null);
+		}).observe(btns);
+	}
 });

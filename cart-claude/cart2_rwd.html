@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>STANDARD_V3 | 장바구니</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/cart_rwd_preview.css?v=7" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, odr, pay, standard.css) -->
+<link rel="stylesheet" href="../common-claude/css/pv_point.css?v=20261221b" type="text/css"><!-- 미리보기 전용 : 브랜드 컬러 12가지, 실서버 반영 금지 -->
+<link rel="stylesheet" href="css/cart_rwd_new.css?v=19" type="text/css"><!-- [신규] odr.scss 에 반영 -->
+<link rel="stylesheet" href="css/cart_rwd_card.css?v=1" type="text/css"><!-- [신규] 카드형 디자인. 기본 장바구니는 cart_rwd.html. odr.scss 에 반영 -->
+<link rel="stylesheet" href="css/cart_rwd_case.css?v=10" type="text/css"><!-- 미리보기 전용 : 케이스 확인 패널, 실서버 반영 금지 -->
+<style>
+/* [미리보기 전용] 케이스 확인 패널을 하단 고정 결제바 위로, 추가 표시를 카드 모양에 맞게. 실서버 반영 금지 */
+.pvc{bottom:106px}
+.pvc-box{max-height:min(640px,calc(100vh - 126px))}
+.cart-group > .pv-flash:before{inset:0}
+@media (max-width:1023px){.pvc{bottom:92px}.pvc-box{max-height:calc(100vh - 160px)}}
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+<!-- WRAP -->
+<div class="wrap std-dim" data-point="p-color_0" data-cont="base"><!-- std-dim : 시안 기준. 실서버는 관리자 설정 -->
+	<div id="accessibility" class="accessibility">
+		<a href="#contents">본문 바로가기</a>
+	</div>
+
+	<!-- CONTAINER -->
+	<div class="container root-odr">
+
+		<!-- HEADER : 실서버는 incHeader.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="header" class="header">
+			<!-- 태블릿·모바일 헤더 (GNB_Sub, 미리보기용) -->
+			<div class="mo-head mo-only">
+				<a href="#" class="mo-head__back"><img src="img/back.svg" alt="이전 페이지"></a>
+				<strong class="mo-head__tit">장바구니</strong>
+				<a href="#" class="mo-head__home"><img src="img/home.svg" alt="홈"></a>
+			</div>
+			<!-- // 태블릿·모바일 헤더 -->
+			<div class="head-wrap pc-only">
+				<div class="head-top">
+					<h1 class="logo"><a href="#"><img src="img/logo.svg" alt="PIONNET"></a></h1>
+					<ul class="head-util">
+						<li><a href="#"><img src="img/ico-search.svg" alt=""><span class="ir">검색</span></a></li>
+						<li><a href="#"><img src="img/ico-login.svg" alt=""><span class="ir">로그인</span></a></li>
+						<li><a href="#"><img src="img/ico-mypage.svg" alt=""><span class="ir">마이페이지</span></a></li>
+						<li class="cart"><a href="cart2_rwd.html" aria-current="page"><img src="img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em><span data-sum="items">0</span></b></a></li>
+						<li><a href="#"><img src="img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></a></li>
+					</ul>
+				</div>
+				<div class="head-gnb">
+					<button type="button" class="btn-ctg" aria-haspopup="true"><img src="img/ico-category.svg" alt=""><span class="ir">전체 카테고리</span></button>
+					<ul class="gnb">
+						<li><a href="#">대카테고리1</a></li>
+						<li><a href="#">대카테고리2</a></li>
+						<li><a href="#">대카테고리3</a></li>
+						<li><a href="#">대카테고리4</a></li>
+						<li><a href="#">대카테고리5</a></li>
+						<li><a href="#">대카테고리6</a></li>
+						<li><a href="#">대카테고리7</a></li>
+						<li><a href="#">대카테고리8</a></li>
+					</ul>
+					<ul class="gnb-shop">
+						<li><a href="#">기획전</a></li>
+						<li><a href="#">이벤트</a></li>
+						<li><a href="#">SALE</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- // HEADER -->
+
+		<!-- CONTENT -->
+		<div id="contents" class="contents" role="main">
+			<div class="odr-wrap"><!-- [신규] 상태 클래스 : is-empty 빈 장바구니 / is-guest 로그인 전 / is-promo 프로모션 코드 사용 -->
+				<div class="odr-cont">
+					<!-- 제목과 단계 (PC) -->
+					<div class="odr-head">
+						<div class="odr-head__title"><h2>장바구니</h2></div>
+						<dl class="odr-head__process">
+							<dt class="ir">진행과정</dt>
+							<dd aria-current="page">01 장바구니</dd>
+							<dd>02 주문결제</dd>
+							<dd>03 주문완료</dd>
+						</dl>
+					</div>
+					<!-- // 제목과 단계 -->
+
+					<!-- [신규] 띠배너 : 모바일, 그리고 로그인 전 빈 장바구니(전체 폭). 로그인 후 빈 장바구니에는 없음 -->
+					<div class="cart-bnr">
+						<a href="#">
+							<img src="img/bnr-card.png" alt="">
+							<span class="cart-bnr__txt"><b>11월의 특별한 첫구매 혜택</b>스페셜 20% 쿠폰 + 5천 캐시백</span>
+						</a>
+					</div>
+					<!-- // [신규] 띠배너 -->
+
+					<!-- [신규] 빈 장바구니 : odr-wrap 에 is-empty 일 때 -->
+					<div class="cart-empty">
+						<p class="cart-empty__tit">담긴 상품이 없습니다.</p>
+						<p class="cart-empty__txt">로그인 후 장바구니를 확인하세요.</p><!-- [조건] 로그인 전 -->
+						<div class="cart-empty__btns"><!-- 모바일만 -->
+							<a href="#" class="btn mg ln btn-home"><em>홈으로</em></a>
+							<a href="#" class="btn mg sp btn-login"><em>로그인</em></a><!-- [조건] 로그인 전 -->
+						</div>
+					</div>
+					<!-- // [신규] 빈 장바구니 -->
+
+					<!-- 장바구니 목록 -->
+					<div class="odr-base">
+						<div class="cart-all">
+							<div class="chk sd">
+								<input type="checkbox" id="cart_all">
+								<label for="cart_all"><span>전체선택 (<span data-sum="on">0</span>/<span data-sum="all">0</span>)</span></label>
+							</div>
+							<ul class="cart-all__btn">
+								<li><button type="button" class="cart-del-on">선택삭제</button></li>
+								<li><button type="button" class="cart-del-out">품절삭제</button></li>
+							</ul>
+						</div>
+
+						<ul class="cart-group"></ul><!-- 배송그룹 : 맨 아래 틀(tpl_cart_group, tpl_cart_opt)로 채운다. 실서버는 개발에서 데이터 연결 -->
+					</div>
+					<!-- // 장바구니 목록 -->
+
+					<!-- 유의사항 -->
+					<div class="cart-noti">
+						<div class="ntcLst">
+							<span>장바구니에 담긴 상품은 30일간 보관되며, 이후 자동으로 삭제 됩니다.</span>
+							<span>장바구니에 최대 100개까지 상품을 담을 수 있습니다.</span>
+							<span>쿠폰은 [주문/결제] 페이지에서 적용됩니다.</span>
+						</div>
+					</div>
+					<!-- // 유의사항 -->
+
+					<!-- 추천상품 : 모바일은 가로로 넘김 (실서버 swiper data-slider) -->
+					<div class="odr-product">
+						<h3>추천 인기상품</h3>
+						<div class="gdsList">
+							<ul class="gdsList-wrap">
+								<li>
+									<div class="gdImg">
+										<a href="#"><span class="img"><img src="img/rcm-1.png" alt="루미르R 테이블 램프 골드에디션(2 Options) 오트베이지"></span></a>
+										<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+									</div>
+									<div class="gdInfo">
+										<a href="#">
+											<span class="gdsTitle">
+												<span class="gdsTitle-brd">루미르</span>
+												<span class="gdsTitle-title">루미르R 테이블 램프 골드에디션(2 Options) 오트베이지</span>
+											</span>
+											<span class="gdsPrice">
+												<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+												<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+												<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+											</span>
+											<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+											<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+										</a>
+									</div>
+								</li>
+								<li>
+									<div class="gdImg">
+										<a href="#"><span class="img"><img src="img/rcm-2.png" alt="국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명"></span></a>
+										<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+									</div>
+									<div class="gdInfo">
+										<a href="#">
+											<span class="gdsTitle">
+												<span class="gdsTitle-brd">라루즈</span>
+												<span class="gdsTitle-title">국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명</span>
+											</span>
+											<span class="gdsPrice">
+												<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+												<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+												<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+											</span>
+											<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+											<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+										</a>
+									</div>
+								</li>
+								<li>
+									<div class="gdImg">
+										<a href="#"><span class="img"><img src="img/rcm-3.png" alt="[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6"></span></a>
+										<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+									</div>
+									<div class="gdInfo">
+										<a href="#">
+											<span class="gdsTitle">
+												<span class="gdsTitle-brd">론진</span>
+												<span class="gdsTitle-title">[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6</span>
+											</span>
+											<span class="gdsPrice">
+												<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+												<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+												<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+											</span>
+											<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+											<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+										</a>
+									</div>
+								</li>
+								<li>
+									<div class="gdImg">
+										<a href="#"><span class="img"><img src="img/rcm-4.png" alt="[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002"></span></a>
+										<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+									</div>
+									<div class="gdInfo">
+										<a href="#">
+											<span class="gdsTitle">
+												<span class="gdsTitle-brd">토즈</span>
+												<span class="gdsTitle-title">[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002</span>
+											</span>
+											<span class="gdsPrice">
+												<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+												<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+												<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+											</span>
+											<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+											<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+										</a>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<!-- // 추천상품 -->
+				</div>
+
+				<!-- 결제금액 : PC 오른쪽 고정, 태블릿·모바일은 목록 아래 -->
+				<div class="odr-fixed">
+					<div class="odr-fixed-contain">
+						<!-- [신규] 프로모션 코드 : 기본 / 입력 중 / 적용(is-done) -->
+						<div class="promoBx">
+							<h3 class="promoBx-tit">프로모션 코드</h3>
+							<div class="promoBx-form">
+								<span class="ptxt pg">
+									<label for="promo_code" class="ir">프로모션 코드</label>
+									<input type="text" id="promo_code" placeholder="프로모션 코드 입력" autocomplete="off">
+									<button type="button" class="del" aria-label="입력 지우기" hidden></button>
+								</span>
+								<button type="button" class="btn mg ln sp promoBx-btn"><em>적용하기</em></button>
+							</div>
+							<div class="promoBx-done" hidden><!-- [조건] 코드 적용됨 -->
+								<p class="promoBx-done__tit sp-tx"><b><span data-sum="promoName">{프로모션코드명}</span> 적용</b></p>
+								<p class="promoBx-done__txt"><span data-sum="promoRate">{30}</span>% 할인 혜택으로 최대 <span data-sum="promoMax">{10,000}</span>원 할인</p>
+								<button type="button" class="promoBx-done__del" aria-label="프로모션 코드 적용 취소"></button>
+							</div>
+						</div>
+						<!-- // [신규] 프로모션 코드 -->
+						<div class="payBx">
+							<dl class="payBx-price">
+								<dt><span class="pc-txt">최종 결제금액</span><span class="mo-txt">전체합계 <em>(총 <span data-sum="cnt">0</span>개)</em></span></dt>
+								<dd><span class="tit">상품금액</span><span class="prc"><b data-sum="gds">0</b>원</span></dd>
+								<dd><span class="tit">배송비</span><span class="prc"><b data-sum="ship">0</b>원</span></dd>
+								<dd><span class="tit">할인금액</span><span class="prc rd"><b data-sum="dc">0</b>원</span></dd>
+								<dd class="total sp-tx"><span class="tit"><span class="pc-txt">총 <span data-sum="cnt">0</span>개</span><span class="mo-txt">주문금액</span></span><span class="prc"><b data-sum="total">0</b>원</span></dd>
+								<dd class="save"><span class="tit">적립예정금액</span><span class="prc"><b data-sum="save">0</b>원</span></dd>
+							</dl>
+							<div class="payBx-btns">
+								<button type="button" class="btn pg sp"><em>구매하기</em></button>
+								<button type="button" class="btn pg ln"><em>선물하기</em></button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- // 결제금액 -->
+
+				<!-- [신규] 하단 고정 결제바 : 모든 화면 폭. 빈 장바구니에는 없음 -->
+				<div class="payBx-float">
+					<div class="payBx-float__inner">
+						<p class="payBx-float__txt">총 <b><span data-sum="cnt">0</span>개</b></p>
+						<div class="payBx-float__btns">
+							<button type="button" class="btn pg ln"><em>선물하기</em></button>
+							<button type="button" class="btn pg sp"><em><span data-sum="total">0</span>원 구매하기</em></button>
+						</div>
+					</div>
+				</div>
+				<!-- // [신규] 하단 고정 결제바 -->
+			</div>
+		</div>
+		<!-- // CONTENT -->
+
+		<!-- FOOTER : 실서버는 incFooter.js 로 공통 삽입 (미리보기용 정적 마크업) -->
+		<div id="footer" class="footer">
+			<!-- 모바일 푸터 (미리보기용) -->
+			<div class="mo-foot mo-only">
+				<ul class="mo-foot__menu">
+					<li><a href="#">회사소개</a></li>
+					<li><a href="#">브랜드소개</a></li>
+					<li><a href="#">고객센터</a></li>
+					<li><a href="#">공지사항</a></li>
+				</ul>
+				<button type="button" class="mo-foot__btn" aria-expanded="true" aria-controls="mo-foot-info">파이언넷(주)<img src="img/mo-arrow-top.svg" alt=""></button>
+				<div class="mo-foot__info" id="mo-foot-info">
+					<address>
+						<p>대표이사 : 홍길동</p>
+						<p>(우)06115 서울특별시 강서구 마곡동로 36, 파이언넷사옥</p>
+						<p>사업자등록번호: 123-45-67890</p>
+						<p>통신판매업등록번호 : 서울 강남대로궁 - 4364호<a href="#">사업자정보확인<img src="img/mo-arrow-right.svg" alt=""></a></p>
+						<p>개인정보관리책임자 : 홍길동 webmaster@pionnet.com</p>
+					</address>
+					<ul class="mo-foot__link">
+						<li><a href="#">이용약관</a></li>
+						<li><a href="#"><b>개인정보처리방침</b></a></li>
+						<li><a href="#">청소년보호방침</a></li>
+					</ul>
+					<ul class="mo-foot__sns">
+						<li><a href="#"><img src="img/mo-sns-insta.svg" alt="인스타그램"></a></li>
+						<li><a href="#"><img src="img/mo-sns-facebook.svg" alt="페이스북"></a></li>
+						<li><a href="#"><img src="img/mo-sns-kakao.svg" alt="카카오톡"></a></li>
+						<li><a href="#"><img src="img/mo-sns-youtube.svg" alt="유튜브"></a></li>
+						<li><a href="#"><img src="img/mo-sns-x.svg" alt="엑스"></a></li>
+					</ul>
+				</div>
+				<p class="mo-foot__copy">Copyright ⓒ PIONNET ALL RIGHTS RESERVED.</p>
+			</div>
+			<!-- // 모바일 푸터 -->
+			<div class="footer-wrap pc-only">
+				<ul class="foot-menu">
+					<li><a href="#">회사소개</a></li>
+					<li><a href="#"><b>개인정보처리방침</b></a></li>
+					<li><a href="#">영상정보처리기기운영 관리방침</a></li>
+					<li><a href="#">이용약관</a></li>
+					<li><a href="#">청소년보호방침</a></li>
+					<li><a href="#">입점/제휴문의</a></li>
+					<li><a href="#">대량구매</a></li>
+				</ul>
+				<div class="foot-info">
+					<div class="foot-company">
+						<strong class="name">파이언넷(주)</strong>
+						<address>
+							<p><span>대표이사: 홍길동</span><span>(우)06115 서울특별시 강서구 마곡동로 36, 파이언넷사옥</span></p>
+							<p><span>사업자등록번호 : 123-45-67890</span><span>통신판매업신고 : XXXX-12345호</span><span><a href="#" class="btn-arrow">사업자정보확인</a></span></p>
+							<p>개인정보보호책임자 : 홍길동</p>
+							<p>이메일: webmaster@pionnet.com</p>
+						</address>
+						<p class="copy">Copyright ⓒ PIONNET ALL RIGHTS RESERVED.</p>
+					</div>
+					<div class="foot-cs">
+						<dl class="cs-tel">
+							<dt>고객센터</dt>
+							<dd class="num">1234-5678</dd>
+							<dd class="time">오전 9시~오후 6시(토요일, 공휴일 휴무)</dd>
+						</dl>
+						<div class="cs-btn">
+							<a href="#" class="btn xs ln">1:1 문의</a>
+							<a href="#" class="btn xs ln">자주 묻는 질문</a>
+						</div>
+						<div class="app">
+							<p><b>APP 다운로드</b>스마트폰 QR코드 스캔</p>
+							<img src="img/qr.png" alt="앱 다운로드 QR코드">
+						</div>
+						<ul class="sns">
+							<li><a href="#"><img src="img/sns-1.svg" alt="인스타그램"></a></li>
+							<li><a href="#"><img src="img/sns-2.svg" alt="페이스북"></a></li>
+							<li><a href="#"><img src="img/sns-3.svg" alt="카카오톡"></a></li>
+							<li><a href="#" class="yt"><img src="img/sns-4-bg.svg" alt=""><img src="img/sns-4.svg" alt="유튜브"></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- // FOOTER -->
+
+	</div>
+	<!-- // CONTAINER -->
+
+	<!-- ==========================================================================
+	     [신규] 장바구니 팝업 3종 (Figma: 쿠폰받기 / 옵션변경 / 추천상품 보기)
+	     실서버는 팝업마다 파일을 따로 만든다 : /fo/html/ko/common/layers/lyr_odr_coupon.html 등
+	     여는 버튼의 data-owns 로 연결, 여닫기는 cmUI openLyr / closeLyr
+	     미리보기에서는 .wrap 안에 같이 두었다 (브랜드 컬러 테마를 받으려고)
+	     ========================================================================== -->
+
+	<!-- 쿠폰받기 -->
+	<div class="layer-wrap" id="lyr_odr_coupon" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_coupon_tit">
+		<div class="layer-box sd">
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_coupon_tit">쿠폰받기</h3></div>
+			<div class="layer-box_cont bar_scr">
+				<div class="lyr_odr_coupon">
+					<ul class="cpn-list"><!-- [신규] 쿠폰 목록 -->
+						<li>
+							<div class="cpn-item" data-cpn="rate"><!-- data-cpn : 미리보기 전용 (받으면 할인에 적용) -->
+								<div class="cpn-item__info">
+									<p class="cpn-item__head"><strong class="cpn-item__rate sp-tx">20%</strong><em class="cpn-item__chip">APP전용</em></p>
+									<p class="cpn-item__name">오버패스 20% 쿠폰</p>
+									<p class="cpn-item__desc">2만원 이상 구매시 최대 20,000원 할인</p>
+									<p class="cpn-item__date"><span>2021.10.27 12:59:59</span><b>D-30</b></p>
+									<p class="cpn-item__etc">프로모션 제외 설명</p>
+								</div>
+								<div class="cpn-item__btn">
+									<button type="button" class="cpn-item__down sp-tx"><span>다운받기</span><span class="ir">오버패스 20% 쿠폰</span></button>
+								</div>
+							</div>
+						</li>
+						<li>
+							<!-- 받기 완료 : cpn-item 에 is-done -->
+							<div class="cpn-item is-done">
+								<div class="cpn-item__info">
+									<p class="cpn-item__head"><strong class="cpn-item__rate sp-tx">20%</strong><em class="cpn-item__chip">APP전용</em></p>
+									<p class="cpn-item__name">오버패스 20% 쿠폰</p>
+									<p class="cpn-item__desc">2만원 이상 구매시 최대 20,000원 할인</p>
+									<p class="cpn-item__date"><span>2021.10.27 12:59:59</span><b>D-30</b></p>
+									<p class="cpn-item__etc">프로모션 제외 설명</p>
+								</div>
+								<div class="cpn-item__btn">
+									<button type="button" class="cpn-item__down sp-tx" disabled><span>받기<br>완료</span></button>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="cpn-item" data-cpn="ship">
+								<div class="cpn-item__info">
+									<p class="cpn-item__head"><strong class="cpn-item__rate sp-tx">무료배송</strong><em class="cpn-item__chip">APP전용</em></p>
+									<p class="cpn-item__name">오버패스 20% 쿠폰</p>
+									<p class="cpn-item__desc">2만원 이상 구매시 최대 20,000원 할인</p>
+									<p class="cpn-item__date"><span>2021.10.27 12:59:59</span><b>D-30</b></p>
+									<p class="cpn-item__etc">프로모션 제외 설명</p>
+								</div>
+								<div class="cpn-item__btn">
+									<button type="button" class="cpn-item__down sp-tx"><span>다운받기</span><span class="ir">무료배송 쿠폰</span></button>
+								</div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="btn-set full">
+				<button type="button" class="btn pg sp cpn-all"><em>쿠폰 한 번에 받기</em></button><!-- [신규] cpn-all : 아이콘 -->
+			</div>
+			<button type="button" class="layer-close" aria-label="닫기"></button>
+		</div>
+	</div>
+	<!-- // 쿠폰받기 -->
+
+	<!-- 옵션변경 -->
+	<div class="layer-wrap" id="lyr_odr_option" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_option_tit">
+		<div class="layer-box sd">
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_option_tit">옵션 변경</h3></div>
+			<div class="layer-box_cont bar_scr">
+				<div class="lyr_odr_option">
+					<div class="pay-gds"><!-- 장바구니 상품정보(pay-gds) 재사용 -->
+						<div class="gdImg"><span class="img"><img src="img/gds-2.png" alt=""></span></div>
+						<div class="gdInfo">
+							<p class="gdsTitle">
+								<span class="gdsTitle-brd">밤빛마켓</span>
+								<span class="gdsTitle-title">여성 겨울이너 도톰한 피치기모티셔츠</span>
+							</p>
+						</div>
+					</div>
+					<div class="opt-slt-group"><!-- [신규] 옵션 선택. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
+						<!-- 옵션 수만큼 반복 : 맨 아래 틀(tpl_opt_slt)로 채운다. 단일상품은 옵션 변경 버튼이 없어 이 팝업을 열지 않는다
+						     사은품, 포장지가 있는 상품은 그 뒤에 [신규] opt-slt tp-img 로 하나씩 더 붙는다 -->
+					</div>
+				</div>
+			</div>
+			<div class="btn-set full">
+				<button type="button" class="btn pg ln" data-lyr-close><em>취소</em></button>
+				<button type="button" class="btn pg sp opt-apply"><em>변경</em></button>
+			</div>
+			<button type="button" class="layer-close" aria-label="닫기"></button>
+		</div>
+	</div>
+	<!-- // 옵션변경 -->
+
+	<!-- 재입고 알림신청 -->
+	<div class="layer-wrap" id="lyr_odr_restock" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_restock_tit">
+		<div class="layer-box md">
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_restock_tit">재입고 알림신청</h3></div>
+			<div class="layer-box_cont bar_scr">
+				<div class="lyr_odr_restock">
+					<p class="rst-gds"><span class="rst-gds__tit">{상품명}</span><span class="rst-gds__opt">{옵션 / 옵션}</span></p>
+					<dl class="rst-info">
+						<div><dt>이름(ID)</dt><dd>홍길동(honggildong)</dd></div>
+						<div><dt>휴대폰 번호</dt><dd>010-9999-9999</dd></div>
+					</dl>
+					<div class="ntcLst">
+						<span>재입고 알림은 회원정보에 등록된 휴대폰번호로 발송됩니다.</span>
+						<span>신청내역은 재입고 알림 기간 만료 또는 알림 문자 발송 시 삭제됩니다.</span>
+						<span>알림을 받으신 뒤에 품절이 발생할 수 있으며, 판매가는 신청 시점과 차이가 있을 수 있습니다.</span>
+					</div>
+				</div>
+			</div>
+			<div class="btn-set full">
+				<button type="button" class="btn pg sp" data-lyr-close><em>알림신청</em></button>
+			</div>
+			<button type="button" class="layer-close" aria-label="닫기"></button>
+		</div>
+	</div>
+	<!-- // 재입고 알림신청 -->
+
+	<!-- 추천상품 보기 -->
+	<div class="layer-wrap" id="lyr_odr_recommend" role="dialog" aria-modal="true" aria-labelledby="lyr_odr_recommend_tit">
+		<div class="layer-box lg">
+			<div class="layer-box_hd"><h3 class="title" id="lyr_odr_recommend_tit">추천상품</h3></div>
+			<div class="layer-box_cont bar_scr">
+				<div class="lyr_odr_recommend">
+					<div class="gdsList">
+						<ul class="gdsList-wrap">
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-1.png" alt="루미르R 테이블 램프 골드에디션(2 Options) 오트베이지"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">루미르</span>
+											<span class="gdsTitle-title">루미르R 테이블 램프 골드에디션(2 Options) 오트베이지</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-2.png" alt="국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">비스트로</span>
+											<span class="gdsTitle-title">국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-3.png" alt="[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">LONGINES</span>
+											<span class="gdsTitle-title">[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-4.png" alt="[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">TOD'S</span>
+											<span class="gdsTitle-txt sp-tx">최대60% SALE ★ 23년 봄 신상품 출시!</span><!-- [신규] 홍보 문구 -->
+											<span class="gdsTitle-title">[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-1.png" alt="루미르R 테이블 램프 골드에디션(2 Options) 오트베이지"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">루미르</span>
+											<span class="gdsTitle-txt sp-tx">최대60% SALE ★ 23년 봄 신상품 출시!</span><!-- [신규] 홍보 문구 -->
+											<span class="gdsTitle-title">루미르R 테이블 램프 골드에디션(2 Options) 오트베이지</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-2.png" alt="국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">비스트로</span>
+											<span class="gdsTitle-txt sp-tx">최대60% SALE ★ 23년 봄 신상품 출시!</span><!-- [신규] 홍보 문구 -->
+											<span class="gdsTitle-title">국내제작 Bistro 비스트로 5단계 밝기조절 단스탠드 (3colors) 무드등 조명</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-3.png" alt="[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">LONGINES</span>
+											<span class="gdsTitle-txt sp-tx">최대60% SALE ★ 23년 봄 신상품 출시!</span><!-- [신규] 홍보 문구 -->
+											<span class="gdsTitle-title">[공식] 론진 마스터컬렉션 블루 선레이 34MM L2.450.4.97.6</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<div class="gdImg">
+									<a href="#"><span class="img"><img src="img/rcm-4.png" alt="[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002"></span></a>
+									<button type="button" class="sp-wish" aria-label="좋아요 추가" aria-pressed="false"></button>
+								</div>
+								<div class="gdInfo">
+									<a href="#">
+										<span class="gdsTitle">
+											<span class="gdsTitle-brd">TOD'S</span>
+											<span class="gdsTitle-txt sp-tx">최대60% SALE ★ 23년 봄 신상품 출시!</span><!-- [신규] 홍보 문구 -->
+											<span class="gdsTitle-title">[토즈 공식] 메탈 도트 미니 백 XBWGMTE0100UCTS002</span>
+										</span>
+										<span class="gdsPrice">
+											<span class="gdsPrice-rm sp-tx"><em class="ir">할인</em><b>20</b>%</span>
+											<span class="gdsPrice-prc"><em class="ir">판매가</em><b>150,000</b><em>원</em></span>
+											<span class="gdsPrice-ori"><em class="ir">정상가</em><b>200,000</b></span>
+										</span>
+										<span class="gdsTags"><em>신상품</em><em>예약상품</em></span>
+										<span class="gdsEtc"><span class="gdsEtc-st"><em>5.0<b class="ir">별점</b></em><em>(334)<b class="ir">리뷰</b></em></span></span>
+									</a>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="btn-set">
+				<button type="button" class="btn pg ln w128" data-lyr-close><em>취소</em></button>
+				<button type="button" class="btn pg sp w128" data-lyr-close><em>확인</em></button>
+			</div>
+			<button type="button" class="layer-close" aria-label="닫기"></button>
+		</div>
+	</div>
+	<!-- // 추천상품 보기 -->
+</div>
+<!-- // WRAP -->
+
+<!-- ==========================================================================
+     장바구니 틀 (HTML 원본). 화면에는 안 보이고 cart_rwd_case.js 가 복사해서 채운다.
+     data-if="이름" : 그 조건일 때만 나오는 줄 / data-t="이름" : 데이터가 들어갈 자리
+     실서버에서는 data-if, data-t 를 빼고 개발에서 조건과 데이터를 연결한다.
+     ========================================================================== -->
+
+<!-- 배송그룹 1개 = 상품 1개. 옵션이 여러 개면 pay-opt 가 반복된다 -->
+<template id="tpl_cart_group">
+	<li>
+		<div class="cart-item"><!-- 상품 전체가 품절·일시품절이면 [신규] soldout 추가 -->
+			<div class="pay-gds">
+				<div class="gdImg"><a href="#">
+					<span class="state" data-if="soldout"><em data-t="stateName">일시품절</em></span><!-- [조건] 품절, 일시품절 -->
+					<span class="img"><img src="" alt=""></span>
+				</a></div>
+				<div class="gdInfo">
+					<a href="#" class="gdsTitle">
+						<span class="gdsTitle-brd" data-t="brand">{브랜드명}</span>
+						<span class="gdsTitle-title" data-t="name">{상품명}</span>
+					</a>
+					<div class="day" data-if="day"><span data-t="day">{2023.06.14}</span> 출고예정</div><!-- [조건] 판매중 -->
+				</div>
+				<button type="button" class="btn sd ln sp gds-cpn" aria-haspopup="dialog" data-owns="lyr_odr_coupon" data-if="onSale"><em>쿠폰받기</em></button><!-- [신규] [조건] 판매중 -->
+			</div>
+			<!-- 여기에 pay-opt (tpl_cart_opt) 반복 -->
+		</div>
+		<div class="pay-btm-cost">
+			<div class="pay-btm-cost__head">
+				<strong class="tit">주문금액</strong>
+				<span class="prc"><b data-t="total">0</b>원</span>
+				<button type="button" class="pay-btm-cost__tog" aria-expanded="false"><span class="ir">주문금액 상세 보기</span></button>
+			</div>
+			<p class="pay-btm-cost__free" data-if="shipTxt" data-t="shipTxt">{3만원 이상 무료배송}</p><!-- [신규] [조건] 조건부 무료 / 개별단위. 펼쳤을 때만 -->
+			<a href="#" class="pay-btm-cost__more" data-if="shipMore">배송비 절약상품 보기</a><!-- [신규] [조건] 유료배송. 펼쳤을 때만 -->
+			<dl class="pay-btm-cost__detail" hidden>
+				<div><dt>상품</dt><dd><b data-t="gds">0</b>원</dd></div>
+				<div><dt>배송비</dt><dd><b data-t="ship">0</b>원</dd></div>
+				<div data-if="dcRow"><dt>할인</dt><dd><b data-t="dc">0</b>원</dd></div><!-- [조건] 받은 쿠폰이나 프로모션 코드가 적용됐을 때, 또는 판매중인데 선택하지 않았을 때(0원). 품절·일시품절은 받은 쿠폰이나 코드가 있을 때만 0원 -->
+			</dl>
+		</div>
+	</li>
+</template>
+
+<!-- 옵션 한 줄 -->
+<template id="tpl_cart_opt">
+	<div class="pay-opt"><!-- 품절·일시품절이면 [신규] soldout 추가 -->
+		<div class="pay-opt__info">
+			<div class="chk sd">
+				<input type="checkbox">
+				<label>
+					<em class="pay-opt__state" data-if="soldout" data-t="stateName">일시품절</em><!-- [신규] [조건] 품절, 일시품절 -->
+					<!-- 옵션 이름 span 반복.  단일 : 단일상품 / 옵션 : 옵션값 | 옵션명 : 옵션값 / 세트 : [신규] label 에 is-set, span.set 구성품명-구성품옵션명 (한 줄씩) -->
+				</label>
+			</div>
+		</div>
+		<div class="pay-opt__del"><button type="button" aria-label="옵션 삭제"></button></div>
+		<div class="pay-opt__etc" data-if="etc"><!-- [신규] [조건] 아래 중 하나라도 있을 때 -->
+			<p class="pay-opt__line" data-if="engrave"><em class="chip">각인</em><span data-t="engrave">{각인 메세지와 폰트}</span></p>
+			<p class="pay-opt__line" data-if="gift"><em class="chip">사은품</em><span data-t="gift">{사은품명-사은품옵션명}</span><button type="button" class="img-bt" aria-haspopup="dialog" aria-label="사은품 이미지 보기"></button></p>
+			<p class="pay-opt__line" data-if="wrap"><em class="chip">포장지</em><span data-t="wrap">{포장지명-포장지옵션명}</span><button type="button" class="img-bt" aria-haspopup="dialog" aria-label="포장지 이미지 보기"></button></p>
+			<p class="rsv" data-if="reserve"><b>예약상품</b><span data-t="day">{2023.06.14}</span> 출고 예정</p>
+			<p class="pay-opt__low" data-if="low"><span><span data-t="stock">{3}</span>개 남음</span></p><!-- [조건] 재고 5개 미만 -->
+			<p class="txt" data-if="msg" data-t="msg">{배송 안내}</p>
+		</div>
+		<div class="pay-opt__row" data-if="onSale"><!-- [신규] 수량 + 가격. [조건] 판매중 -->
+			<div class="pay-opt__qty">
+				<span class="qty sm"><!-- [신규] qty sm : 수량 32 (styleguide 12장) -->
+					<input type="text" class="input" value="1" inputmode="numeric" aria-label="수량입력">
+					<button type="button" class="minus" aria-label="수량감소"></button>
+					<button type="button" class="plus" aria-label="수량증가"></button>
+				</span>
+			</div>
+			<p class="pay-opt__max" data-if="low">가능수량 : <span data-t="stock">{3}</span>개</p><!-- [신규] [조건] 재고 5개 미만 -->
+			<div class="pay-opt__price">
+				<span class="txt" data-if="priceTxt" data-t="priceTxt">{할인가 / 상품쿠폰가 / 중복쿠폰가 / 임직원가 / 세트가}</span><!-- [조건] 할인이 있을 때 종류에 맞는 글자 하나. 할인이 없으면 판매가만 -->
+				<span class="gdsPrice-prc"><b data-t="price">0</b><em>원</em></span>
+				<span class="pay-opt__promo" data-if="promo"><span data-t="promo">{프로모션코드명}</span> 적용</span><!-- [신규] [조건] 프로모션 코드 적용 -->
+			</div>
+			<p class="pay-opt__nm sp-tx" data-if="nm"><em data-t="nm">{3개 구매시 1개 무료}</em></p><!-- [신규] [조건] N+M 행사 -->
+		</div>
+		<div class="pay-opt__btns"><!-- [신규] 버튼 묶음 -->
+			<button type="button" class="btn sd ln" data-if="hasOpt" aria-haspopup="dialog" data-owns="lyr_odr_option"><em>옵션 변경</em></button><!-- [조건] 옵션상품, 세트상품. 단일상품은 없음 -->
+			<button type="button" class="btn sd ln" data-if="onSale"><em>바로 구매</em></button>
+			<button type="button" class="btn sd ln" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_restock"><em>재입고 알림</em></button>
+			<button type="button" class="btn sd ln full" data-if="soldout" aria-haspopup="dialog" data-owns="lyr_odr_recommend"><em>추천상품 보기</em></button>
+		</div>
+	</div>
+</template>
+
+<!-- 옵션변경 팝업의 옵션 선택 1개. cmUI fn_listbox 마크업이 있으면 그걸로 바꾼다 -->
+<template id="tpl_opt_slt">
+	<div class="opt-slt">
+		<p class="opt-slt__tit" data-if="set" data-t="name">{구성 그룹명}</p><!-- [신규] [조건] 세트상품의 구성 그룹명, "사은품", "포장지" -->
+		<button type="button" class="opt-slt__btn" aria-haspopup="listbox" aria-expanded="false"><span class="ir"><span data-t="name">{옵션명}</span> : </span><span class="opt-slt__val" data-t="val">{옵션값}</span></button>
+		<ul class="opt-slt__list" role="listbox" hidden>
+			<!-- 옵션값 반복. 품절은 aria-disabled="true" + "(품절)" + 재입고알림 -->
+		</ul>
+	</div>
+</template>
+
+<!-- 세트상품 옵션값 1개 (상품 정보가 보이는 형태) -->
+<template id="tpl_opt_gds">
+	<li role="option" aria-selected="false" class="tp-gds"><!-- [신규] tp-gds -->
+		<span class="opt-gds__img"><img src="" alt=""></span>
+		<span class="opt-gds__info">
+			<span class="brd" data-t="brand">{브랜드명}</span>
+			<span class="tit" data-t="title">{상품명 옵션값}</span>
+			<b class="prc" data-t="price">{0}원</b>
+			<span class="star"><em class="ir">별점</em>4.5 (3,000)</span>
+		</span>
+		<span class="etc" data-if="etc" data-t="etc">{재고 3개}</span>
+	</li>
+</template>
+
+<!-- 사은품, 포장지 1개. 품절은 aria-disabled="true" -->
+<template id="tpl_opt_img">
+	<li role="option" aria-selected="false" class="tp-img"><!-- [신규] tp-img -->
+		<span class="opt-gds__img"><img src="" alt=""></span>
+		<span class="opt-gds__info">
+			<span class="tit" data-t="name">{사은품명 / 포장지명}</span>
+			<span class="opt" data-if="opt" data-t="opt">{사은품 옵션명}</span><!-- [조건] 옵션이 있을 때 -->
+		</span>
+	</li>
+</template>
+
+<script src="../common-claude/js/pv_point.js?v=20261221d"></script><!-- 미리보기 전용 : 메인 사이트 설정에서 고른 브랜드 컬러 적용, 실서버 반영 금지 -->
+<script src="../common-claude/js/pv_links.js?v=20261223b"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
+<script src="../common-claude/js/pv_products.js?v=11"></script><!-- 미리보기 전용 : 상품 데이터, 장바구니 담기 저장 -->
+<script src="js/cart_rwd.js?v=7"></script><!-- 미리보기 전용 : 실서버는 cmUI 기능 사용 -->
+<script src="js/cart_rwd_case.js?v=16"></script><!-- 미리보기 전용 : 케이스별 화면 그리기, 케이스 확인 패널 -->
+</body>
+</html>
