@@ -41,6 +41,8 @@ em{font-style:normal}
 .adm-hd__badge{font-size:12px;color:#74767C}
 .adm-hd__view{display:flex;align-items:center;height:40px;padding:0 20px;border-radius:20px;background:#D3E3FD;font-weight:600}
 .adm-hd__view:hover{background:#C2DBFF}
+.adm-hd__view--ln{border:1px solid #CDD0D3;background:#fff}
+.adm-hd__view--ln:hover{background:#E9EEF6}
 .adm-search{flex:1;max-width:720px;display:flex;align-items:center;gap:12px;height:48px;padding:0 4px 0 16px;border-radius:24px;background:#E9EEF6;color:#54565B}
 .adm-search:focus-within{background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 2px 6px 1px rgba(60,64,67,.12)}
 .adm-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:16px;color:#181A1D}
