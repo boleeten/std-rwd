@@ -6,95 +6,140 @@
 <title>STANDARD_RWD 디자인</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-	/* 시안 목록 페이지 (미리보기 안내용, 실서버 반영 대상 아님) */
+	/* 작업 목록 첫 화면 (미리보기 안내용, 실서버 반영 대상 아님). 관리자 화면과 같은 Gmail 컨셉 */
 	*{box-sizing:border-box;margin:0;padding:0}
-	body{background:#f8f8fa;font-family:"Pretendard",sans-serif;color:#181a1d;font-size:15px;line-height:1.5;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+	html,body{height:100%}
+	body{background:#f6f8fc;font-family:"Pretendard",sans-serif;color:#181a1d;font-size:14px;line-height:1.4;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
 	a{color:inherit;text-decoration:none}
 	ul{list-style:none}
-	.idx{max-width:960px;margin:0 auto;padding:72px 24px 96px}
-	.idx-head h1{font-size:32px;font-weight:600;line-height:44px;letter-spacing:-0.8px}
-	.idx-head p{margin-top:8px;color:#54565b}
-	.idx-head .note{margin-top:16px;font-size:13px;line-height:18px;color:#74767c}
-	.idx-sec{margin-top:56px}
-	.idx-sec h2{font-size:20px;font-weight:600;line-height:28px}
-	.idx-group{margin-top:32px}
-	.idx-group:first-of-type{margin-top:16px}
-	.idx-group h3{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:2px solid #181a1d;font-size:16px;font-weight:600;line-height:24px}
-	.idx-group h3 .cnt{font-size:13px;font-weight:400;color:#74767c}
-	.idx-row{display:flex;align-items:center;gap:24px;padding:20px 24px;border-bottom:1px solid #ecedf2;background:#fff}
-	.idx-row__info{flex:1;min-width:0}
-	.idx-row__top{display:flex;align-items:center;gap:8px}
-	.idx-row__top h4{font-size:16px;font-weight:600;line-height:24px}
-	.tag{padding:2px 6px;border-radius:2px;font-size:11px;font-weight:600;line-height:14px}
-	.tag.rwd{background:#ecf1fc;color:#486af4}
-	.tag.pc{background:#ecedf2;color:#54565b}
-	.tag.draft{background:#fff;border:1px solid #dedee4;color:#74767c}
-	.idx-row p{margin-top:4px;font-size:14px;line-height:20px;color:#54565b}
-	.idx-row .path{display:block;margin-top:4px;font-size:12px;line-height:16px;color:#74767c;word-break:break-all}
-	.idx-row__btns{display:flex;flex:none;gap:8px}
-	.idx-row__btns a{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid #dedee4;border-radius:4px;background:#fff;font-size:14px;font-weight:600}
-	.idx-row__btns a.view{border-color:#181a1d;background:#181a1d;color:#fff}
-	.idx-row__btns a:hover{border-color:#181a1d}
-	.idx-empty{padding:20px 24px;border-bottom:1px solid #ecedf2;background:#fff;font-size:14px;color:#b1b3b8}
-	.idx-docs{margin-top:16px;border:1px solid #ecedf2;border-radius:4px;background:#fff}
-	.idx-docs li + li{border-top:1px solid #ecedf2}
-	.idx-docs a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
-	.idx-docs a:hover{background:#f8f8fa}
-	.idx-docs b{font-weight:600}
-	.idx-docs span{font-size:14px;color:#54565b}
-	.idx-docs i{font-style:normal;font-size:13px;color:#74767c;white-space:nowrap}
-	.idx-foot{margin-top:56px;font-size:13px;color:#74767c}
-	.idx-foot a{text-decoration:underline}
-	@media (max-width:599px){
-		.idx{padding:40px 16px 64px}
-		.idx-head h1{font-size:24px;line-height:32px}
-		.idx-sec{margin-top:40px}
-		.idx-row{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
-		.idx-empty{padding:16px}
-		.idx-docs a{flex-direction:column;align-items:flex-start;gap:2px;padding:16px 20px}
+	button,input{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}
+	button{cursor:pointer}
+	[hidden]{display:none !important}
+	:focus-visible{outline:2px solid #5d88ff;outline-offset:-2px}
+	.ir{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+	.ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+	.idx{display:grid;grid-template-columns:256px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr);height:100vh}
+	/* 머리 : 제목 | 검색 | 저장소 */
+	.idx-hd{grid-column:1/3;display:flex;align-items:center;gap:24px;padding:0 16px 0 0}
+	.idx-hd h1{flex:none;width:232px;padding-left:26px;font-size:18px;font-weight:700;white-space:nowrap}
+	.idx-hd h1 span{font-weight:400;color:#54565b}
+	.idx-search{flex:1;max-width:720px;display:flex;align-items:center;gap:12px;height:48px;padding:0 4px 0 16px;border-radius:24px;background:#e9eef6;color:#54565b}
+	.idx-search:focus-within{background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 2px 6px 1px rgba(60,64,67,.12)}
+	.idx-search input{flex:1;min-width:0;height:100%;outline:0;font-size:16px;color:#181a1d}
+	.idx-search input::placeholder{color:#74767c}
+	.idx-search button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%}
+	.idx-search button:hover{background:rgba(24,26,29,.08)}
+	.idx-repo{flex:none;display:flex;align-items:center;height:40px;margin-left:auto;padding:0 20px;border-radius:20px;background:#d3e3fd;font-weight:600}
+	.idx-repo:hover{background:#c2dbff}
+
+	/* 왼쪽 메뉴 */
+	.idx-nav{display:flex;flex-direction:column;padding:8px 16px 16px 0;overflow-y:auto}
+	.idx-nav h2{padding:20px 0 8px 26px;font-size:15px;font-weight:600}
+	.idx-nav h2:first-child{padding-top:8px}
+	.idx-nav button{display:flex;align-items:center;gap:16px;width:100%;height:32px;padding:0 12px 0 26px;border-radius:0 16px 16px 0;text-align:left;white-space:nowrap;color:#37393c}
+	.idx-nav button span{flex:1}
+	.idx-nav button b{font-size:12px;font-weight:400}
+	.idx-nav button:hover{background:#e9eef6}
+	.idx-nav button[aria-current]{background:#d3e3fd;color:#001d35;font-weight:600}
+	.idx-nav button[aria-current] b{font-weight:600}
+
+	/* 본문 : 둥근 흰 판 */
+	.idx-cont{margin:0 16px 16px 0;border-radius:16px;background:#fff;overflow-y:auto}
+	.idx-tool{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 20px;border-radius:16px 16px 0 0;border-bottom:1px solid #ecedf2;background:#fff}
+	.idx-tool h2{font-size:18px;font-weight:600}
+	.idx-tool p{font-size:12px;color:#54565b;white-space:nowrap}
+	.idx-row{position:relative;display:flex;align-items:center;gap:16px;height:44px;padding:0 20px;border-bottom:1px solid #ecedf2}
+	.idx-row:hover{z-index:1;box-shadow:inset 1px 0 0 #dadce0,inset -1px 0 0 #dadce0,0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+	.idx-row__name{flex:none;width:176px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+	.idx-row__name:after{content:"";position:absolute;inset:0}/* 줄 전체가 링크 */
+	.idx-row__desc{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#54565b}
+	.tag{display:inline-block;height:18px;margin-right:6px;padding:0 6px;border-radius:4px;background:#e3e5e8;font-size:12px;line-height:18px;color:#54565b}
+	.tag.rwd{background:#d9e0fd;color:#2e4cc9}
+	.idx-row__path{flex:none;font-size:12px;color:#74767c}
+	.idx-row__btns{position:relative;z-index:1;display:none;flex:none;gap:8px}
+	.idx-row__btns a{display:flex;align-items:center;height:28px;padding:0 12px;border:1px solid #cdd0d3;border-radius:14px;background:#fff;font-size:12px;font-weight:600;color:#37393c}
+	.idx-row__btns a:hover{background:#f2f6fc;border-color:#74767c}
+	@media (hover:hover) and (min-width:768px){
+		.idx-row:hover .idx-row__btns,.idx-row:focus-within .idx-row__btns{display:flex}
+		#idxPages .idx-row:hover .idx-row__path,#idxPages .idx-row:focus-within .idx-row__path{display:none}
+	}
+	@media (hover:none) and (min-width:768px){/* 터치 기기는 버튼을 항상 보여 준다 */
+		.idx-row__btns{display:flex}
+		#idxPages .idx-row__path{display:none}
+	}
+	.idx-empty{padding:64px 20px;text-align:center;color:#74767c}
+	.idx-note{padding:16px 20px;font-size:12px;line-height:18px;color:#74767c}
+
+	/* 태블릿·모바일 : 메뉴를 위쪽 가로 칩으로, 목록은 여러 줄로 */
+	@media (max-width:767px){
+		.idx{display:block;height:auto}
+		.idx-hd{flex-wrap:wrap;gap:8px 12px;padding:12px 16px 8px}
+		.idx-hd h1{flex:1;width:auto;padding:0}
+		.idx-search{order:3;flex:none;width:100%}
+		.idx-repo{height:36px;padding:0 16px;font-size:13px}
+		.idx-nav{flex-direction:row;gap:8px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none}
+		.idx-nav::-webkit-scrollbar{display:none}
+		.idx-nav h2,.idx-nav .ic{display:none}
+		.idx-nav ul{display:flex;gap:8px}
+		.idx-nav button{gap:6px;width:auto;height:34px;padding:0 14px;border:1px solid #cdd0d3;border-radius:17px;background:#fff}
+		.idx-nav button[aria-current]{border-color:#d3e3fd;background:#d3e3fd}
+		.idx-cont{margin:0 8px 16px;overflow:visible}
+		.idx-row{flex-wrap:wrap;gap:4px 8px;height:auto;padding:14px 16px}
+		.idx-row__name{flex:1;width:auto;font-size:15px}
+		.idx-row__desc{flex:none;width:100%;white-space:normal;line-height:20px}
+		.idx-row__path{width:100%;word-break:break-all}
+		.idx-row__btns{display:flex;width:100%;margin-top:8px}
+		.idx-row__btns a{height:32px;border-radius:16px}
 	}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+	<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+	<symbol id="ic-all" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 10h16M10 10v9.5"/></symbol>
+	<symbol id="ic-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6"/></symbol>
+	<symbol id="ic-label" viewBox="0 0 24 24"><path d="M4 7.5h11l4.5 4.5-4.5 4.5H4z" fill="currentColor"/></symbol>
+</svg>
 <div class="idx">
 	<!-- 머리말 -->
-	<div class="idx-head">
-		<h1>STANDARD_RWD 디자인</h1>
-		<p>Figma 시안을 실서버 퍼블리싱 방식에 맞춰 만든 정적 화면입니다.</p>
-		<p class="note">미리보기용 화면이라 실서버 슬라이드(Swiper)·탭 기능 대신 비슷한 동작으로 움직입니다. 메인 화면의 "AI로 수정하기" &gt; "사이트 설정"에서 라운드/사각, 썸네일 비율, 브랜드 컬러를 바꿔 볼 수 있습니다.</p>
-	</div>
+	<header class="idx-hd">
+		<h1>STANDARD_RWD <span>디자인</span></h1>
+		<div class="idx-search" role="search">
+			<svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>
+			<label class="ir" for="idxSearch">화면·문서 검색</label>
+			<input type="text" id="idxSearch" placeholder="화면·문서 검색" autocomplete="off">
+			<button type="button" id="idxDel" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+		</div>
+		<a class="idx-repo" href="https://github.com/boleeten/std-rwd" target="_blank" rel="noopener">GitHub 저장소</a>
+	</header>
 	<!-- // 머리말 -->
 
-	<!-- 화면 -->
-	<div class="idx-sec">
-		<h2>화면</h2>
-		<!-- 페이지 목록 : common-claude/js/pv_links.js 의 PAGES 로 아래 스크립트가 그린다. 새 페이지는 그 파일에만 추가한다 -->
-		<div id="idxPages"></div>
-	</div>
-	<!-- // 화면 -->
+	<!-- 메뉴 : 아래 스크립트가 pv_links.js 의 묶음(GROUPS)으로 그린다 -->
+	<nav class="idx-nav" id="idxNav" aria-label="목록 고르기"></nav>
 
-	<!-- 문서 -->
-	<div class="idx-sec">
-		<h2>문서</h2>
-		<ul class="idx-docs">
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/styleguide.md" target="_blank" rel="noopener"><div><b>스타일가이드</b> <span>Figma 디자인 값: 색, 글자, 아이콘, 버튼, 탭, 분기점</span></div><i>styleguide.md</i></a></li>
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/codingguide.md" target="_blank" rel="noopener"><div><b>코딩가이드</b> <span>실서버 퍼블리싱 규칙과 메인·장바구니 구조</span></div><i>codingguide.md</i></a></li>
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/admin-plan.md" target="_blank" rel="noopener"><div><b>관리자 페이지 기획</b> <span>배너·상품·바로가기·기획전·GNB 관리 화면 구성 초안</span></div><i>admin-plan.md</i></a></li>
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/common-claude/js/pv_links.js" target="_blank" rel="noopener"><div><b>링크 목록</b> <span>페이지 목록과 버튼별 연결 주소. 첫 화면 목록도 이 파일로 그린다</span></div><i>pv_links.js</i></a></li>
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/common-claude/js/pv_products.js" target="_blank" rel="noopener"><div><b>상품 데이터</b> <span>케이스별 예시 상품과 장바구니 담기. 메인·상품상세·장바구니가 같이 쓴다</span></div><i>pv_products.js</i></a></li>
-			<li><a href="https://github.com/boleeten/std-rwd/blob/main/CLAUDE.md" target="_blank" rel="noopener"><div><b>작업 규칙</b> <span>Claude가 따르는 퍼블리싱 작업 순서와 규칙</span></div><i>CLAUDE.md</i></a></li>
+	<!-- 목록 : 페이지는 common-claude/js/pv_links.js 의 PAGES 로 그린다. 새 페이지는 그 파일에만 추가한다 -->
+	<main class="idx-cont">
+		<div class="idx-tool"><h2 id="idxTit"></h2><p id="idxCnt" aria-live="polite"></p></div>
+		<ul id="idxPages"></ul>
+		<ul id="idxDocs">
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/styleguide.md" target="_blank" rel="noopener">스타일가이드</a><p class="idx-row__desc"><span class="tag">문서</span>Figma 디자인 값: 색, 글자, 아이콘, 버튼, 탭, 분기점</p><span class="idx-row__path">styleguide.md</span></li>
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/codingguide.md" target="_blank" rel="noopener">코딩가이드</a><p class="idx-row__desc"><span class="tag">문서</span>실서버 퍼블리싱 규칙과 메인·장바구니 구조</p><span class="idx-row__path">codingguide.md</span></li>
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/admin-plan.md" target="_blank" rel="noopener">관리자 페이지 기획</a><p class="idx-row__desc"><span class="tag">문서</span>배너·상품·바로가기·기획전·GNB 관리 화면 구성 초안</p><span class="idx-row__path">admin-plan.md</span></li>
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/common-claude/js/pv_links.js" target="_blank" rel="noopener">링크 목록</a><p class="idx-row__desc"><span class="tag">문서</span>페이지 목록과 버튼별 연결 주소. 첫 화면 목록도 이 파일로 그린다</p><span class="idx-row__path">pv_links.js</span></li>
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/common-claude/js/pv_products.js" target="_blank" rel="noopener">상품 데이터</a><p class="idx-row__desc"><span class="tag">문서</span>케이스별 예시 상품과 장바구니 담기. 메인·상품상세·장바구니가 같이 쓴다</p><span class="idx-row__path">pv_products.js</span></li>
+			<li class="idx-row"><a class="idx-row__name" href="https://github.com/boleeten/std-rwd/blob/main/CLAUDE.md" target="_blank" rel="noopener">작업 규칙</a><p class="idx-row__desc"><span class="tag">문서</span>Claude가 따르는 퍼블리싱 작업 순서와 규칙</p><span class="idx-row__path">CLAUDE.md</span></li>
 		</ul>
-	</div>
-	<!-- // 문서 -->
-
-	<p class="idx-foot">저장소: <a href="https://github.com/boleeten/std-rwd" target="_blank" rel="noopener">github.com/boleeten/std-rwd</a></p>
+		<p class="idx-empty" id="idxEmpty" hidden></p>
+		<p class="idx-note">Figma 시안을 실서버 퍼블리싱 방식에 맞춰 만든 정적 화면입니다. 미리보기용이라 실서버 슬라이드(Swiper)·탭 기능 대신 비슷한 동작으로 움직입니다.<br>메인 화면의 "AI로 수정하기" &gt; "사이트 설정"에서 라운드/사각, 썸네일 비율, 브랜드 컬러를 바꿔 볼 수 있습니다.</p>
+	</main>
 </div>
-<script src="common-claude/js/pv_links.js?v=20261222c"></script>
+<script src="common-claude/js/pv_links.js?v=20261223a"></script>
 <script>
-	/* 페이지 목록 그리기 : pv_links.js 의 묶음(GROUPS)과 페이지(PAGES)를 읽어 만든다 */
 	(function () {
-		var L = window.pvLinks, box = document.getElementById('idxPages');
-		if (!L || !box) return;
+		var L = window.pvLinks || { groups: [], pages: {}, repo: '' };
+		function $(id) { return document.getElementById(id); }
 		var TAG = { rwd: '반응형', pc: 'PC', draft: '작업중' };
 		function el(tag, cls, text) {
 			var e = document.createElement(tag);
@@ -102,31 +147,78 @@
 			if (text != null) e.textContent = text;
 			return e;
 		}
+		function icon(n) {
+			var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+			s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#ic-' + n); s.appendChild(u);
+			return s;
+		}
+		/* 화면 목록 */
 		L.groups.forEach(function (g) {
-			var list = Object.keys(L.pages).map(function (k) { return L.pages[k]; })
-				.filter(function (p) { return p.group === g && p.path; });
-			var wrap = el('div', 'idx-group');
-			var h3 = el('h3', null, g + ' ');
-			h3.appendChild(el('span', 'cnt', String(list.length)));
-			wrap.appendChild(h3);
-			var ul = el('ul');
-			if (!list.length) ul.appendChild(el('li', 'idx-empty', '아직 만든 화면이 없습니다.'));
-			list.forEach(function (p) {
-				var li = el('li', 'idx-row'), info = el('div', 'idx-row__info'), top = el('div', 'idx-row__top');
-				top.appendChild(el('h4', null, p.name));
-				if (TAG[p.tag]) top.appendChild(el('span', 'tag ' + p.tag, TAG[p.tag]));
-				info.appendChild(top);
-				if (p.desc) info.appendChild(el('p', null, p.desc));
-				info.appendChild(el('span', 'path', p.path));
-				var btns = el('div', 'idx-row__btns');
-				var view = el('a', 'view', '화면 보기'); view.href = p.path;
-				var code = el('a', null, '코드 보기'); code.href = L.repo + p.path; code.target = '_blank'; code.rel = 'noopener';
+			Object.keys(L.pages).forEach(function (k) {
+				var p = L.pages[k];
+				if (p.group !== g || !p.path) return;
+				var li = el('li', 'idx-row'), name = el('a', 'idx-row__name', p.name), desc = el('p', 'idx-row__desc');
+				li.setAttribute('data-g', g);
+				name.href = p.path;
+				desc.appendChild(el('span', 'tag', g));
+				if (TAG[p.tag]) desc.appendChild(el('span', 'tag ' + p.tag, TAG[p.tag]));
+				desc.appendChild(document.createTextNode(p.desc || ''));
+				if (p.desc) desc.title = p.desc;
+				var btns = el('div', 'idx-row__btns'), view = el('a', null, '화면 보기'), code = el('a', null, '코드 보기');
+				view.href = p.path; code.href = L.repo + p.path; code.target = '_blank'; code.rel = 'noopener';
 				btns.appendChild(view); btns.appendChild(code);
-				li.appendChild(info); li.appendChild(btns); ul.appendChild(li);
+				[name, desc, el('span', 'idx-row__path', p.path), btns].forEach(function (x) { li.appendChild(x); });
+				$('idxPages').appendChild(li);
 			});
-			wrap.appendChild(ul);
-			box.appendChild(wrap);
 		});
+		var pages = [].slice.call($('idxPages').children), docs = [].slice.call($('idxDocs').children);
+		docs.forEach(function (li) { li.setAttribute('data-g', '문서'); });
+
+		/* 메뉴 : 전체 화면 / 문서 / 묶음별 */
+		var cur = '전체 화면', word = '';
+		function count(g) { return pages.filter(function (li) { return li.getAttribute('data-g') === g; }).length; }
+		function menu(list) {
+			var ul = el('ul');
+			list.forEach(function (m) {
+				var li = el('li'), b = el('button');
+				b.type = 'button'; b.setAttribute('data-m', m[0]);
+				b.appendChild(icon(m[1])); b.appendChild(el('span', null, m[0])); b.appendChild(el('b', null, String(m[2])));
+				li.appendChild(b); ul.appendChild(li);
+			});
+			$('idxNav').appendChild(ul);
+		}
+		$('idxNav').appendChild(el('h2', null, '목록'));
+		menu([['전체 화면', 'all', pages.length], ['문서', 'doc', docs.length]]);
+		$('idxNav').appendChild(el('h2', null, '화면 종류'));
+		menu(L.groups.map(function (g) { return [g, 'label', count(g)]; }));
+
+		/* 검색어가 있으면 화면과 문서 전체에서 찾는다 */
+		function draw() {
+			var n = 0;
+			pages.concat(docs).forEach(function (li) {
+				var g = li.getAttribute('data-g');
+				var on = word ? li.textContent.toLowerCase().indexOf(word) > -1 : cur === '전체 화면' ? g !== '문서' : g === cur;
+				li.hidden = !on;
+				if (on) n++;
+			});
+			[].forEach.call($('idxNav').querySelectorAll('button'), function (b) {
+				if (!word && b.getAttribute('data-m') === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+			});
+			$('idxTit').textContent = word ? '검색 결과' : cur;
+			$('idxCnt').textContent = n + '개';
+			$('idxEmpty').hidden = n > 0;
+			$('idxEmpty').textContent = word ? '검색 결과가 없습니다.' : '아직 만든 화면이 없습니다.';
+			$('idxDel').hidden = !$('idxSearch').value;
+		}
+		$('idxNav').addEventListener('click', function (e) {
+			var b = e.target.closest('[data-m]');
+			if (!b) return;
+			cur = b.getAttribute('data-m'); word = ''; $('idxSearch').value = '';
+			draw();
+		});
+		$('idxSearch').addEventListener('input', function () { word = this.value.trim().toLowerCase(); draw(); });
+		$('idxDel').addEventListener('click', function () { $('idxSearch').value = ''; word = ''; draw(); $('idxSearch').focus(); });
+		draw();
 	})();
 </script>
 </body>

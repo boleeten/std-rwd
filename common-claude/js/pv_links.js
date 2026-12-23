@@ -32,7 +32,7 @@
 		login:  { name: '로그인', group: '', tag: 'rwd', path: '', desc: '' },
 		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' },
 		admin:  { name: '관리자 (UI 데모)', group: '관리자', tag: 'pc', path: 'admin-claude/admin.html',
-		          desc: '메인 코너 관리 목록 + Figma 등록/관리 팝업 4종(이미지, 바로가기, 상품, 기획전). 저장 기능 없음. 왼쪽 메뉴·목록·GNB·사이트 설정 화면은 Figma가 없어 임시 디자인.' }
+		          desc: 'Gmail 컨셉의 관리자 화면. 메인 코너 목록, 등록/관리 팝업 4종(이미지, 바로가기, 상품, 기획전), GNB 메뉴, 사이트 설정. 저장 기능 없음.' }
 	};
 
 	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
