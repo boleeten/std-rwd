@@ -364,6 +364,7 @@
 	/* 브랜드 특가 */
 	.visual-banner.expand-gds .swiper-container > ul{gap:7px}
 	.visual-banner.expand-gds .swiper-slide{width:310px}
+	.visual-banner.expand-gds .gdsList.ssd .gdImg{width:90px} /* 모바일 썸네일 90 (태블릿 80) */
 	.visual-banner.expand-gds .visual-txt__tit{font-size:20px;line-height:28px}
 
 	/* 띠배너 : 화면 끝까지, 점 표시 */
