@@ -74,7 +74,6 @@
 		clearTimeout(toastTimer);
 		toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
 	}
-	function dirty() { $$('[data-act="save"]').forEach(function (b) { b.disabled = false; }); }
 
 	/* 끌어서 순서 바꾸기 : 손잡이를 누른 채 위아래로 움직인다 (마우스·터치 공통) */
 	function sortable(box, itemSel, handleSel, onEnd) {
@@ -188,7 +187,6 @@
 		tr.classList.toggle('is-off', !e.target.checked);
 		$('.adm-row__show em', tr).textContent = e.target.checked ? '노출' : '숨김';
 		syncRows();
-		dirty();
 	});
 	cornerBox.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-open]');
@@ -197,7 +195,7 @@
 		var tr = e.target.closest('tr');
 		if (tr && !e.target.closest('label, input, .adm-handle, .adm-row__tabs')) openPop(+tr.getAttribute('data-i'), 0, $('.adm-row__open', tr));
 	});
-	sortable(cornerBox, 'tr', '.adm-handle', function (order) { reorder(corners, order); renderCorners(); dirty(); });
+	sortable(cornerBox, 'tr', '.adm-handle', function (order) { reorder(corners, order); renderCorners(); });
 
 	/* 검색 : 코너 이름, 종류, 탭 이름. 걸러 보는 동안은 순서를 바꿀 수 없다 */
 	function filter(w, t) {
@@ -421,8 +419,7 @@
 			renderCorners();
 			cur.opener = $('[data-open="' + cur.ci + '"][data-tab="' + cur.tab + '"]');
 			closePop();
-			dirty();
-			toast(name + ' 내용을 바꿨습니다 (저장 전)');
+			toast(name + ' 내용을 바꿨습니다 (데모라 저장되지 않음)');
 		}
 	});
 
@@ -472,21 +469,20 @@
 	['gnbCate', 'gnbShop'].forEach(function (id) {
 		var box = $('#' + id);
 		renderGnb(id);
-		box.addEventListener('input', function (e) { if (e.target.getAttribute('data-g') === 'name') { gnb[id][itemOf(e.target)].name = e.target.value; dirty(); } });
+		box.addEventListener('input', function (e) { if (e.target.getAttribute('data-g') === 'name') { gnb[id][itemOf(e.target)].name = e.target.value; } });
 		box.addEventListener('change', function (e) {
 			var g = e.target.getAttribute('data-g'), m = gnb[id][itemOf(e.target)];
 			if (g === 'page') m.page = e.target.value;
 			if (g === 'show') { m.show = e.target.checked; e.target.closest('li').classList.toggle('is-off', !m.show); }
-			dirty();
 		});
-		box.addEventListener('click', function (e) { if (e.target.getAttribute('data-g') === 'del') { gnb[id].splice(itemOf(e.target), 1); renderGnb(id); dirty(); } });
-		sortable(box, 'li', '.adm-handle', function (order) { reorder(gnb[id], order); renderGnb(id); dirty(); });
+		box.addEventListener('click', function (e) { if (e.target.getAttribute('data-g') === 'del') { gnb[id].splice(itemOf(e.target), 1); renderGnb(id); } });
+		sortable(box, 'li', '.adm-handle', function (order) { reorder(gnb[id], order); renderGnb(id); });
 	});
 	$$('[data-add]').forEach(function (b) {
 		b.addEventListener('click', function () {
 			var id = b.getAttribute('data-add');
 			gnb[id].push({ name: '새 메뉴', page: '', show: true });
-			renderGnb(id); dirty();
+			renderGnb(id);
 			var inp = $('#' + id + ' li:last-child .apop-inp'); inp.focus(); inp.select();
 		});
 	});
@@ -507,10 +503,9 @@
 	$('#colorChips').addEventListener('click', function (e) {
 		var b = e.target.closest('[data-color]');
 		if (!b) return;
-		curColor = b.getAttribute('data-color'); renderChips(); dirty();
+		curColor = b.getAttribute('data-color'); renderChips();
 		$('[data-color="' + curColor + '"]').focus();
 	});
-	$$('.adm-set input').forEach(function (inp) { inp.addEventListener('change', dirty); });
 
 	/* ----------------------------------------------------------------------
 	   4. 페이지·링크 (임시) : pv_links.js 내용 그대로
@@ -526,10 +521,9 @@
 		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="is-right">' + esc(r[1]) + '</td></tr>'; }).join('');
 	})();
 
-	/* 저장 / 되돌리기 : 데모 */
+	/* 되돌리기 : 데모 */
 	document.addEventListener('click', function (e) {
 		var act = e.target.getAttribute && e.target.getAttribute('data-act');
-		if (act === 'save') toast('데모 화면이라 저장되지 않습니다');
 		if (act === 'demo') toast('데모 화면이라 되돌리지 않습니다');
 	});
 
