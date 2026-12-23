@@ -6,7 +6,7 @@
 <title>STANDARD_V3 | 관리자 (UI 데모)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <!-- [신규] 관리자 UI 데모 전용. 저장 기능 없음, 실서버에 올리지 않는다 -->
-<link rel="stylesheet" href="css/admin.css?v=20261223i">
+<link rel="stylesheet" href="css/admin.css?v=20261223j">
 </head>
 <body>
 <!-- 아이콘 (관리자 틀 전용, 직접 그림) -->
@@ -39,7 +39,7 @@
 			<button type="button" class="adm-icbtn" id="admSearchDel" aria-label="검색어 지우기" hidden><svg class="adm-ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
 		</div>
 		<div class="adm-hd__util">
-			<span class="adm-hd__badge">UI 데모 · 사이트 설정만 저장</span>
+			<span class="adm-hd__badge">UI 데모 · GNB 메뉴와 사이트 설정만 저장</span>
 			<a class="adm-hd__view" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
 			<a class="adm-hd__view adm-hd__view--ln" href="../index.html">목록보기</a>
 		</div>
@@ -79,22 +79,27 @@
 			<p class="adm-empty" id="rowEmpty" hidden>검색 결과가 없습니다.</p>
 		</section>
 
-		<!-- GNB 메뉴 관리 (임시 화면) -->
+		<!-- GNB 메뉴 관리 (Figma 없음) : 저장하면 모든 방문자에게 보인다 -->
 		<section class="adm-view" data-view="gnb" hidden>
 			<div class="adm-view__hd">
 				<h2>GNB 메뉴 관리</h2>
-				<p>상단 메뉴의 이름, 연결 페이지, 순서, 노출을 바꿉니다. Figma 디자인이 없어 기능 확인용으로만 만들었습니다.</p>
+				<p>저장하면 패션 메인과 장바구니의 PC 상단 메뉴가 모든 방문자에게 바뀝니다. 한 줄에 다 안 들어가는 대카테고리는 전체 카테고리에만 나옵니다.</p>
 			</div>
 			<div class="adm-box">
-				<h3 class="adm-box__tit">카테고리 메뉴 <span>(왼쪽)</span></h3>
+				<h3 class="adm-box__tit">대카테고리 <span>(왼쪽) 중카테고리를 넣으면 메뉴를 누를 때 목록이 열리고, 없으면 연결 페이지로 바로 갑니다.</span></h3>
 				<ul class="adm-gnb" id="gnbCate"></ul>
-				<button type="button" class="adm-chipbtn adm-gnb__add" data-add="gnbCate">+ 메뉴 추가</button>
+				<button type="button" class="adm-chipbtn adm-gnb__add" data-add="gnbCate">+ 대카테고리 추가</button>
 			</div>
 			<div class="adm-box">
 				<h3 class="adm-box__tit">쇼핑 메뉴 <span>(오른쪽)</span></h3>
 				<ul class="adm-gnb" id="gnbShop"></ul>
 				<button type="button" class="adm-chipbtn adm-gnb__add" data-add="gnbShop">+ 메뉴 추가</button>
 			</div>
+			<form class="adm-set__save adm-gnb__save" id="gnbForm">
+				<p id="gnbState" role="status"></p>
+				<button type="button" class="adm-set__undo" id="gnbUndo" hidden>되돌리기</button>
+				<button type="submit" class="apop-ok" id="gnbSave">저장</button>
+			</form>
 		</section>
 
 		<!-- 사이트 설정 : 고르면 이 브라우저에 먼저 적용, "모두에게 적용"을 누르면 모든 방문자에게 저장 -->
@@ -207,7 +212,8 @@
 <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
 
 <script src="../common-claude/js/pv_point.js?v=20261223b"></script>
-<script src="../common-claude/js/pv_links.js?v=20261222c"></script>
-<script src="js/admin.js?v=20261223f"></script>
+<script src="../common-claude/js/pv_links.js?v=20261223a"></script>
+<script src="../common-claude/js/pv_gnb.js?v=20261223a"></script>
+<script src="js/admin.js?v=20261223g"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    [신규] 관리자 UI 데모 (미리보기 전용 · 실서버에 올리지 않음)
-   - 저장 기능 없음. 바꾼 내용은 이 화면에서만 보이고 새로고침하면 처음으로 돌아간다.
+   - 저장되는 것은 GNB 메뉴 관리와 사이트 설정뿐이다. 나머지는 이 화면에서만 보이고 새로고침하면 처음으로 돌아간다.
    - 데이터는 아래 견본(DATA)이다. 실제로는 data/main.json 등에서 읽는다 (admin-plan.md 3장).
    ========================================================================== */
 (function () {
@@ -51,10 +51,6 @@
 		if (c.tabs) { c.tabItems = c.tabs.map(function () { return clone(c.items); }); delete c.items; }
 	});
 
-	var gnb = {
-		gnbCate: ['대카테고리1', '대카테고리2', '대카테고리3', '대카테고리4', '대카테고리5', '대카테고리6', '대카테고리7', '대카테고리8'].map(function (n) { return { name: n, page: '', show: true }; }),
-		gnbShop: [{ name: '기획전', page: '', show: true }, { name: '이벤트', page: '', show: true }, { name: 'SALE', page: '', show: true }]
-	};
 
 	/* ----------------------------------------------------------------------
 	   공통 도구
@@ -447,45 +443,148 @@
 	});
 
 	/* ----------------------------------------------------------------------
-	   2. GNB 메뉴 관리 (임시)
+	   2. GNB 메뉴 관리 : "저장"을 누르면 서버(/server/api/gnb.js)가 common-claude/gnb.json 에 저장하고,
+	      패션 메인과 장바구니가 그 파일로 상단 메뉴를 그린다 (common-claude/js/pv_gnb.js)
 	   ---------------------------------------------------------------------- */
-	function pageOptions(sel) {
-		return '<option value="">연결 안 함</option>' + Object.keys(PAGES).map(function (k) {
-			return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(PAGES[k].name) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
-		}).join('');
-	}
-	function renderGnb(id) {
-		$('#cnt-gnb').textContent = gnb.gnbCate.length + gnb.gnbShop.length;
-		$('#' + id).innerHTML = gnb[id].map(function (m, i) {
-			return '<li data-i="' + i + '"' + (m.show ? '' : ' class="is-off"') + '>' +
-				'<span class="adm-handle" aria-hidden="true" title="끌어서 순서 바꾸기"></span>' +
-				'<input type="text" class="apop-inp" data-g="name" value="' + esc(m.name) + '" aria-label="메뉴 이름">' +
-				'<select class="apop-sel is-val" data-g="page" aria-label="연결 페이지">' + pageOptions(m.page) + '</select>' +
-				'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>' +
-				'<button type="button" class="apop-del" data-g="del" aria-label="' + esc(m.name) + ' 삭제"></button>' +
-			'</li>';
-		}).join('');
-	}
-	['gnbCate', 'gnbShop'].forEach(function (id) {
-		var box = $('#' + id);
-		renderGnb(id);
-		box.addEventListener('input', function (e) { if (e.target.getAttribute('data-g') === 'name') { gnb[id][itemOf(e.target)].name = e.target.value; } });
-		box.addEventListener('change', function (e) {
-			var g = e.target.getAttribute('data-g'), m = gnb[id][itemOf(e.target)];
-			if (g === 'page') m.page = e.target.value;
-			if (g === 'show') { m.show = e.target.checked; e.target.closest('li').classList.toggle('is-off', !m.show); }
+	(function () {
+		var API = 'https://std-rwd-claude-edit.vercel.app/api/gnb'; // 암호를 묻지 않는다 (2026-12-23 디자이너 결정)
+		var LIMIT = { gnbCate: 12, gnbShop: 6, sub: 10, item: 30, menu: 12, name: 40 }; // 서버와 같은 값
+		var GNB = window.pvGnb;
+		if (!GNB) return;
+		var $save = $('#gnbSave'), $undo = $('#gnbUndo'), $state = $('#gnbState'), busy = false;
+		var gnb, base, saved; // gnb : 지금 입력한 메뉴, base : 불러온 메뉴의 번호(v), saved : 불러온 내용(바뀐 것이 있는지 비교)
+		function row(name) { return { name: name, page: '', show: true, sub: [] }; }
+		function load() {
+			var o = GNB.get();
+			base = o ? o.v : 0;
+			gnb = o ? { gnbCate: clone(o.cate), gnbShop: clone(o.shop) } : { gnbCate: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return row('대카테고리' + n); }), gnbShop: ['기획전', '이벤트', 'SALE'].map(row) };
+			saved = JSON.stringify(data());
+			render('gnbCate'); render('gnbShop'); drawSave();
+		}
+		function data() { // 보낼 내용 : 펼침 상태(open)는 빼고, 이름 앞뒤 빈칸과 빈 줄을 지운다
+			function menu(m) { return { name: m.name.trim(), page: m.page || '', show: m.show !== false }; }
+			return {
+				cate: gnb.gnbCate.map(function (m) {
+					var o = menu(m);
+					o.sub = m.sub.map(function (x) { return { name: x.name.trim(), items: x.items.map(function (t) { return t.trim(); }).filter(Boolean) }; });
+					return o;
+				}),
+				shop: gnb.gnbShop.map(menu)
+			};
+		}
+		function dirty() { return JSON.stringify(data()) !== saved; }
+		function drawSave() {
+			var d = dirty();
+			$state.textContent = busy ? '저장하는 중입니다.' : d ? '저장하지 않은 내용이 있습니다.' : base ? '지금 메뉴가 모든 방문자에게 적용되어 있습니다.' : '아직 저장한 메뉴가 없어 예시 메뉴가 보입니다. 저장하면 예시 중·소카테고리는 사라지고 여기 입력한 것만 나옵니다.';
+			$save.disabled = busy || !d;
+			$undo.hidden = !d; $undo.disabled = busy;
+			$('#cnt-gnb').textContent = gnb.gnbCate.length + gnb.gnbShop.length;
+		}
+		function pageOptions(sel) {
+			return '<option value="">연결 안 함</option>' + Object.keys(PAGES).map(function (k) {
+				return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(PAGES[k].name) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
+			}).join('');
+		}
+		function subHtml(m) {
+			return '<div class="adm-gnb__sub">' +
+				(m.sub.length ? m.sub.map(function (x, k) {
+					return '<div class="adm-gnb__s" data-s="' + k + '">' +
+						'<input type="text" class="apop-inp" data-g="sname" maxlength="' + LIMIT.name + '" value="' + esc(x.name) + '" placeholder="중카테고리명" aria-label="중카테고리명">' +
+						'<textarea class="apop-inp" data-g="items" rows="' + Math.min(10, Math.max(3, x.items.length + 1)) + '" placeholder="소카테고리명 (한 줄에 하나씩)" aria-label="' + esc(x.name) + ' 소카테고리명, 한 줄에 하나씩">' + esc(x.items.join('\n')) + '</textarea>' +
+						'<button type="button" class="apop-del" data-g="sdel" aria-label="' + esc(x.name) + ' 삭제"></button>' +
+					'</div>';
+				}).join('') : '<p class="adm-gnb__none">중카테고리가 없습니다.</p>') +
+				'<button type="button" class="adm-chipbtn" data-g="sadd">+ 중카테고리 추가</button></div>';
+		}
+		function render(id) {
+			$('#' + id).innerHTML = gnb[id].map(function (m, i) {
+				return '<li data-i="' + i + '"' + (m.show ? '' : ' class="is-off"') + '><div class="adm-gnb__row">' +
+					'<span class="adm-handle" aria-hidden="true" title="끌어서 순서 바꾸기"></span>' +
+					'<input type="text" class="apop-inp" data-g="name" maxlength="' + LIMIT.menu + '" value="' + esc(m.name) + '" placeholder="메뉴 이름" aria-label="메뉴 이름">' +
+					'<select class="apop-sel is-val" data-g="page" aria-label="연결 페이지">' + pageOptions(m.page) + '</select>' +
+					'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>' +
+					(id === 'gnbCate' ? '<button type="button" class="adm-chipbtn adm-gnb__more" data-g="more" aria-expanded="' + !!m.open + '">중·소카테고리<b>' + m.sub.length + '</b></button>' : '<span></span>') +
+					'<button type="button" class="apop-del" data-g="del" aria-label="' + esc(m.name) + ' 삭제"></button></div>' +
+					(m.open ? subHtml(m) : '') +
+				'</li>';
+			}).join('');
+		}
+		function subOf(el) { return +el.closest('[data-s]').getAttribute('data-s'); }
+		function focusIn(id, i, sel) { var n = $$('#' + id + ' > li')[i], t = n && $$(sel, n).pop(); if (t) { t.focus(); if (t.select) t.select(); } }
+		['gnbCate', 'gnbShop'].forEach(function (id) {
+			var box = $('#' + id);
+			box.addEventListener('input', function (e) {
+				var g = e.target.getAttribute('data-g'), m = gnb[id][itemOf(e.target)];
+				e.target.classList.remove('is-err');
+				if (g === 'name') m.name = e.target.value;
+				if (g === 'sname') m.sub[subOf(e.target)].name = e.target.value;
+				if (g === 'items') m.sub[subOf(e.target)].items = e.target.value.split(/\r?\n/);
+				drawSave();
+			});
+			box.addEventListener('change', function (e) {
+				var g = e.target.getAttribute('data-g'), m = gnb[id][itemOf(e.target)];
+				if (g === 'page') m.page = e.target.value;
+				if (g === 'show') { m.show = e.target.checked; e.target.closest('li').classList.toggle('is-off', !m.show); }
+				drawSave();
+			});
+			box.addEventListener('click', function (e) {
+				var b = e.target.closest('button[data-g]'); if (!b) return;
+				var g = b.getAttribute('data-g'), i = itemOf(b), m = gnb[id][i];
+				if (g === 'del') { gnb[id].splice(i, 1); render(id); }
+				if (g === 'more') { m.open = !m.open; render(id); focusIn(id, i, '.adm-gnb__more'); }
+				if (g === 'sdel') { m.sub.splice(subOf(b), 1); render(id); focusIn(id, i, '[data-g="sadd"]'); }
+				if (g === 'sadd') {
+					if (m.sub.length >= LIMIT.sub) { toast('중카테고리는 ' + LIMIT.sub + '개까지 넣을 수 있습니다'); return; }
+					m.sub.push({ name: '', items: [] }); render(id); focusIn(id, i, '[data-g="sname"]');
+				}
+				drawSave();
+			});
+			sortable(box, 'li', '.adm-handle', function (order) { reorder(gnb[id], order); render(id); drawSave(); });
 		});
-		box.addEventListener('click', function (e) { if (e.target.getAttribute('data-g') === 'del') { gnb[id].splice(itemOf(e.target), 1); renderGnb(id); } });
-		sortable(box, 'li', '.adm-handle', function (order) { reorder(gnb[id], order); renderGnb(id); });
-	});
-	$$('[data-add]').forEach(function (b) {
-		b.addEventListener('click', function () {
-			var id = b.getAttribute('data-add');
-			gnb[id].push({ name: '새 메뉴', page: '', show: true });
-			renderGnb(id);
-			var inp = $('#' + id + ' li:last-child .apop-inp'); inp.focus(); inp.select();
+		$$('[data-add]').forEach(function (b) {
+			b.addEventListener('click', function () {
+				var id = b.getAttribute('data-add');
+				if (gnb[id].length >= LIMIT[id]) { toast('메뉴는 ' + LIMIT[id] + '개까지 넣을 수 있습니다'); return; }
+				gnb[id].push(row('')); render(id); drawSave();
+				focusIn(id, gnb[id].length - 1, '[data-g="name"]');
+			});
 		});
-	});
+		function wrong() { // 저장 전 확인 : 이름이 비었거나 소카테고리가 너무 많거나 길면 그 칸을 보여 준다
+			var bad = null;
+			gnb.gnbCate.forEach(function (m) { if (m.sub.some(function (x) { var n = x.items.filter(function (t) { return t.trim(); }); return !x.name.trim() || n.length > LIMIT.item || n.some(function (t) { return Array.from(t.trim()).length > LIMIT.name; }); })) m.open = true; });
+			render('gnbCate'); render('gnbShop');
+			$$('#gnbCate [data-g="name"],#gnbCate [data-g="sname"],#gnbCate [data-g="items"],#gnbShop [data-g="name"]').forEach(function (n) {
+				var msg = '', t = n.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+				if (n.getAttribute('data-g') !== 'items') msg = t.length ? '' : '이름을 넣어 주세요';
+				else if (t.length > LIMIT.item) msg = '소카테고리는 ' + LIMIT.item + '개까지 넣을 수 있습니다';
+				else if (t.some(function (x) { return Array.from(x).length > LIMIT.name; })) msg = '소카테고리명은 ' + LIMIT.name + '자까지 넣을 수 있습니다';
+				if (msg) { n.classList.add('is-err'); bad = bad || { el: n, msg: msg }; }
+			});
+			if (bad) { bad.el.focus(); toast(bad.msg); }
+			return !!bad;
+		}
+		$undo.addEventListener('click', function () { load(); toast('저장된 메뉴로 되돌렸습니다'); });
+		$('#gnbForm').addEventListener('submit', function (e) {
+			e.preventDefault();
+			if ($save.disabled || wrong()) return;
+			var body = data(), sent = JSON.stringify(body);
+			body.base = base; busy = true; drawSave();
+			fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+				return r.json().catch(function () { return {}; }).then(function (d) {
+					if (!r.ok || !d.gnb) throw new Error(d.error || '저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+					busy = false; base = d.gnb.v; saved = sent; // 저장하는 동안 더 입력한 내용은 그대로 둔다
+					GNB.use(d.gnb); drawSave();
+					toast('저장했습니다. 1~2분 뒤부터 모두에게 보입니다');
+				});
+			}).catch(function (err) {
+				busy = false; drawSave();
+				toast(err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요' : err.message);
+			});
+		});
+		GNB.onChange(function (o) { if (o.v !== base && !busy && !dirty()) load(); }); // 새 메뉴를 읽으면 다시 그린다. 입력하던 내용이 있으면 건드리지 않는다
+		window.addEventListener('beforeunload', function (e) { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+		load();
+	})();
 
 	/* ----------------------------------------------------------------------
 	   3. 사이트 설정 : 고르는 즉시 이 브라우저의 메인·장바구니에 적용된다 (common-claude/js/pv_point.js).

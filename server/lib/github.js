@@ -28,6 +28,8 @@ export const pageOfTitle = (title) => Object.keys(PAGES).find((k) => title.inclu
 export const LINKS_PATH = "common-claude/js/pv_links.js";
 export const SITE_PATH = "common-claude/site.json";
 export const SITE_PREFIX = "관리자: 사이트 설정 저장";
+export const GNB_PATH = "common-claude/gnb.json";
+export const GNB_PREFIX = "관리자: GNB 메뉴 저장";
 export const SAVE_PREFIX = "메인: Claude 수정 저장";
 export const LINK_PREFIX = "메인: 링크 저장";
 export const REVERT_PREFIX = "메인: Claude 수정 되돌림";

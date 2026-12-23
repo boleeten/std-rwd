@@ -13,7 +13,7 @@
 
 	/* 중카테고리 : 대카테고리를 누르면 바로 아래 */
 	.gnb .has-sub{position:relative}
-	.gnb .js-sub{display:block;padding:16px 0;line-height:22px;white-space:nowrap}
+	.gnb .js-sub,.gnb > li > a{display:block;padding:16px 0;line-height:22px;white-space:nowrap}
 	.gnb .js-sub[aria-expanded="true"]{color:#181a1d}
 	.hd-sub{position:absolute;left:0;top:100%;z-index:5;width:200px;padding:11px 1px 11px 11px;border:1px solid #ecedf2;border-radius:4px;background:#fff;box-shadow:2px 6px 24px rgba(0,0,0,.12);font-size:14px;color:#181a1d}
 	.std-round .hd-sub{border-radius:16px}
@@ -30,16 +30,16 @@
 	.hd-mega.is-open{display:block}
 	.hd-mega__in{display:flex;max-width:1420px;margin:0 auto}
 	.hd-mega a{display:block;padding:6px 4px;border-radius:2px}
-	.hd-mega a:hover{background:#f8f8fa}
+	.hd-mega a:hover,.hd-mega__lst a.is-on{background:#f8f8fa}
 	.hd-mega__lst{flex:none;width:170px;padding-right:20px;font-weight:600}
 	.hd-mega__lst a{padding:10px 4px}
-	.hd-mega__lst a:hover:after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px;vertical-align:-1px}
-	.hd-mega__col{flex:0 1 178px;min-width:0;padding:0 20px;color:#74767c}
-	.hd-mega__lst + .hd-mega__col{flex-basis:186px}
+	.hd-mega__lst a:hover:after,.hd-mega__lst a.is-on:after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px;vertical-align:-1px}
+	.hd-mega__cols{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,186px) repeat(4,minmax(0,178px));align-content:start;row-gap:16px} /* 한 줄에 5칸, 넘으면 다음 줄 */
+	.hd-mega__col{min-width:0;padding:0 20px;color:#74767c}
 	.hd-mega__col strong{display:block;color:#181a1d}
 	.hd-mega__col strong a{padding:12px 4px 8px}
 	.hd-mega__col ul a:hover{color:#181a1d}
-	.hd-mega__bn{flex:none;width:275px;margin:10px 0 0 auto}
+	.hd-mega__bn{flex:none;width:275px;margin:10px 0 0}
 	.hd-mega__bn a,.hd-mega__bn a:hover{padding:0;background:none}
 	.hd-mega__bn img{width:275px;height:160px;border-radius:4px;object-fit:cover;object-position:50% 56%}
 	.std-round .hd-mega__bn img{border-radius:12px}

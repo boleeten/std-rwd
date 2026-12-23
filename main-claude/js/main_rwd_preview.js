@@ -115,11 +115,12 @@ $(function () {
 	});
 
 	/* 6-1. PC 헤더 레이어 : 전체 카테고리(삼선), 중카테고리(대카테고리), 최근 본 상품. 한 번에 하나만 열린다 */
-	var $mega = $('.hd-mega'), $subs = $('.gnb .has-sub'), $rc = $('.hd-recent');
-	$subs.find('.hd-sub:empty').html($subs.find('.hd-sub').first().html()); // 빈 상자는 첫 번째 내용을 복사해 보여 줌
+	var $mega = $('.hd-mega'), $rc = $('.hd-recent');
+	function subs() { return $('.gnb .has-sub'); } // 관리자에서 저장한 메뉴로 다시 그려질 수 있어 그때그때 찾는다 (pv_gnb.js)
+	subs().find('.hd-sub:empty').html(subs().find('.hd-sub').first().html()); // 빈 상자는 첫 번째 내용을 복사해 보여 줌
 	function mega(on) { $mega.toggleClass('is-open', on); $('.js-mega').attr('aria-expanded', String(on)); }
 	function sub($li) { // $li 만 열고 나머지는 닫는다 ($li 가 없으면 모두 닫기)
-		$subs.each(function () { var on = !!$li && $li[0] === this; $(this).toggleClass('is-open', on).children('.js-sub').attr('aria-expanded', String(on)); });
+		subs().each(function () { var on = !!$li && $li[0] === this; $(this).toggleClass('is-open', on).children('.js-sub').attr('aria-expanded', String(on)); });
 	}
 	function recent(on) {
 		if (on === $rc.hasClass('is-open')) return;
@@ -127,7 +128,7 @@ $(function () {
 		$(on ? '.js-recent-close' : '.js-recent')[0].focus();
 	}
 	$('.js-mega').on('click', function () { var on = !$mega.hasClass('is-open'); sub(); mega(on); });
-	$('.js-sub').on('click', function () { var $li = $(this).parent(); mega(false); sub($li.hasClass('is-open') ? null : $li); });
+	$('.gnb').on('click', '.js-sub', function () { var $li = $(this).parent(); mega(false); sub($li.hasClass('is-open') ? null : $li); });
 	$('.js-recent').on('click', function () { mega(false); sub(); recent(true); });
 	$('.js-recent-close').on('click', function () { recent(false); });
 	$rc.on('click', '.del', function (e) {
@@ -137,7 +138,7 @@ $(function () {
 		$rc.toggleClass('is-none', !$rc.find('li').length);
 		($to[0] || $('.js-recent-close')[0]).focus();
 	});
-	$('.hd-mega, .hd-sub, .hd-recent').on('click', 'a[href="#"]', function (e) { e.preventDefault(); }); // 주소 없는 링크를 눌러도 맨 위로 튀지 않게
+	$('.hd-mega, .head-gnb, .hd-recent').on('click', 'a[href="#"]', function (e) { e.preventDefault(); }); // 주소 없는 링크를 눌러도 맨 위로 튀지 않게
 	$(document).on('click', function (e) {
 		var $t = $(e.target);
 		if (!$t.closest('.hd-mega, .js-mega').length) mega(false);
@@ -146,7 +147,7 @@ $(function () {
 	}).on('keydown', function (e) {
 		if (e.key !== 'Escape') return;
 		if ($mega.hasClass('is-open')) { mega(false); $('.js-mega')[0].focus(); }
-		if ($subs.filter('.is-open').length) { var $b = $subs.filter('.is-open').children('.js-sub'); sub(); $b[0].focus(); }
+		if (subs().filter('.is-open').length) { var $b = subs().filter('.is-open').children('.js-sub'); sub(); $b[0].focus(); }
 		recent(false);
 	});
 
