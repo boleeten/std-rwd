@@ -7,6 +7,7 @@
 <title>STANDARD_V3 | 메인</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/main_rwd_preview.css?v=20261223a" type="text/css"><!-- 미리보기 전용 : 실서버 반영 금지 (실서버는 common, main, standard.css) -->
+<link rel="stylesheet" href="css/main_rwd_header.css?v=20261223a" type="text/css"><!-- 미리보기 전용 : 헤더 레이어(전체 카테고리, 중카테고리, 최근 본 상품). 실서버는 공통 헤더에 반영 -->
 <link rel="stylesheet" href="../common-claude/css/pv_point.css?v=20261221b" type="text/css"><!-- 미리보기 전용 : 브랜드 컬러 12가지, 실서버 반영 금지 -->
 <link rel="stylesheet" href="css/main_rwd_new.css?v=20261223a" type="text/css"><!-- [신규] main.scss 에 반영 -->
 <link rel="stylesheet" href="css/main_rwd_editor.css?v=20261222130000" type="text/css"><!-- 미리보기 전용 : Claude 수정 요청 도구, 실서버 반영 금지 -->
@@ -43,20 +44,50 @@
 						<li><a href="#"><img src="../cart-claude/img/ico-login.svg" alt=""><span class="ir">로그인</span></a></li>
 						<li><a href="#"><img src="../cart-claude/img/ico-mypage.svg" alt=""><span class="ir">마이페이지</span></a></li>
 						<li class="cart"><a href="#"><img src="../cart-claude/img/ico-cart.svg" alt=""><span class="ir">장바구니</span><b class="sp-bg"><em class="ir">담긴 상품 수</em>12</b></a></li>
-						<li><a href="#"><img src="../cart-claude/img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></a></li>
+						<li><button type="button" class="js-recent" aria-haspopup="dialog"><img src="../cart-claude/img/ico-recent.svg" alt=""><span class="ir">최근 본 상품</span></button></li>
 					</ul>
 				</div>
 				<div class="head-gnb">
-					<button type="button" class="btn-ctg" aria-haspopup="true"><img src="../cart-claude/img/ico-category.svg" alt=""><span class="ir">전체 카테고리</span></button>
-					<ul class="gnb">
-						<li><a href="#">대카테고리1</a></li>
-						<li><a href="#">대카테고리2</a></li>
-						<li><a href="#">대카테고리3</a></li>
-						<li><a href="#">대카테고리4</a></li>
-						<li><a href="#">대카테고리5</a></li>
-						<li><a href="#">대카테고리6</a></li>
-						<li><a href="#">대카테고리7</a></li>
-						<li><a href="#">대카테고리8</a></li>
+					<button type="button" class="btn-ctg js-mega" aria-expanded="false" aria-controls="hd-mega"><img src="../cart-claude/img/ico-category.svg" alt=""><span class="ir">전체 카테고리</span></button>
+					<ul class="gnb"><!-- [신규] has-sub > hd-sub : 대카테고리를 누르면 열리는 중카테고리 (빈 hd-sub 는 미리보기 JS 가 첫 번째 내용을 복사) -->
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-1">대카테고리1</button>
+							<div class="hd-sub" id="hd-sub-1">
+								<ul>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+									<li><a href="#">중카테고리명 1</a></li>
+								</ul>
+							</div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-2">대카테고리2</button>
+							<div class="hd-sub" id="hd-sub-2"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-3">대카테고리3</button>
+							<div class="hd-sub" id="hd-sub-3"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-4">대카테고리4</button>
+							<div class="hd-sub" id="hd-sub-4"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-5">대카테고리5</button>
+							<div class="hd-sub" id="hd-sub-5"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-6">대카테고리6</button>
+							<div class="hd-sub" id="hd-sub-6"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-7">대카테고리7</button>
+							<div class="hd-sub" id="hd-sub-7"></div>
+						</li>
+						<li class="has-sub"><button type="button" class="js-sub" aria-expanded="false" aria-controls="hd-sub-8">대카테고리8</button>
+							<div class="hd-sub" id="hd-sub-8"></div>
+						</li>
 					</ul>
 					<ul class="gnb-shop">
 						<li><a href="#">기획전</a></li>
@@ -65,6 +96,79 @@
 					</ul>
 				</div>
 			</div>
+			<!-- [신규] 전체 카테고리 펼침 (PC, 삼선 버튼) -->
+			<div class="hd-mega" id="hd-mega">
+				<div class="hd-mega__in">
+					<ul class="hd-mega__lst">
+						<li><a href="#">대카테고리명</a></li>
+						<li><a href="#">마우스오버시</a></li>
+						<li><a href="#">남성</a></li>
+						<li><a href="#">뷰티</a></li>
+						<li><a href="#">디퓨저 &amp; 캔들디퓨저</a></li>
+					</ul>
+					<div class="hd-mega__col">
+						<strong><a href="#">중카테고리명 1</a></strong>
+						<ul>
+							<li><a href="#">스킨/토너/미스트</a></li>
+							<li><a href="#">에센스/세럼</a></li>
+							<li><a href="#">로션/에멀전/크림</a></li>
+							<li><a href="#">마우스오버시</a></li>
+							<li><a href="#">클렌징/스크럽</a></li>
+							<li><a href="#">선케어</a></li>
+							<li><a href="#">스킨케어 패키지세트</a></li>
+							<li><a href="#">마스크/팩</a></li>
+							<li><a href="#">남성스킨케어</a></li>
+							<li><a href="#">소카테고리명 1소카테고리명 1소카테고리명 1</a></li>
+						</ul>
+					</div>
+					<div class="hd-mega__col">
+						<strong><a href="#">중카테고리명 1</a></strong>
+						<ul>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+						</ul>
+					</div>
+					<div class="hd-mega__col">
+						<strong><a href="#">중카테고리명 1</a></strong>
+						<ul>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+						</ul>
+					</div>
+					<div class="hd-mega__col">
+						<strong><a href="#">중카테고리명 1</a></strong>
+						<ul>
+							<li><a href="#">청바지</a></li>
+							<li><a href="#">에센스/세럼</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">에센스/세럼</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">바지</a></li>
+						</ul>
+					</div>
+					<div class="hd-mega__col">
+						<strong><a href="#">중카테고리명 1</a></strong>
+						<ul>
+							<li><a href="#">소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1소카테고리명 1소카테고리명 1</a></li>
+							<li><a href="#">소카테고리명 1</a></li>
+						</ul>
+					</div>
+					<div class="hd-mega__bn"><a href="#"><img src="img/m2/mega_bn.jpg" alt=""><span>자율배너 텍스트입니다 한줄노출한줄노출한줄노출</span></a></div>
+				</div>
+			</div>
+			<!-- // 전체 카테고리 펼침 -->
 		</div>
 		<!-- // HEADER -->
 
@@ -1567,6 +1671,73 @@
 		</div>
 		<!-- // FOOTER -->
 
+		<!-- [신규] 최근 본 상품 (PC 오른쪽 레이어, 미리보기용) -->
+		<div class="hd-recent" id="hd-recent" role="dialog" aria-label="최근 본 상품">
+			<div class="hd-recent__hd"><strong>최근 본 상품</strong><button type="button" class="js-recent-close" aria-label="닫기"></button></div>
+			<div class="hd-recent__cont">
+				<ul>
+					<li>
+						<a href="#">
+							<span class="thumb"><img src="img/m2/recent_1.png" alt=""></span>
+							<span class="info">
+								<b>BURBERRY</b>
+								<span>BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+								<span class="prc"><em class="sp-tx">20%</em><strong>150,000</strong>원</span>
+							</span>
+						</a>
+						<button type="button" class="del" aria-label="삭제"></button>
+					</li>
+					<li>
+						<a href="#">
+							<span class="thumb"><img src="img/m2/recent_2.png" alt=""></span>
+							<span class="info">
+								<b>BURBERRY</b>
+								<span>BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+								<span class="prc"><em class="sp-tx">20%</em><strong>150,000</strong>원</span>
+							</span>
+						</a>
+						<button type="button" class="del" aria-label="삭제"></button>
+					</li>
+					<li>
+						<a href="#">
+							<span class="thumb"><img src="img/m2/recent_3.png" alt=""></span>
+							<span class="info">
+								<b>BURBERRY</b>
+								<span>BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+								<span class="prc"><em class="sp-tx">20%</em><strong>150,000</strong>원</span>
+							</span>
+						</a>
+						<button type="button" class="del" aria-label="삭제"></button>
+					</li>
+					<li>
+						<a href="#">
+							<span class="thumb"><img src="img/m2/recent_4.png" alt=""></span>
+							<span class="info">
+								<b>BURBERRY</b>
+								<span>BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+								<span class="prc"><em class="sp-tx">20%</em><strong>150,000</strong>원</span>
+							</span>
+						</a>
+						<button type="button" class="del" aria-label="삭제"></button>
+					</li>
+					<li>
+						<a href="#">
+							<span class="thumb"><img src="img/m2/recent_5.png" alt=""></span>
+							<span class="info">
+								<b>BURBERRY</b>
+								<span>BURBERRY 금장 패딩 남성용 봄버 숏 패딩 블랙퍼 점퍼 자켓 무스터클</span>
+								<span class="prc"><em class="sp-tx">20%</em><strong>150,000</strong>원</span>
+							</span>
+						</a>
+						<button type="button" class="del" aria-label="삭제"></button>
+					</li>
+				</ul>
+				<p class="none">최근 본 상품이 없습니다.</p>
+			</div>
+			<p class="hd-recent__ft">최근 본 상품은 최대 30개까지 30일간 저장됩니다.</p>
+		</div>
+		<!-- // 최근 본 상품 -->
+
 	</div>
 	<!-- // CONTAINER -->
 </div>
@@ -1574,7 +1745,7 @@
 
 <script src="../common-claude/js/pv_point.js?v=20261223b"></script><!-- 미리보기 전용 : 고른 브랜드 컬러 적용, 실서버 반영 금지 -->
 <script src="../common-claude/js/pv_links.js?v=20261222c"></script><!-- 미리보기 전용 : 페이지끼리 링크 연결, 실서버 반영 금지 -->
-<script src="js/main_rwd_preview.js?v=202612213"></script><!-- 미리보기 전용 : 실서버 반영 금지 -->
+<script src="js/main_rwd_preview.js?v=20261223b"></script><!-- 미리보기 전용 : 실서버 반영 금지 -->
 <script src="js/main_rwd_editor.js?v=20261223180000"></script><!-- 미리보기 전용 : Claude 수정 요청 도구, 실서버 반영 금지 -->
 </body>
 </html>
