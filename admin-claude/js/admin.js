@@ -500,7 +500,7 @@
 			}).join('');
 		}
 		function pageShow(m) {
-			return '<select class="apop-sel is-val" data-g="page" aria-label="연결 페이지">' + pageOptions(m.page) + '</select>' +
+			return '<select class="apop-sel is-val" data-g="page" aria-label="이동할 페이지">' + pageOptions(m.page) + '</select>' +
 				'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>';
 		}
 
@@ -528,7 +528,7 @@
 				return to;
 			}
 			function drawTree() {
-				$tree.innerHTML = visible().map(function (i) {
+				$tree.innerHTML = (tree.length ? '<li class="adm-tree__hd" aria-hidden="true"><span>이름</span><span>이동할 페이지</span></li>' : '') + (visible().map(function (i) {
 					var n = tree[i], kids = end(i) - i - 1, nm = esc(n.name) || '이름 없는 카테고리', up = parent(i);
 					var fold = n.d === o.max || (n.d === 1 && !kids) ? '<i class="adm-tree__dot" aria-hidden="true"></i>' :
 						'<button type="button" class="adm-tree__fold" data-g="fold" aria-expanded="' + n.open + '" aria-label="' + nm + ' 하위 카테고리"></button>';
@@ -539,7 +539,7 @@
 						'<button type="button" class="adm-tree__btn adm-tree__btn--add" data-g="kid" title="하위 카테고리 추가" aria-label="' + nm + ' 하위 카테고리 추가"' + (n.d === o.max ? ' disabled' : '') + '></button>' +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--more" data-g="menu" title="더보기" aria-label="' + nm + ' 더보기" aria-expanded="false"></button>' +
 					'</div></li>' + (n.d === 0 && n.open && !kids ? '<li class="adm-tree__none">하위 카테고리 없음</li>' : '');
-				}).join('') || '<li class="adm-tree__none">' + o.none + '</li>';
+				}).join('') || '<li class="adm-tree__none">' + o.none + '</li>');
 				if (!o.fold) return;
 				var fold = tree.some(function (n, i) { return n.open && end(i) > i + 1; });
 				$(o.fold).textContent = fold ? '모두 접기' : '모두 펼치기';

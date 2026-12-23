@@ -169,6 +169,9 @@ em{font-style:normal}
 .adm-tree__menu button:hover,.adm-tree__menu button:focus-visible{background:#F2F6FC}
 .adm-tree__menu button[disabled]{background:none;color:#B1B3B8;cursor:default}
 .adm-tree__menu [data-g="del"]{color:#ED1C24}
+/* 제목 줄 : 아래 이름칸, 셀렉트와 왼쪽을 맞춘다 */
+.adm-tree__hd{display:flex;justify-content:space-between;height:28px;padding:0 152px 0 65px;font-size:12px;line-height:24px;color:#74767C}
+.adm-tree__hd span:last-child{width:200px;padding-left:12px}
 /* 끄는 중 : 원래 자리는 흐리게, 놓일 자리는 파란 선, 들어갈 상위는 파란 바탕 */
 .is-tree-drag,.is-tree-drag *{cursor:grabbing!important}
 .adm-tree .is-drag .adm-tree__row{opacity:.4}
