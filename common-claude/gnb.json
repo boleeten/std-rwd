@@ -1,1 +1,58 @@
-{}
+{
+	"v": 1798015918956,
+	"cate": [
+		{
+			"name": "대카테고리1",
+			"page": "",
+			"show": true,
+			"sub": []
+		},
+		{
+			"name": "대카테고리4",
+			"page": "",
+			"show": true,
+			"sub": []
+		},
+		{
+			"name": "대카테고리5",
+			"page": "",
+			"show": true,
+			"sub": []
+		},
+		{
+			"name": "대카테고리6",
+			"page": "",
+			"show": true,
+			"sub": []
+		},
+		{
+			"name": "대카테고리7",
+			"page": "",
+			"show": true,
+			"sub": []
+		},
+		{
+			"name": "대카테고리8",
+			"page": "",
+			"show": true,
+			"sub": []
+		}
+	],
+	"shop": [
+		{
+			"name": "기획전",
+			"page": "",
+			"show": true
+		},
+		{
+			"name": "이벤트",
+			"page": "",
+			"show": true
+		},
+		{
+			"name": "SALE",
+			"page": "",
+			"show": true
+		}
+	]
+}
