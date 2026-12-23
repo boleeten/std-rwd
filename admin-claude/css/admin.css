@@ -119,7 +119,7 @@ em{font-style:normal}
 .adm-handle{display:flex;align-items:center;justify-content:center;width:20px;height:33px;cursor:grab;touch-action:none}
 @media (hover:hover){
 	.adm-handle{opacity:0}
-	tr:hover .adm-handle,li:hover > .adm-handle,.adm-gnb__row:hover .adm-handle,.is-drag .adm-handle{opacity:1}
+	tr:hover .adm-handle,li:hover > .adm-handle,.adm-gnb__row:hover .adm-handle,.adm-tree__row:hover .adm-handle,.is-drag .adm-handle{opacity:1}
 }
 .is-search .adm-handle{visibility:hidden}
 
@@ -130,7 +130,7 @@ em{font-style:normal}
 
 /* GNB 메뉴 : 입력칸은 마우스를 올리거나 누를 때만 테두리가 보인다 */
 .adm-gnb li{position:relative;border-bottom:1px solid #ECEDF2;background:#fff}
-.adm-gnb__row{display:grid;grid-template-columns:20px 220px 240px 1fr auto 32px;align-items:center;gap:12px;height:48px;padding:0 20px 0 8px}
+.adm-gnb__row{display:grid;grid-template-columns:20px 220px 1fr 200px auto 32px;align-items:center;gap:12px;height:48px;padding:0 20px 0 8px}
 .adm-gnb li:hover{z-index:1;box-shadow:inset 1px 0 0 #DADCE0,inset -1px 0 0 #DADCE0,0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
 .adm-gnb li.is-drag{z-index:2;box-shadow:0 2px 6px 2px rgba(60,64,67,.25)}
 .adm-gnb li.is-off{background:#F2F6FC}
@@ -140,15 +140,54 @@ em{font-style:normal}
 .adm-gnb li:hover .apop-inp,.adm-gnb li:hover .apop-sel{border-color:#DEDEE5;background-color:#fff}
 .adm-gnb .apop-inp:focus,.adm-gnb .apop-sel:focus{border-color:#181A1D;background-color:#fff}
 .adm-gnb__add{margin:12px 20px 0}
-.adm-gnb__more b{margin-left:4px;font-weight:600;color:#0B57D0}
-.adm-gnb__more[aria-expanded="true"]{background:#D3E3FD;border-color:#D3E3FD;color:#001D35}
-/* 중·소카테고리 : 줄 아래로 펼쳐진다 */
-.adm-gnb__sub{padding:4px 20px 16px 40px}
-.adm-gnb__s{display:grid;grid-template-columns:220px minmax(0,1fr) 32px;align-items:start;gap:12px;padding:8px 0}
-.adm-gnb .adm-gnb__s .apop-inp{border-color:#DEDEE5;background-color:#fff}
-.adm-gnb .adm-gnb__s .apop-inp:focus{border-color:#181A1D}
-.adm-gnb .adm-gnb__s textarea.apop-inp{height:auto;padding:7px 12px;font-weight:400;line-height:20px;resize:vertical}
-.adm-gnb__none{padding:8px 0;font-size:13px;color:#74767C}
+/* 카테고리 트리 : 한 단계에 28px 들여쓴다 (admin.js 의 STEP 과 같은 값) */
+.adm-box__tit .adm-chipbtn{float:right;margin:-3px 0}
+.adm-tree{position:relative;margin:12px 20px 0;padding:8px;border-radius:8px;background:#F8F8FA}
+.adm-tree__li{position:relative}
+.adm-tree__row{display:flex;align-items:center;gap:4px;height:40px;padding:0 8px 0 4px;border-radius:6px;cursor:grab}
+.adm-tree__li + .adm-tree__li{margin-top:2px}
+.adm-tree__li.is-d1 .adm-handle{margin-right:28px}
+.adm-tree__li.is-d2 .adm-handle{margin-right:56px}
+.adm-tree__row:hover,.adm-tree__row:focus-within,.is-menu .adm-tree__row{background:#ECEDF2}
+.adm-tree__fold,.adm-tree__dot{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px}
+.adm-tree__fold::before{content:"";width:12px;height:12px;background:url(../img/ico-arrow-down.svg) 50% 50%/12px no-repeat;transform:rotate(-90deg)}
+.adm-tree__fold[aria-expanded="true"]::before{transform:none}
+.adm-tree__fold:hover,.adm-tree__btn:hover{background:rgba(24,26,29,.08)}
+.adm-tree__dot::before{content:"";width:5px;height:5px;border-radius:50%;background:#74767C}
+.adm-tree .apop-inp{flex:0 1 280px;min-width:120px;height:32px;padding:0 8px;border-color:transparent;background:transparent;font-weight:600}
+.adm-tree .is-d1 .apop-inp{font-weight:400;color:#37393C}
+.adm-tree .is-d2 .apop-inp{font-weight:400;color:#54565B}
+.adm-tree .is-off .apop-inp{font-weight:400;color:#74767C}
+.adm-tree .apop-inp:hover{border-color:#CDD0D3}
+.adm-tree .apop-inp:focus{border-color:#181A1D;background:#fff}
+.adm-tree__sp{flex:1 1 0}
+.adm-tree .apop-sel{width:200px;height:32px;margin-right:12px;border-color:transparent;background-color:transparent}
+.adm-tree .apop-sel:hover,.adm-tree .apop-sel:focus{border-color:#CDD0D3;background-color:#fff}
+.adm-tree .apop-opt__lab{flex:none;margin-right:8px;white-space:nowrap}
+.adm-tree__btn{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px}
+.adm-tree__btn[disabled]{visibility:hidden}
+.adm-tree__btn--add::before{content:"";width:14px;height:14px;background:linear-gradient(#37393C,#37393C) 50% 50%/14px 1.5px no-repeat,linear-gradient(#37393C,#37393C) 50% 50%/1.5px 14px no-repeat}
+.adm-tree__btn--more::before{content:"";width:3px;height:15px;background:radial-gradient(circle,#37393C 1.5px,transparent 1.6px) 0 0/3px 6px}
+@media (hover:hover){
+	.adm-tree__btn{opacity:0}
+	.adm-tree__row:hover .adm-tree__btn,.adm-tree__row:focus-within .adm-tree__btn,.is-menu .adm-tree__btn{opacity:1}
+}
+.adm-tree__none{height:36px;padding-left:60px;font-size:14px;line-height:36px;color:#74767C}
+.adm-tree__menu{position:absolute;top:36px;right:8px;width:188px;padding:6px 0;border-radius:6px;background:#fff;box-shadow:0 2px 6px 2px rgba(60,64,67,.15),0 1px 2px rgba(60,64,67,.3)}
+.adm-tree__li.is-menu{z-index:5}
+.adm-tree__menu button{display:block;width:100%;height:34px;padding:0 16px;text-align:left;font-size:13px;color:#181A1D}
+.adm-tree__menu button:hover,.adm-tree__menu button:focus-visible{background:#F2F6FC}
+.adm-tree__menu button[disabled]{background:none;color:#B1B3B8;cursor:default}
+.adm-tree__menu [data-g="del"]{color:#ED1C24}
+/* 끄는 중 : 원래 자리는 흐리게, 놓일 자리는 파란 선, 들어갈 상위는 파란 바탕 */
+.is-tree-drag,.is-tree-drag *{cursor:grabbing!important}
+.adm-tree .is-drag .adm-tree__row{opacity:.4}
+.adm-tree .is-into .adm-tree__row{background:#D3E3FD}
+.adm-tree__line{position:absolute;right:8px;z-index:4;height:2px;border-radius:1px;background:#0B57D0;pointer-events:none}
+.adm-tree__line::before{content:"";position:absolute;top:-3px;left:-4px;width:8px;height:8px;border:2px solid #0B57D0;border-radius:50%;background:#fff;box-sizing:border-box}
+.adm-tree__ghost{position:fixed;z-index:100;max-width:320px;padding:8px 12px;border-radius:6px;background:#fff;box-shadow:0 2px 6px 2px rgba(60,64,67,.25);font-size:14px;pointer-events:none}
+.adm-tree__ghost strong{display:block;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.adm-tree__ghost span{font-size:12px;color:#0B57D0}
 .adm-gnb__save{position:sticky;bottom:-16px;z-index:3;margin-top:24px;padding-bottom:36px;border-top:1px solid #ECEDF2;background:#fff}
 .adm-view .apop-inp.is-err{border-color:#ED1C24}
 
