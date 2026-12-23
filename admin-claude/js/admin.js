@@ -460,12 +460,12 @@
 		function load() {
 			var o = GNB.get();
 			base = o ? o.v : 0;
-			var tree = [];
+			var tree = []; // 처음에는 모두 접어 대카테고리만 보인다 (node 의 open 이 false)
 			(o ? o.cate : [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return { name: '대카테고리' + n, sub: [] }; })).forEach(function (m) {
-				var n = node(m.name, 0); n.page = m.page || ''; n.show = m.show !== false; n.open = m.sub.length > 0;
+				var n = node(m.name, 0); n.page = m.page || ''; n.show = m.show !== false;
 				tree.push(n);
 				m.sub.forEach(function (x) {
-					var c = node(x.name, 1); c.page = x.page || ''; c.open = x.items.length > 0;
+					var c = node(x.name, 1); c.page = x.page || '';
 					tree.push(c);
 					x.items.forEach(function (t) { var l = node(t.name, 2); l.page = t.page || ''; tree.push(l); });
 				});
