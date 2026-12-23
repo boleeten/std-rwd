@@ -170,6 +170,12 @@ em{font-style:normal}
 .adm-tree__menu button:hover,.adm-tree__menu button:focus-visible{background:#F2F6FC}
 .adm-tree__menu button[disabled]{background:none;color:#B1B3B8;cursor:default}
 .adm-tree__menu [data-g="del"]{color:#ED1C24}
+/* 중·소카테고리는 줄 간격을 좁게 (대카테고리 42px, 중·소카테고리 28px) */
+.adm-tree .is-d1,.adm-tree .is-d2{margin-top:0}
+.is-d1 .adm-tree__row,.is-d2 .adm-tree__row,.is-d1 .adm-handle,.is-d2 .adm-handle{height:28px}
+.adm-tree .is-d1 .apop-inp,.adm-tree .is-d2 .apop-inp,.adm-tree .is-d1 .apop-sel,.adm-tree .is-d2 .apop-sel{height:26px}
+.is-d1 .adm-tree__btn,.is-d2 .adm-tree__btn{height:24px}
+.is-d1 .adm-tree__menu,.is-d2 .adm-tree__menu{top:26px}
 /* 중복된 이름 : 이름칸 아래에 안내 */
 .adm-tree .is-dup .apop-inp{border-color:#ED1C24;background:#fff}
 .adm-tree__msg{padding:2px 8px 6px 65px;font-size:12px;line-height:18px;color:#ED1C24}
