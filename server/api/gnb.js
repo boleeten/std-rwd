@@ -1,5 +1,5 @@
 // [미리보기 전용] 관리자 "GNB 메뉴 관리 > 저장" 서버 (Vercel Function)
-// - 대·중·소카테고리와 오른쪽 메뉴의 이름, 연결 페이지, 순서, 노출을 common-claude/gnb.json 에 저장한다. main 과 gh-pages 를 함께 올린다
+// - 대·중·소카테고리와 오른쪽 메뉴의 이름, 이동할 페이지, 순서, 노출을 common-claude/gnb.json 에 저장한다. main 과 gh-pages 를 함께 올린다
 // - 글자와 페이지 이름만 받는다(주소·HTML 은 받지 않음). 화면에는 글자로만 넣는다(pv_gnb.js). 다른 파일은 바꾸지 않는다
 // - 암호를 묻지 않는다 (2026-12-23 디자이너 결정). 관리자 주소를 아는 누구나 바꿀 수 있다. 우리 화면에서 보낸 요청만 받지만 이것은 암호를 대신하지 못한다
 import { cors, json, ALLOWED_ORIGINS } from "../lib/http.js";
@@ -21,12 +21,18 @@ function list(v, max, what) {
   if (v.length > max) throw new Bad(`${what}는 ${max}개까지 넣을 수 있습니다.`);
   return v;
 }
-function menu(m, what) {
+// 이름 + 이동할 페이지 : 중·소카테고리
+function link(m, max, what) {
   if (!m || typeof m !== "object") throw new Bad("보낸 내용을 읽을 수 없습니다.");
   const page = m.page == null ? "" : m.page;
-  if (typeof page !== "string" || !/^[a-z0-9_-]{0,20}$/i.test(page)) throw new Bad("연결 페이지 값이 맞지 않습니다.");
+  if (typeof page !== "string" || !/^[a-z0-9_-]{0,20}$/i.test(page)) throw new Bad("이동할 페이지 값이 맞지 않습니다.");
+  return { name: name(m.name, max, what), page };
+}
+// 대카테고리와 쇼핑 메뉴는 노출까지
+function menu(m, what) {
+  const o = link(m, LIMIT.menu, what);
   if (typeof m.show !== "boolean") throw new Bad("노출 값이 맞지 않습니다.");
-  return { name: name(m.name, LIMIT.menu, what), page, show: m.show };
+  return { ...o, show: m.show };
 }
 function read(body) {
   if (!body || typeof body !== "object") throw new Bad("보낸 내용을 읽을 수 없습니다.");
@@ -34,8 +40,8 @@ function read(body) {
     cate: list(body.cate, LIMIT.cate, "대카테고리").map((m) => ({
       ...menu(m, "대카테고리"),
       sub: list(m.sub, LIMIT.sub, "중카테고리").map((s) => ({
-        name: name(s && s.name, LIMIT.name, "중카테고리"),
-        items: list(s.items, LIMIT.item, "소카테고리").map((t) => name(t, LIMIT.name, "소카테고리")),
+        ...link(s, LIMIT.name, "중카테고리"),
+        items: list(s.items, LIMIT.item, "소카테고리").map((t) => link(typeof t === "string" ? { name: t } : t, LIMIT.name, "소카테고리")),
       })),
     })),
     shop: list(body.shop, LIMIT.shop, "쇼핑 메뉴").map((m) => menu(m, "쇼핑 메뉴")),

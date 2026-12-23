@@ -465,9 +465,9 @@
 				var n = node(m.name, 0); n.page = m.page || ''; n.show = m.show !== false; n.open = m.sub.length > 0;
 				tree.push(n);
 				m.sub.forEach(function (x) {
-					var c = node(x.name, 1); c.open = x.items.length > 0;
+					var c = node(x.name, 1); c.page = x.page || ''; c.open = x.items.length > 0;
 					tree.push(c);
-					x.items.forEach(function (t) { tree.push(node(t, 2)); });
+					x.items.forEach(function (t) { var l = node(t.name, 2); l.page = t.page || ''; tree.push(l); });
 				});
 			});
 			cates.set(tree);
@@ -476,13 +476,14 @@
 			drawSave();
 		}
 		function data() { // 보낼 내용 : 이름 앞뒤 빈칸을 지운다
-			function menu(m) { return { name: m.name.trim(), page: m.page || '', show: m.show !== false }; }
+			function link(m) { return { name: m.name.trim(), page: m.page || '' }; }
+			function menu(m) { var o = link(m); o.show = m.show !== false; return o; }
 			var cate = [];
 			cates.list().forEach(function (n) {
-				var top = cate[cate.length - 1], o;
-				if (n.d === 0) { o = menu(n); o.sub = []; cate.push(o); }
-				else if (n.d === 1) top.sub.push({ name: n.name.trim(), items: [] });
-				else top.sub[top.sub.length - 1].items.push(n.name.trim());
+				var top = cate[cate.length - 1], o = n.d ? link(n) : menu(n);
+				if (n.d === 0) { o.sub = []; cate.push(o); }
+				else if (n.d === 1) { o.items = []; top.sub.push(o); }
+				else top.sub[top.sub.length - 1].items.push(o);
 			});
 			return { cate: cate, shop: shops.list().map(menu) };
 		}
@@ -499,9 +500,9 @@
 				return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(PAGES[k].name) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
 			}).join('');
 		}
-		function pageShow(m) {
-			return '<select class="apop-sel is-val" data-g="page" aria-label="이동할 페이지">' + pageOptions(m.page) + '</select>' +
-				'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>';
+		function pageShow(m) { // 노출은 대카테고리와 쇼핑 메뉴에만 있다
+			return '<select class="apop-sel is-val" data-g="page" aria-label="이동할 페이지">' + pageOptions(m.page) + '</select>' + (m.d ? '' :
+				'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>');
 		}
 
 		/* 박스 목록 : 카테고리(3단계)와 쇼핑 메뉴(1단계)가 같이 쓴다
@@ -535,7 +536,7 @@
 					return '<li class="adm-tree__li is-d' + n.d + (n.d === 0 && !n.show ? ' is-off' : '') + '" data-i="' + i + '"><div class="adm-tree__row">' +
 						'<span class="adm-handle" aria-hidden="true" title="' + (o.max ? '끌어서 순서와 단계 바꾸기' : '끌어서 순서 바꾸기') + '"></span>' + fold +
 						'<input type="text" class="apop-inp" data-g="name" maxlength="' + (n.d ? LIMIT.name : LIMIT.menu) + '" value="' + esc(n.name) + '" placeholder="' + o.lv[n.d] + '명" aria-label="' + o.lv[n.d] + '명' + (up >= 0 ? ' (' + esc(tree[up].name) + ' 하위)' : '') + '">' +
-						'<span class="adm-tree__sp"></span>' + (n.d ? '' : pageShow(n)) +
+						'<span class="adm-tree__sp"></span>' + pageShow(n) +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--add" data-g="kid" title="하위 카테고리 추가" aria-label="' + nm + ' 하위 카테고리 추가"' + (n.d === o.max ? ' disabled' : '') + '></button>' +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--more" data-g="menu" title="더보기" aria-label="' + nm + ' 더보기" aria-expanded="false"></button>' +
 					'</div></li>' + (n.d === 0 && n.open && !kids ? '<li class="adm-tree__none">하위 카테고리 없음</li>' : '');

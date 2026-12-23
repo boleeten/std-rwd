@@ -152,6 +152,7 @@ em{font-style:normal}
 .adm-tree .apop-inp:focus{border-color:#181A1D;background:#fff}
 .adm-tree__sp{flex:1 1 0}
 .adm-tree .apop-sel{width:200px;height:32px;margin-right:12px;border-color:transparent;background-color:transparent}
+.adm-tree .is-d1 .apop-sel,.adm-tree .is-d2 .apop-sel{margin-right:80px;color:#54565B}
 .adm-tree .apop-sel:hover,.adm-tree .apop-sel:focus{border-color:#CDD0D3;background-color:#fff}
 .adm-tree .apop-opt__lab{flex:none;margin-right:8px;white-space:nowrap}
 .adm-tree__btn{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px}

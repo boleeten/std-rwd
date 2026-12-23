@@ -5,7 +5,8 @@
    - 패션 메인 : 메뉴 이름 + 중카테고리 목록(hd-sub) + 전체 카테고리(hd-mega). 마크업은 main_rwd.html 의 예시와 같다
    - 장바구니 : 메뉴 이름만 (레이어가 없다)
    pv_links.js 다음, 페이지 JS 보다 먼저 부른다.
-   { v, cate: [{ name, page, show, sub: [{ name, items: [소카테고리 이름] }] }], shop: [{ name, page, show }] }
+   { v, cate: [{ name, page, show, sub: [{ name, page, items: [{ name, page }] }] }], shop: [{ name, page, show }] }
+   page : 이동할 페이지 (pv_links.js 의 pages 이름). 비어 있으면 이동하지 않는다
    ========================================================================== */
 (function () {
 	var KEY = 'std-gnb', listeners = [];
@@ -13,7 +14,7 @@
 	function menu(m) { return !!m && typeof m.name === 'string'; }
 	function ok(o) {
 		return !!o && typeof o.v === 'number' && Array.isArray(o.cate) && Array.isArray(o.shop) && o.shop.every(menu) &&
-			o.cate.every(function (m) { return menu(m) && Array.isArray(m.sub) && m.sub.every(function (s) { return menu(s) && Array.isArray(s.items); }); });
+			o.cate.every(function (m) { return menu(m) && Array.isArray(m.sub) && m.sub.every(function (s) { return menu(s) && Array.isArray(s.items) && s.items.every(menu); }); });
 	}
 	function get() { // 이 브라우저가 마지막으로 본 메뉴. 없으면 null
 		var o = null;
@@ -50,7 +51,7 @@
 		fill($shop, o.shop.filter(shown).map(function (m) { return li([a(m.name, m.page)]); }));
 		fill($gnb, cate.map(function (m, i) {
 			if (!$mega || !m.sub.length) return li([a(m.name, m.page)]); // 중카테고리가 없으면 레이어 없이 바로 이동
-			var id = 'hd-sub-' + (i + 1), b = el('button', 'js-sub', [m.name]), box = el('div', 'hd-sub', [el('ul', '', m.sub.map(function (s) { return li([a(s.name)]); }))]);
+			var id = 'hd-sub-' + (i + 1), b = el('button', 'js-sub', [m.name]), box = el('div', 'hd-sub', [el('ul', '', m.sub.map(function (s) { return li([a(s.name, s.page)]); }))]);
 			b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
 			box.id = id;
 			return li([b, box], 'has-sub');
@@ -64,7 +65,7 @@
 		function pick(i) {
 			links.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
 			fill($cols, (cate[i] ? cate[i].sub : []).map(function (s) {
-				return el('div', 'hd-mega__col', [el('strong', '', [a(s.name)]), el('ul', '', s.items.map(function (t) { return li([a(String(t))]); }))]);
+				return el('div', 'hd-mega__col', [el('strong', '', [a(s.name, s.page)]), el('ul', '', s.items.map(function (t) { return li([a(t.name, t.page)]); }))]);
 			}));
 		}
 		links.forEach(function (n, i) { n.addEventListener('mouseenter', function () { pick(i); }); n.addEventListener('focus', function () { pick(i); }); });
