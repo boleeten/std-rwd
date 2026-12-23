@@ -191,3 +191,15 @@ img{vertical-align:top;border:0}
 	.root-main .bleed{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
 	.root-main .bleed > ul{padding-right:16px}
 }
+/* 손으로 넘긴 뒤 상품·배너가 왼쪽 선에 맞춰 멈추게 (실서버는 Swiper 가 맞춘다). 바로가기는 제외, 종합몰 메인은 main2_rwd_preview.css 에 따로 있다 */
+@media (max-width:1023px){
+	.root-main:not(.tp-mall) .visual-banner .is-scroll,
+	.root-main:not(.tp-mall) .visual-shorts .is-scroll,
+	.root-main:not(.tp-mall) .swiper.tp-peek .is-scroll,
+	.root-main:not(.tp-mall) .swiper.tp-grid-mo .is-scroll{scroll-snap-type:x mandatory}
+	.root-main:not(.tp-mall) .is-scroll > ul > .swiper-slide{scroll-snap-align:start}
+	.root-main:not(.tp-mall) .swiper.tp-peek .is-scroll{scroll-padding:0 20px}
+}
+@media (max-width:599px){
+	.root-main:not(.tp-mall) .swiper.tp-peek .is-scroll{scroll-padding:0 16px}
+}
