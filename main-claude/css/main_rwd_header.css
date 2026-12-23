@@ -9,6 +9,7 @@
 @media (min-width:1024px){
 	.header{position:relative;z-index:50}
 	.head-util button{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px}
+	.head-util .thumb{width:24px;height:24px;border:1.5px solid #dedee4;border-radius:2px;object-fit:cover} /* 최근 본 상품 : 가장 최근에 본 상품 사진 */
 
 	/* 중카테고리 : 대카테고리를 누르면 바로 아래 */
 	.gnb .has-sub{position:relative}
