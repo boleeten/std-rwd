@@ -489,15 +489,13 @@
 
 	/* ----------------------------------------------------------------------
 	   3. 사이트 설정 : 고르는 즉시 이 브라우저의 메인·장바구니에 적용된다 (common-claude/js/pv_point.js).
-	      "모두에게 적용"을 누르면 서버(/server/api/site.js)가 암호를 확인하고 common-claude/site.json 에 저장해 모든 방문자에게 보인다
+	      "모두에게 적용"을 누르면 서버(/server/api/site.js)가 common-claude/site.json 에 저장해 모든 방문자에게 보인다
 	   ---------------------------------------------------------------------- */
 	(function () {
 		var PT = window.pvPoint, ST = window.pvSetting, SITE = window.pvSite;
 		if (!PT || !ST || !SITE) return;
-		var API = 'https://std-rwd-claude-edit.vercel.app/api/site', PASS_KEY = 'ced-pass'; // 암호는 AI 수정 도구와 같은 것 (Vercel 의 EDIT_PASSCODE)
-		var $pass = $('#sitePass'), $save = $('#siteSave'), $undo = $('#siteUndo'), $state = $('#siteState'), busy = false;
-		function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } }
-		function setPass(v) { try { v ? localStorage.setItem(PASS_KEY, v) : localStorage.removeItem(PASS_KEY); } catch (e) {} }
+		var API = 'https://std-rwd-claude-edit.vercel.app/api/site'; // 암호를 묻지 않는다 (2026-12-23 디자이너 결정)
+		var $save = $('#siteSave'), $undo = $('#siteUndo'), $state = $('#siteState'), busy = false;
 		function pointId() {
 			var id = null;
 			try { id = localStorage.getItem('std-point'); } catch (e) {}
@@ -511,7 +509,6 @@
 			$save.disabled = busy || eq || !full;
 			$undo.hidden = eq || !all;
 			$undo.disabled = busy;
-			$('#sitePassBox').hidden = !!getPass();
 		}
 		function radio(name, v, on, off) { // 고른 적 없으면 아무것도 선택하지 않는다 (화면마다 시안 기본값이 다름)
 			$$('[name="' + name + '"]').forEach(function (r) { r.checked = v !== undefined && r.value === (v ? on : off); });
@@ -541,14 +538,10 @@
 		$('#siteForm').addEventListener('submit', function (e) {
 			e.preventDefault();
 			if ($save.disabled) return;
-			var pass = getPass() || $pass.value.trim();
-			if (!pass) { toast('암호를 입력해 주세요'); $pass.focus(); return; }
 			busy = true; drawSave();
-			fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-edit-pass': pass }, body: JSON.stringify(now()) }).then(function (r) {
+			fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(now()) }).then(function (r) {
 				return r.json().catch(function () { return {}; }).then(function (d) {
-					if (r.status === 401) { setPass(''); $pass.value = ''; }
 					if (!r.ok || !d.site) throw new Error(d.error || '적용하지 못했습니다. 잠시 뒤 다시 해 주세요.');
-					setPass(pass); $pass.value = '';
 					busy = false;
 					SITE.use(d.site);
 					toast('모두에게 적용했습니다. 1~2분 뒤부터 보입니다');
@@ -556,7 +549,6 @@
 			}).catch(function (err) {
 				busy = false; drawSave();
 				toast(err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요' : err.message);
-				if (!getPass()) $pass.focus();
 			});
 		});
 		PT.onChange(draw); ST.onChange(draw); SITE.onChange(draw); // 다른 탭에서 바뀌면 따라 바뀐다

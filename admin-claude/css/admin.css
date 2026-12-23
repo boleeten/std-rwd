@@ -149,7 +149,6 @@ em{font-style:normal}
 .adm-set__hint{margin-top:12px;font-size:13px;color:#74767C}
 .adm-set__save{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:20px}
 .adm-set__save p{flex:1;min-width:200px;color:#54565B}
-.adm-set__pass{width:220px}
 .adm-set__undo{height:40px;padding:0 20px;border:1px solid #CDD0D3;border-radius:20px;background:#fff;font-weight:600;color:#37393C}
 .adm-set__undo:hover{background:#F2F6FC;border-color:#74767C}
 .adm-set__save .apop-ok:disabled{background:#E3E5E8;color:#74767C;box-shadow:none;cursor:default}
