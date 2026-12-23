@@ -366,6 +366,7 @@
 	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-container > ul{gap:16px}
 	.tp-mall .visual-banner.expand-gds.tp-wide .swiper-slide{width:100%}
 	.tp-mall .visual-banner.expand-gds.tp-wide .visual-wrap > a{aspect-ratio:343/129}
+	.tp-mall .visual-banner.expand-gds.tp-wide .gdsList.ssd .gdImg{width:90px} /* 모바일 썸네일 90 (태블릿·PC 110) */
 
 	/* 소식 : 1열 */
 	.visual-plan > ul{grid-template-columns:minmax(0,1fr);gap:24px}
