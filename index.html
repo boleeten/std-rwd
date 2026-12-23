@@ -49,10 +49,10 @@
 	.idx-tool{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 20px;border-radius:16px 16px 0 0;border-bottom:1px solid #ecedf2;background:#fff}
 	.idx-tool h2{font-size:18px;font-weight:600}
 	.idx-tool p{font-size:12px;color:#54565b;white-space:nowrap}
-	/* 화면 종류별 구분 제목 */
-	.idx-group h3{display:flex;align-items:center;gap:6px;padding:28px 20px 10px;border-bottom:1px solid #181a1d;font-size:16px;font-weight:600}
-	.idx-group:first-child h3{padding-top:20px}
-	.idx-group h3 span{font-size:13px;font-weight:400;color:#74767c}
+	/* 화면 종류별 구분 제목 : 채워진 라운드 박스 (글자 시작 위치는 아래 화면 이름과 같은 20) */
+	.idx-group h3{display:flex;align-items:center;gap:6px;height:40px;margin:24px 8px 4px;padding:0 12px;border-radius:12px;background:#d3e3fd;font-size:16px;font-weight:700;color:#001d35}
+	.idx-group:first-child h3{margin-top:12px}
+	.idx-group h3 span{font-size:13px;font-weight:400;color:#54565b}
 	.idx-none{padding:14px 20px;border-bottom:1px solid #ecedf2;color:#74767c}
 	.idx-row{position:relative;display:flex;align-items:center;gap:16px;height:44px;padding:0 20px;border-bottom:1px solid #ecedf2}
 	.idx-row:hover{z-index:1;box-shadow:inset 1px 0 0 #dadce0,inset -1px 0 0 #dadce0,0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
@@ -92,7 +92,7 @@
 		.idx-nav li + li{margin-top:0}
 		.idx-nav button[aria-current]{border-color:#d3e3fd;background:#d3e3fd}
 		.idx-cont{margin:0 8px 16px;overflow:visible}
-		.idx-group h3{padding-left:16px;padding-right:16px}
+		.idx-group h3{padding:0 8px}
 		.idx-tool,.idx-none,.idx-note{padding-left:16px;padding-right:16px}
 		.idx-row{flex-wrap:wrap;gap:4px 8px;height:auto;padding:14px 16px}
 		.idx-row__name{flex:1;width:auto;font-size:15px}
