@@ -26,6 +26,8 @@ export const pageKey = (v) => (v == null || v === "" ? "main" : typeof v === "st
 // 커밋 제목으로 어느 페이지 기록인지 구분한다. 페이지 이름이 없으면 패션 메인
 export const pageOfTitle = (title) => Object.keys(PAGES).find((k) => title.includes(`(${PAGES[k].name}`)) || "main";
 export const LINKS_PATH = "common-claude/js/pv_links.js";
+export const SITE_PATH = "common-claude/site.json";
+export const SITE_PREFIX = "관리자: 사이트 설정 저장";
 export const SAVE_PREFIX = "메인: Claude 수정 저장";
 export const LINK_PREFIX = "메인: 링크 저장";
 export const REVERT_PREFIX = "메인: Claude 수정 되돌림";

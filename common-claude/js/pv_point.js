@@ -80,3 +80,29 @@
 	apply(load());
 	window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
 })();
+
+// 모두에게 보이는 설정 (common-claude/site.json) : 관리자의 "모두에게 적용"이 서버(/server/api/site.js)를 거쳐 이 파일을 바꾼다.
+// 이 브라우저가 아직 못 본 새 설정이면 덮어쓴다. 관리자에서 고르기만 하고 적용하지 않은 값은 다음 새 설정이 나올 때까지 이 브라우저에만 남는다
+(function () {
+	var KEY = 'std-site', CLS = ['std-round', 'std-rectangle', 'std-dim'], listeners = [];
+	var me = document.currentScript || document.querySelector('script[src*="pv_point.js"]');
+	function ok(o) { return !!o && typeof o.v === 'number' && typeof o.point === 'string' && CLS.every(function (c) { return typeof o[c] === 'boolean'; }); }
+	function seen() { // 마지막으로 본 모두의 설정. 없으면 null
+		var o = null;
+		try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+		return ok(o) ? o : null;
+	}
+	function use(o) {
+		if (!ok(o)) return;
+		try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+		window.pvPoint.set(o.point);
+		CLS.forEach(function (c) { window.pvSetting.set(c, o[c]); });
+		listeners.forEach(function (fn) { fn(); });
+	}
+	window.pvSite = { get: seen, use: use, onChange: function (fn) { listeners.push(fn); } };
+	if (!me || !window.fetch) return;
+	fetch(new URL('../site.json', me.src).href, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) {
+		var old = seen();
+		if (ok(o) && (!old || o.v > old.v)) use(o);
+	}).catch(function () {}); // 못 읽으면 지금 화면 그대로
+})();

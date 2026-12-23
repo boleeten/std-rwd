@@ -488,26 +488,44 @@
 	});
 
 	/* ----------------------------------------------------------------------
-	   3. 사이트 설정 : 고르는 즉시 이 브라우저에 저장되고 메인·장바구니에 적용된다 (common-claude/js/pv_point.js).
-	      모든 방문자에게 같은 설정을 보이려면 서버 저장이 필요하다 (admin-plan.md 의 site.json)
+	   3. 사이트 설정 : 고르는 즉시 이 브라우저의 메인·장바구니에 적용된다 (common-claude/js/pv_point.js).
+	      "모두에게 적용"을 누르면 서버(/server/api/site.js)가 암호를 확인하고 common-claude/site.json 에 저장해 모든 방문자에게 보인다
 	   ---------------------------------------------------------------------- */
 	(function () {
-		var PT = window.pvPoint, ST = window.pvSetting;
-		if (!PT || !ST) return;
+		var PT = window.pvPoint, ST = window.pvSetting, SITE = window.pvSite;
+		if (!PT || !ST || !SITE) return;
+		var API = 'https://std-rwd-claude-edit.vercel.app/api/site', PASS_KEY = 'ced-pass'; // 암호는 AI 수정 도구와 같은 것 (Vercel 의 EDIT_PASSCODE)
+		var $pass = $('#sitePass'), $save = $('#siteSave'), $undo = $('#siteUndo'), $state = $('#siteState'), busy = false;
+		function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } }
+		function setPass(v) { try { v ? localStorage.setItem(PASS_KEY, v) : localStorage.removeItem(PASS_KEY); } catch (e) {} }
+		function pointId() {
+			var id = null;
+			try { id = localStorage.getItem('std-point'); } catch (e) {}
+			return PT.list.some(function (x) { return x.id === id; }) ? id : PT.list[0].id;
+		}
+		function now() { return { point: pointId(), 'std-round': ST.get('std-round'), 'std-rectangle': ST.get('std-rectangle'), 'std-dim': ST.get('std-dim') !== false }; }
+		function same(a, b) { return !!b && Object.keys(a).every(function (k) { return a[k] === b[k]; }); }
+		function drawSave() {
+			var n = now(), all = SITE.get(), eq = same(n, all), full = typeof n['std-round'] === 'boolean' && typeof n['std-rectangle'] === 'boolean';
+			$state.textContent = busy ? '적용하는 중입니다.' : eq ? '지금 설정이 모든 방문자에게 적용되어 있습니다.' : !full ? '모서리와 상품 썸네일 비율을 골라 주세요.' : '아직 이 브라우저에서만 보입니다.';
+			$save.disabled = busy || eq || !full;
+			$undo.hidden = eq || !all;
+			$undo.disabled = busy;
+			$('#sitePassBox').hidden = !!getPass();
+		}
 		function radio(name, v, on, off) { // 고른 적 없으면 아무것도 선택하지 않는다 (화면마다 시안 기본값이 다름)
 			$$('[name="' + name + '"]').forEach(function (r) { r.checked = v !== undefined && r.value === (v ? on : off); });
 		}
 		function draw() {
-			var id = null;
-			try { id = localStorage.getItem('std-point'); } catch (e) {}
-			var c = PT.list.filter(function (x) { return x.id === id; })[0] || PT.list[0];
+			var id = pointId(), c = PT.list.filter(function (x) { return x.id === id; })[0];
 			radio('setRound', ST.get('std-round'), 'round', 'rect');
 			radio('setRatio', ST.get('std-rectangle'), '34', '1');
 			$('#setDim').checked = ST.get('std-dim') !== false; // 모든 화면의 기본값이 켬
 			$$('#colorChips [data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === c.id)); });
 			$('#colorName').textContent = '선택: ' + c.name + ' (' + c.color + ')';
+			drawSave();
 		}
-		function done(name) { draw(); toast(name + ' 설정을 메인과 장바구니에 적용했습니다'); }
+		function done(name) { draw(); toast(name + ' 설정을 이 브라우저의 메인과 장바구니에 적용했습니다'); }
 		$('#colorChips').innerHTML = PT.list.map(function (c) {
 			return '<button type="button" style="background:' + c.color + '" data-color="' + c.id + '" aria-label="' + c.name + ' ' + c.color + '"></button>';
 		}).join('');
@@ -519,7 +537,29 @@
 		$$('[name="setRound"]').forEach(function (r) { r.addEventListener('change', function () { ST.set('std-round', r.value === 'round'); done('모서리'); }); });
 		$$('[name="setRatio"]').forEach(function (r) { r.addEventListener('change', function () { ST.set('std-rectangle', r.value === '34'); done('상품 썸네일 비율'); }); });
 		$('#setDim').addEventListener('change', function () { ST.set('std-dim', this.checked); done('썸네일 회색 막'); });
-		PT.onChange(draw); ST.onChange(draw); // 다른 탭에서 바뀌면 따라 바뀐다
+		$undo.addEventListener('click', function () { SITE.use(SITE.get()); toast('모두에게 보이는 설정으로 되돌렸습니다'); });
+		$('#siteForm').addEventListener('submit', function (e) {
+			e.preventDefault();
+			if ($save.disabled) return;
+			var pass = getPass() || $pass.value.trim();
+			if (!pass) { toast('암호를 입력해 주세요'); $pass.focus(); return; }
+			busy = true; drawSave();
+			fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-edit-pass': pass }, body: JSON.stringify(now()) }).then(function (r) {
+				return r.json().catch(function () { return {}; }).then(function (d) {
+					if (r.status === 401) { setPass(''); $pass.value = ''; }
+					if (!r.ok || !d.site) throw new Error(d.error || '적용하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+					setPass(pass); $pass.value = '';
+					busy = false;
+					SITE.use(d.site);
+					toast('모두에게 적용했습니다. 1~2분 뒤부터 보입니다');
+				});
+			}).catch(function (err) {
+				busy = false; drawSave();
+				toast(err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요' : err.message);
+				if (!getPass()) $pass.focus();
+			});
+		});
+		PT.onChange(draw); ST.onChange(draw); SITE.onChange(draw); // 다른 탭에서 바뀌면 따라 바뀐다
 		draw();
 	})();
 

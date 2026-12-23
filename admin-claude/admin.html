@@ -6,7 +6,7 @@
 <title>STANDARD_V3 | 관리자 (UI 데모)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <!-- [신규] 관리자 UI 데모 전용. 저장 기능 없음, 실서버에 올리지 않는다 -->
-<link rel="stylesheet" href="css/admin.css?v=20261223g">
+<link rel="stylesheet" href="css/admin.css?v=20261223h">
 </head>
 <body>
 <!-- 아이콘 (관리자 틀 전용, 직접 그림) -->
@@ -97,11 +97,11 @@
 			</div>
 		</section>
 
-		<!-- 사이트 설정 : 고르면 메인·장바구니에 바로 적용 -->
+		<!-- 사이트 설정 : 고르면 이 브라우저에 먼저 적용, "모두에게 적용"을 누르면 모든 방문자에게 저장 -->
 		<section class="adm-view" data-view="site" hidden>
 			<div class="adm-view__hd">
 				<h2>사이트 설정</h2>
-				<p>고르면 바로 저장되고 패션 메인, 종합몰 메인, 장바구니에 모두 적용됩니다. 지금은 이 브라우저에서만 보입니다.</p>
+				<p>고르면 내 화면의 메인과 장바구니에 먼저 적용됩니다. "모두에게 적용"을 누르면 모든 방문자에게 보입니다.</p>
 			</div>
 			<div class="adm-box adm-set">
 				<div class="adm-set__row">
@@ -130,6 +130,12 @@
 					</div>
 				</div>
 			</div>
+			<form class="adm-set__save" id="siteForm">
+				<p id="siteState" role="status"></p>
+				<div class="adm-set__pass" id="sitePassBox"><label class="ir" for="sitePass">암호</label><input type="password" class="apop-inp" id="sitePass" placeholder="암호 (수정 도구와 같음)" autocomplete="off"></div>
+				<button type="button" class="adm-set__undo" id="siteUndo" hidden>되돌리기</button>
+				<button type="submit" class="apop-ok" id="siteSave">모두에게 적용</button>
+			</form>
 		</section>
 
 		<!-- 페이지·링크 (임시 화면) -->
@@ -201,8 +207,8 @@
 
 <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
 
-<script src="../common-claude/js/pv_point.js?v=20261223a"></script>
+<script src="../common-claude/js/pv_point.js?v=20261223b"></script>
 <script src="../common-claude/js/pv_links.js?v=20261222c"></script>
-<script src="js/admin.js?v=20261223d"></script>
+<script src="js/admin.js?v=20261223e"></script>
 </body>
 </html>
