@@ -27,7 +27,7 @@
 	.hd2.is-sticky .head-top{height:64px;padding-left:40px}
 	.hd2.is-sticky .head-gnb{position:absolute;left:28px;top:20px;width:24px;height:24px;padding:0}
 	.hd2.is-sticky .gnb,.hd2.is-sticky .gnb-shop{display:none}
-	.hd2.is-sticky .hd-mega{top:64px}
+	.hd2.is-sticky .hd-mega{top:64px;max-height:calc(100vh - 100px);overflow-y:auto} /* 헤더가 붙어 있을 때 화면보다 길면 레이어 안에서 스크롤 */
 }
 @media (min-width:1024px) and (max-width:1399px){
 	.hd2 .head-gnb,.hd2 .gnb,.hd2 .gnb-shop{gap:14px}
@@ -47,10 +47,10 @@
 .hd-mega a{display:block;padding:6px 4px;border-radius:6px}
 .hd-mega__lst{flex:none;width:170px;padding-right:20px;font-weight:600}
 .hd-mega__lst a{padding:10px 4px}
-.hd-mega__lst a:hover:after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px;vertical-align:-1px}
-.hd-mega a:hover{background:#f8f8fa}
-.hd-mega__col{flex:0 1 178px;min-width:0;padding:0 20px;color:#74767c}
-.hd-mega__lst + .hd-mega__col{flex-basis:186px}
+.hd-mega__lst a:hover:after,.hd-mega__lst a.is-on:after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;background:url(../img/m2/ico-arrow12.svg) no-repeat center/12px;vertical-align:-1px}
+.hd-mega a:hover,.hd-mega__lst a.is-on{background:#f8f8fa}
+.hd-mega__cols{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,186px) repeat(4,minmax(0,178px));align-content:start;row-gap:16px} /* 한 줄에 5칸, 넘으면 다음 줄 (패션 메인과 같음) */
+.hd-mega__col{min-width:0;padding:0 20px;color:#74767c}
 .hd-mega__col strong{display:block;color:#181a1d}
 .hd-mega__col strong a{padding:12px 4px 8px}
 .hd-mega__col ul a:hover{color:#181a1d}
