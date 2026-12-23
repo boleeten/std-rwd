@@ -6,32 +6,60 @@
 <title>STANDARD_V3 | 관리자 (UI 데모)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <!-- [신규] 관리자 UI 데모 전용. 저장 기능 없음, 실서버에 올리지 않는다 -->
-<link rel="stylesheet" href="css/admin.css?v=20261221b">
+<link rel="stylesheet" href="css/admin.css?v=20261223a">
 </head>
 <body>
+<!-- 아이콘 (관리자 틀 전용, 직접 그림) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+		<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+		<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+		<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+		<symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+		<symbol id="ic-main" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 10h16M10 10v9.5"/></symbol>
+		<symbol id="ic-gnb" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="5" rx="1.5"/><path d="M5 14h6M5 18h6M15 14h4M15 18h4"/></symbol>
+		<symbol id="ic-site" viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.5"/><circle cx="9" cy="16" r="2.5"/></symbol>
+		<symbol id="ic-links" viewBox="0 0 24 24"><path d="M10 7H8a5 5 0 0 0 0 10h2M14 7h2a5 5 0 0 1 0 10h-2M9 12h6"/></symbol>
+		<symbol id="ic-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+		<symbol id="ic-label" viewBox="0 0 24 24"><path d="M4 7.5h11l4.5 4.5-4.5 4.5H4z" fill="currentColor"/></symbol>
+		<symbol id="ic-apps" viewBox="0 0 24 24"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" stroke-width="3.4"/></symbol>
+	</g>
+</svg>
 <!-- WRAP -->
-<div class="adm">
-	<!-- HEADER (임시 디자인: Figma 없음) -->
+<div class="adm" id="adm">
+	<!-- HEADER (Gmail 컨셉) -->
 	<header class="adm-hd">
-		<h1 class="adm-hd__logo">STANDARD <span>관리자</span></h1>
-		<span class="adm-hd__badge">UI 데모 · 저장되지 않음</span>
+		<div class="adm-hd__left">
+			<button type="button" class="adm-icbtn" id="admMenu" aria-label="메뉴 접기/펼치기" aria-expanded="true" aria-controls="admNav"><svg class="adm-ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+			<h1 class="adm-hd__logo">STANDARD <span>관리자</span></h1>
+		</div>
+		<div class="adm-search" role="search">
+			<svg class="adm-ic" aria-hidden="true"><use href="#ic-search"/></svg>
+			<label class="ir" for="admSearch">코너 검색</label>
+			<input type="text" id="admSearch" placeholder="코너 검색" autocomplete="off">
+			<button type="button" class="adm-icbtn" id="admSearchDel" aria-label="검색어 지우기" hidden><svg class="adm-ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+		</div>
 		<div class="adm-hd__util">
-			<a class="adm-hd__link" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
-			<a class="adm-hd__link" href="../index.html">작업 목록</a>
+			<span class="adm-hd__badge">UI 데모 · 저장되지 않음</span>
+			<a class="adm-hd__view" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
+			<a class="adm-icbtn" href="../index.html" aria-label="작업 목록" title="작업 목록"><svg class="adm-ic" aria-hidden="true"><use href="#ic-apps"/></svg></a>
 		</div>
 	</header>
 	<!-- // HEADER -->
 
-	<!-- MENU (임시 디자인) -->
-	<nav class="adm-nav" aria-label="관리 메뉴">
+	<!-- MENU -->
+	<nav class="adm-nav" id="admNav" aria-label="관리 메뉴">
+		<button type="button" class="adm-save" data-act="save" title="변경사항 저장" disabled><svg class="adm-ic" aria-hidden="true"><use href="#ic-save"/></svg><span>변경사항 저장</span></button>
 		<ul>
-			<li><button type="button" class="adm-nav__btn" data-view="main" aria-current="page">메인 화면 관리</button></li>
-			<li><button type="button" class="adm-nav__btn" data-view="gnb">GNB 메뉴 관리</button></li>
-			<li><button type="button" class="adm-nav__btn" data-view="site">사이트 설정</button></li>
-			<li><button type="button" class="adm-nav__btn" data-view="links">페이지·링크</button></li>
-			<li><button type="button" class="adm-nav__btn" data-view="history">저장 기록</button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="main" title="메인 화면 관리" aria-current="page"><svg class="adm-ic" aria-hidden="true"><use href="#ic-main"/></svg><span>메인 화면 관리</span><b id="cnt-main"></b></button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="gnb" title="GNB 메뉴 관리"><svg class="adm-ic" aria-hidden="true"><use href="#ic-gnb"/></svg><span>GNB 메뉴 관리</span><b id="cnt-gnb"></b></button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="site" title="사이트 설정"><svg class="adm-ic" aria-hidden="true"><use href="#ic-site"/></svg><span>사이트 설정</span></button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="links" title="페이지·링크"><svg class="adm-ic" aria-hidden="true"><use href="#ic-links"/></svg><span>페이지·링크</span></button></li>
+			<li><button type="button" class="adm-nav__btn" data-view="history" title="저장 기록"><svg class="adm-ic" aria-hidden="true"><use href="#ic-history"/></svg><span>저장 기록</span></button></li>
 		</ul>
-		<p class="adm-nav__note">왼쪽 메뉴와 목록 화면은 Figma에 없어 임시로 만든 화면입니다. 팝업 4종만 Figma 기준입니다.</p>
+		<h2 class="adm-nav__tit">코너 종류</h2>
+		<ul id="typeList"></ul>
+		<p class="adm-nav__note">메뉴와 목록은 Gmail 컨셉, 팝업 4종은 Figma 기준입니다.</p>
 	</nav>
 	<!-- // MENU -->
 
@@ -40,50 +68,49 @@
 		<!-- 메인 화면 관리 -->
 		<section class="adm-view" data-view="main">
 			<div class="adm-view__hd">
-				<div>
-					<h2>메인 화면 관리</h2>
-					<p>코너 순서는 손잡이(<i class="adm-dots" aria-hidden="true"></i>)를 끌어서 바꿉니다. [관리]를 누르면 코너 종류에 맞는 등록/관리 팝업이 열립니다.</p>
+				<h2>메인 화면 관리</h2>
+				<p>줄을 누르면 등록/관리 팝업이 열립니다. 순서는 왼쪽 손잡이(<i class="adm-dots" aria-hidden="true"></i>)를 끌어서 바꿉니다.</p>
+			</div>
+			<div class="adm-tool">
+				<label class="apop-chk" title="전체 선택"><input type="checkbox" id="rowAll" aria-label="코너 전체 선택"><i aria-hidden="true"></i></label>
+				<div class="adm-tool__sel" id="rowTool" hidden>
+					<span id="rowCnt" aria-live="polite"></span>
+					<button type="button" class="adm-chipbtn" data-bulk="on">노출 켜기</button>
+					<button type="button" class="adm-chipbtn" data-bulk="off">노출 끄기</button>
 				</div>
-				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+				<span class="adm-tool__info" id="rowInfo"></span>
 			</div>
-			<div class="adm-box">
-				<table class="adm-table">
-					<colgroup><col style="width:48px"><col style="width:56px"><col><col style="width:190px"><col style="width:110px"><col style="width:80px"><col style="width:96px"></colgroup>
-					<thead><tr><th scope="col"><span class="ir">순서 바꾸기</span></th><th scope="col">순서</th><th scope="col">코너</th><th scope="col">종류</th><th scope="col">등록 / 진열</th><th scope="col">노출</th><th scope="col">관리</th></tr></thead>
-					<tbody id="cornerList"></tbody>
-				</table>
-			</div>
+			<table class="adm-list">
+				<colgroup><col style="width:28px"><col style="width:36px"><col style="width:36px"><col style="width:176px"><col><col style="width:124px"><col style="width:104px"></colgroup>
+				<thead class="ir"><tr><th scope="col">순서 바꾸기</th><th scope="col">선택</th><th scope="col">순서</th><th scope="col">코너</th><th scope="col">종류와 내용</th><th scope="col">등록 / 진열</th><th scope="col">노출</th></tr></thead>
+				<tbody id="cornerList"></tbody>
+			</table>
+			<p class="adm-empty" id="rowEmpty" hidden>검색 결과가 없습니다.</p>
 		</section>
 
 		<!-- GNB 메뉴 관리 (임시 화면) -->
 		<section class="adm-view" data-view="gnb" hidden>
 			<div class="adm-view__hd">
-				<div>
-					<h2>GNB 메뉴 관리 <em class="adm-tag">임시 화면</em></h2>
-					<p>상단 메뉴의 이름, 연결 페이지, 순서, 노출을 바꿉니다. Figma 디자인이 없어 기능 확인용으로만 만들었습니다.</p>
-				</div>
-				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+				<h2>GNB 메뉴 관리</h2>
+				<p>상단 메뉴의 이름, 연결 페이지, 순서, 노출을 바꿉니다. Figma 디자인이 없어 기능 확인용으로만 만들었습니다.</p>
 			</div>
 			<div class="adm-box">
 				<h3 class="adm-box__tit">카테고리 메뉴 <span>(왼쪽)</span></h3>
 				<ul class="adm-gnb" id="gnbCate"></ul>
-				<button type="button" class="adm-btn adm-btn--ln adm-gnb__add" data-add="gnbCate">+ 메뉴 추가</button>
+				<button type="button" class="adm-chipbtn adm-gnb__add" data-add="gnbCate">+ 메뉴 추가</button>
 			</div>
 			<div class="adm-box">
 				<h3 class="adm-box__tit">쇼핑 메뉴 <span>(오른쪽)</span></h3>
 				<ul class="adm-gnb" id="gnbShop"></ul>
-				<button type="button" class="adm-btn adm-btn--ln adm-gnb__add" data-add="gnbShop">+ 메뉴 추가</button>
+				<button type="button" class="adm-chipbtn adm-gnb__add" data-add="gnbShop">+ 메뉴 추가</button>
 			</div>
 		</section>
 
 		<!-- 사이트 설정 (임시 화면) -->
 		<section class="adm-view" data-view="site" hidden>
 			<div class="adm-view__hd">
-				<div>
-					<h2>사이트 설정 <em class="adm-tag">임시 화면</em></h2>
-					<p>지금은 메인의 "AI로 수정하기 &gt; 사이트 설정"에 있는 항목입니다. 관리자로 옮기면 모든 방문자에게 같은 설정이 보입니다.</p>
-				</div>
-				<button type="button" class="adm-btn adm-btn--pt" data-act="save" disabled>변경사항 저장</button>
+				<h2>사이트 설정</h2>
+				<p>지금은 메인의 "AI로 수정하기 &gt; 사이트 설정"에 있는 항목입니다. 관리자로 옮기면 모든 방문자에게 같은 설정이 보입니다.</p>
 			</div>
 			<div class="adm-box adm-set">
 				<div class="adm-set__row">
@@ -117,36 +144,32 @@
 		<!-- 페이지·링크 (임시 화면) -->
 		<section class="adm-view" data-view="links" hidden>
 			<div class="adm-view__hd">
-				<div>
-					<h2>페이지·링크 <em class="adm-tag">임시 화면</em></h2>
-					<p>링크 목록 파일(pv_links.js)의 내용입니다. 팝업의 "링크선택"도 이 페이지 목록을 씁니다.</p>
-				</div>
+				<h2>페이지·링크</h2>
+				<p>링크 목록 파일(pv_links.js)의 내용입니다. 팝업의 "링크선택"도 이 페이지 목록을 씁니다.</p>
 			</div>
 			<div class="adm-box">
 				<h3 class="adm-box__tit">페이지</h3>
-				<table class="adm-table adm-table--plain"><thead><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col">주소</th><th scope="col">상태</th></tr></thead><tbody id="pageList"></tbody></table>
+				<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col">주소</th><th scope="col">상태</th></tr></thead><tbody id="pageList"></tbody></table>
 			</div>
 			<div class="adm-box">
 				<h3 class="adm-box__tit">버튼별 연결</h3>
-				<table class="adm-table adm-table--plain"><thead><tr><th scope="col">누르는 곳</th><th scope="col">가는 페이지</th></tr></thead><tbody id="linkList"></tbody></table>
+				<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">누르는 곳</th><th scope="col">가는 페이지</th></tr></thead><tbody id="linkList"></tbody></table>
 			</div>
 		</section>
 
 		<!-- 저장 기록 (임시 화면) -->
 		<section class="adm-view" data-view="history" hidden>
 			<div class="adm-view__hd">
-				<div>
-					<h2>저장 기록 <em class="adm-tag">임시 화면</em></h2>
-					<p>데모라서 아래는 예시입니다. 실제로는 AI 수정 도구의 저장 기록과 같은 목록이 나오고, 하나씩 되돌릴 수 있습니다.</p>
-				</div>
+				<h2>저장 기록</h2>
+				<p>데모라서 아래는 예시입니다. 실제로는 AI 수정 도구의 저장 기록과 같은 목록이 나오고, 하나씩 되돌릴 수 있습니다.</p>
 			</div>
 			<div class="adm-box">
-				<table class="adm-table adm-table--plain">
-					<thead><tr><th scope="col">저장 시각</th><th scope="col">내용</th><th scope="col">되돌리기</th></tr></thead>
+				<table class="adm-list adm-list--plain">
+					<thead class="ir"><tr><th scope="col">내용</th><th scope="col">되돌리기</th><th scope="col">저장 시각</th></tr></thead>
 					<tbody>
-						<tr><td>2026.12.21 14:20</td><td>메인 배너 이미지 3개 순서 변경</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
-						<tr><td>2026.12.21 11:05</td><td>GNB 메뉴 "SALE" 노출 끔</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
-						<tr><td>2026.12.20 17:42</td><td>브랜드 컬러 blue → purple</td><td><button type="button" class="adm-btn adm-btn--sm" data-act="demo">되돌리기</button></td></tr>
+						<tr><td><strong>메인 배너 이미지 3개 순서 변경</strong></td><td class="is-right"><button type="button" class="adm-chipbtn" data-act="demo">되돌리기</button></td><td class="adm-list__date">2026.12.21 14:20</td></tr>
+						<tr><td><strong>GNB 메뉴 "SALE" 노출 끔</strong></td><td class="is-right"><button type="button" class="adm-chipbtn" data-act="demo">되돌리기</button></td><td class="adm-list__date">2026.12.21 11:05</td></tr>
+						<tr><td><strong>브랜드 컬러 blue → purple</strong></td><td class="is-right"><button type="button" class="adm-chipbtn" data-act="demo">되돌리기</button></td><td class="adm-list__date">2026.12.20 17:42</td></tr>
 					</tbody>
 				</table>
 			</div>
@@ -189,6 +212,6 @@
 
 <script src="../common-claude/js/pv_point.js?v=20261221d"></script>
 <script src="../common-claude/js/pv_links.js?v=20261222c"></script>
-<script src="js/admin.js?v=20261221b"></script>
+<script src="js/admin.js?v=20261223a"></script>
 </body>
 </html>

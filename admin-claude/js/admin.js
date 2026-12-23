@@ -111,52 +111,134 @@
 	/* ----------------------------------------------------------------------
 	   왼쪽 메뉴
 	   ---------------------------------------------------------------------- */
-	$$('.adm-nav__btn').forEach(function (b) {
+	// v : 화면, t : 코너 종류 (Gmail 의 라벨처럼 그 종류만 모아 본다)
+	function showView(v, t) {
+		$$('.adm-nav__btn').forEach(function (x) { if (t ? x.getAttribute('data-type') === t : x.getAttribute('data-view') === v) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+		$$('.adm-view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
+		$('#admCont').scrollTop = 0;
+	}
+	$$('.adm-nav__btn[data-view]').forEach(function (b) {
 		b.addEventListener('click', function () {
-			var v = b.getAttribute('data-view');
-			$$('.adm-nav__btn').forEach(function (x) { x.removeAttribute('aria-current'); });
-			b.setAttribute('aria-current', 'page');
-			$$('.adm-view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
-			window.scrollTo(0, 0);
+			showView(b.getAttribute('data-view'));
+			if (b.getAttribute('data-view') === 'main') filter(word, '');
 		});
+	});
+	$('#typeList').innerHTML = corners.map(function (c) { return c.type; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).map(function (t) {
+		return '<li><button type="button" class="adm-nav__btn adm-nav__btn--lab" data-type="' + t + '"><svg class="adm-ic" aria-hidden="true"><use href="#ic-label"/></svg><span>' + t + '</span><b>' + corners.filter(function (c) { return c.type === t; }).length + '</b></button></li>';
+	}).join('');
+	$('#typeList').addEventListener('click', function (e) {
+		var b = e.target.closest('[data-type]');
+		if (!b) return;
+		showView('main', b.getAttribute('data-type'));
+		filter(word, b.getAttribute('data-type'));
+	});
+	$('#admMenu').addEventListener('click', function () {
+		var fold = $('#adm').classList.toggle('is-fold');
+		this.setAttribute('aria-expanded', String(!fold));
 	});
 
 	/* ----------------------------------------------------------------------
 	   1. 메인 화면 관리 : 코너 목록
 	   ---------------------------------------------------------------------- */
 	function countOf(c) { return c.tabs ? c.tabItems.reduce(function (n, a) { return n + a.length; }, 0) : c.items.length; }
+	// 줄에 보여 줄 내용 요약 : 배너·기획전은 제목, 상품은 첫 상품 이름
+	function summary(c) {
+		var list = c.tabs ? c.tabItems[0] : c.items;
+		if (!list.length) return '<b>등록된 항목이 없습니다</b>';
+		if (c.pop === 'product') return '<b>' + esc(list[0].name) + '</b>' + (list.length > 1 ? ' 외 ' + (list.length - 1) + '개' : '');
+		var t = list.map(function (x) { return esc(String(x.title || '제목 없음').replace(/\n/g, ' ')); });
+		return '<b>' + t[0] + '</b>' + (t.length > 1 ? ' - ' + t.slice(1).join(', ') : '');
+	}
+	var word = '', typ = '';
+	function hit(c) {
+		if (typ && c.type !== typ) return false;
+		return !word || [c.name, c.type, c.sub].concat(c.tabs || []).join(' ').toLowerCase().indexOf(word) > -1;
+	}
 	function renderCorners() {
 		$('#cornerList').innerHTML = corners.map(function (c, i) {
 			var n = c.tabs ? c.tabItems[0].length : c.items.length;
 			var cnt = c.tabs
-				? '<b>' + countOf(c) + '</b>개 <small>(탭 ' + c.tabs.length + '개)</small>'
+				? '<b>' + countOf(c) + '</b>개 (탭 ' + c.tabs.length + '개)'
 				: '<b>' + n + '</b> / ' + c.max + '개';
-			return '<tr class="adm-row' + (c.show ? '' : ' is-off') + '" data-i="' + i + '">' +
+			return '<tr class="adm-row' + (c.show ? '' : ' is-off') + (c.sel ? ' is-sel' : '') + '" data-i="' + i + '"' + (hit(c) ? '' : ' hidden') + '>' +
 				'<td><span class="adm-handle" aria-hidden="true" title="끌어서 순서 바꾸기"></span></td>' +
+				'<td><label class="apop-chk"><input type="checkbox" data-sel="' + i + '"' + (c.sel ? ' checked' : '') + ' aria-label="' + esc(c.name) + ' 선택"><i aria-hidden="true"></i></label></td>' +
 				'<td class="num">' + (i + 1) + '</td>' +
-				'<td class="adm-row__name"><strong>' + esc(c.name) + '</strong>' +
+				'<td><button type="button" class="adm-row__open" data-open="' + i + '" data-tab="0" aria-haspopup="dialog">' + esc(c.name) + '</button></td>' +
+				'<td><div class="adm-row__sum"><span class="adm-lab">' + esc(c.type) + (c.sub ? ' · ' + esc(c.sub.split(' · ')[0]) : '') + '</span>' + summary(c) + '</div>' +
 					(c.tabs ? '<div class="adm-row__tabs">' + c.tabs.map(function (t, k) { return '<button type="button" data-open="' + i + '" data-tab="' + k + '" aria-haspopup="dialog">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
 				'</td>' +
-				'<td class="adm-row__type">' + esc(c.type) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</td>' +
-				'<td class="adm-row__cnt' + (!c.tabs && n > c.max ? ' is-over' : '') + '">' + cnt + '</td>' +
-				'<td><label class="apop-tg"><input type="checkbox" data-show="' + i + '"' + (c.show ? ' checked' : '') + '><span class="ir">' + esc(c.name) + ' 노출</span></label></td>' +
-				'<td><button type="button" class="adm-btn adm-btn--sm" data-open="' + i + '" data-tab="0" aria-haspopup="dialog">관리</button></td>' +
+				'<td class="adm-row__cnt' + (!c.tabs && n > c.max ? ' is-over' : '') + '"><span>' + cnt + '</span><button type="button" class="adm-chipbtn" data-open="' + i + '" data-tab="0" tabindex="-1" aria-hidden="true">관리</button></td>' +
+				'<td><label class="adm-row__show"><em>' + (c.show ? '노출' : '숨김') + '</em><span class="apop-tg"><input type="checkbox" data-show="' + i + '"' + (c.show ? ' checked' : '') + ' aria-label="' + esc(c.name) + ' 노출"></span></label></td>' +
 			'</tr>';
 		}).join('');
+		syncRows();
+	}
+	// 도구줄 : 고른 개수, 전체선택 상태, 노출 개수
+	function syncRows() {
+		var vis = corners.filter(hit), sel = vis.filter(function (c) { return c.sel; }).length;
+		var all = $('#rowAll');
+		all.checked = sel > 0 && sel === vis.length;
+		all.indeterminate = sel > 0 && sel < vis.length;
+		$('#rowTool').hidden = !sel;
+		$('#rowCnt').textContent = sel + '개 선택';
+		$('#rowInfo').textContent = '코너 ' + corners.length + '개 중 ' + (word || typ ? vis.length + '개 보기' : corners.filter(function (c) { return c.show; }).length + '개 노출');
+		$('#rowEmpty').hidden = vis.length > 0;
+		$('#cnt-main').textContent = corners.length;
 	}
 	var cornerBox = $('#cornerList');
 	cornerBox.addEventListener('change', function (e) {
-		var i = e.target.getAttribute('data-show');
+		var i = e.target.getAttribute('data-show'), k = e.target.getAttribute('data-sel'), tr = e.target.closest('tr');
+		if (k != null) {
+			corners[k].sel = e.target.checked;
+			tr.classList.toggle('is-sel', e.target.checked);
+			syncRows();
+		}
 		if (i == null) return;
 		corners[i].show = e.target.checked;
-		e.target.closest('tr').classList.toggle('is-off', !e.target.checked);
+		tr.classList.toggle('is-off', !e.target.checked);
+		$('.adm-row__show em', tr).textContent = e.target.checked ? '노출' : '숨김';
+		syncRows();
 		dirty();
 	});
 	cornerBox.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-open]');
-		if (b) openPop(+b.getAttribute('data-open'), +b.getAttribute('data-tab'), b);
+		if (b) { openPop(+b.getAttribute('data-open'), +b.getAttribute('data-tab'), b.tabIndex < 0 ? $('.adm-row__open', b.closest('tr')) : b); return; }
+		// 메일처럼 줄의 빈 곳을 눌러도 열린다
+		var tr = e.target.closest('tr');
+		if (tr && !e.target.closest('label, input, .adm-handle, .adm-row__tabs')) openPop(+tr.getAttribute('data-i'), 0, $('.adm-row__open', tr));
 	});
 	sortable(cornerBox, 'tr', '.adm-handle', function (order) { reorder(corners, order); renderCorners(); dirty(); });
+
+	$('#rowAll').addEventListener('change', function () {
+		var on = this.checked;
+		corners.filter(hit).forEach(function (c) { c.sel = on; });
+		renderCorners();
+	});
+	$('#rowTool').addEventListener('click', function (e) {
+		var v = e.target.getAttribute('data-bulk');
+		if (!v) return;
+		var list = corners.filter(function (c) { return hit(c) && c.sel; });
+		list.forEach(function (c) { c.show = v === 'on'; c.sel = false; });
+		renderCorners(); dirty();
+		$('#rowAll').focus();
+		toast('코너 ' + list.length + '개를 ' + (v === 'on' ? '노출로' : '숨김으로') + ' 바꿨습니다 (저장 전)');
+	});
+
+	/* 검색 : 코너 이름, 종류, 탭 이름. 걸러 보는 동안은 순서를 바꿀 수 없다 */
+	function filter(w, t) {
+		word = w; typ = t;
+		cornerBox.classList.toggle('is-search', !!(word || typ));
+		corners.forEach(function (c) { if (!hit(c)) c.sel = false; });
+		renderCorners();
+	}
+	function search(v) {
+		$('#admSearchDel').hidden = !v;
+		filter(v.trim().toLowerCase(), typ);
+		if (word) showView('main', typ);
+	}
+	$('#admSearch').addEventListener('input', function () { search(this.value); });
+	$('#admSearchDel').addEventListener('click', function () { $('#admSearch').value = ''; search(''); $('#admSearch').focus(); });
 
 	/* ----------------------------------------------------------------------
 	   등록/관리 팝업
@@ -403,6 +485,7 @@
 		}).join('');
 	}
 	function renderGnb(id) {
+		$('#cnt-gnb').textContent = gnb.gnbCate.length + gnb.gnbShop.length;
 		$('#' + id).innerHTML = gnb[id].map(function (m, i) {
 			return '<li data-i="' + i + '"' + (m.show ? '' : ' class="is-off"') + '>' +
 				'<span class="adm-handle" aria-hidden="true" title="끌어서 순서 바꾸기"></span>' +
@@ -463,11 +546,11 @@
 		var L = window.pvLinks || { pages: {}, links: [], saved: [] };
 		$('#pageList').innerHTML = Object.keys(L.pages).map(function (k) {
 			var p = L.pages[k];
-			return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.group || '-') + '</td><td class="num">' + (p.path ? esc(p.path) : '-') + '</td><td>' + (p.path ? '만듦' : '<span class="num">만들기 전</span>') + '</td></tr>';
+			return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + (p.group ? '<span class="adm-lab">' + esc(p.group) + '</span>' : '') + '</td><td class="num">' + (p.path ? esc(p.path) : '-') + '</td><td class="adm-list__date">' + (p.path ? '만듦' : '만들기 전') + '</td></tr>';
 		}).join('');
 		var rows = (L.links || []).map(function (l) { return [l.where || l.sel, pageName(l.page) || l.url || '-']; })
 			.concat((L.saved || []).map(function (l) { return [(l.where || l.sel) + ' (AI 수정 도구로 저장)', pageName(l.page) || l.url || '-']; }));
-		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="is-right">' + esc(r[1]) + '</td></tr>'; }).join('');
 	})();
 
 	/* 저장 / 되돌리기 : 데모 */
