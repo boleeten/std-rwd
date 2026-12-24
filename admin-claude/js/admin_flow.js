@@ -285,6 +285,9 @@
 		if (clean) saved = json(); // 자동으로 놓은 자리는 고친 것으로 치지 않는다
 		H = 760;
 		S.nodes.forEach(function (n) { var e = elOf(n.id); e.style.left = n.x + 'px'; e.style.top = n.y + 'px'; H = Math.max(H, n.y + e.offsetHeight + 60); });
+		var ax = laneX(0) + 16, ay = S.nodes.reduce(function (y, n) { return Math.abs(n.x - ax) < NW ? Math.max(y, n.y + elOf(n.id).offsetHeight + 30) : y; }, 48); // 메인 칸 맨 아래의 빈 박스 : 누르면 메인 추가
+		$nodes.insertAdjacentHTML('beforeend', '<button type="button" class="adf-add" data-act="addPage" aria-haspopup="dialog" style="left:' + ax + 'px;top:' + ay + 'px">+ 메인 추가</button>');
+		H = Math.max(H, ay + 150);
 		$('#flowLanes').innerHTML = LANES.map(function (t, i) { return '<div class="adf-lane" style="left:' + laneX(i) + 'px;height:' + H + 'px"><b>' + t + '</b></div>'; }).join('');
 		drawZoom();
 	}
