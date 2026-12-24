@@ -74,6 +74,8 @@
 		return MY.map(function (p, i) { return (!i || MY[i - 1].sub !== p.sub ? '<b>' + esc(p.sub) + '</b>' : '') + row(p); }).join('');
 	}
 	function layDesc(t, k) { return t === 'pdp' && PDP_LAY[k] ? PDP_LAY[k] : '레이아웃 ' + k + ' · 블록 UI 구성만 다름'; }
+	function layTodo(t, k) { return !!(PAGES[t] && PAGES[t].path) && !(PAGES[t].lays || {})[k]; } // 페이지는 만들었는데 이 레이아웃의 화면은 아직 없음
+	function layShown(t) { return Object.keys(PAGES[t].lays || {})[0] || ''; } // 만들기 전 레이아웃을 골랐을 때 대신 보이는 레이아웃
 	function storeUrl(s) { return '/store/' + s.slug; }
 	function newId(p) { return p + Date.now().toString(36); }
 	function stamp() { var d = new Date(); function p(n) { return ('0' + n).slice(-2); } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
@@ -110,6 +112,7 @@
 		}
 		var priv = S.free.filter(function (l) { return l.to === 'store' && r[l.from] && S.stores.some(function (x) { return x.name === l.param && !x.pub; }); });
 		if (priv.length) out.push({ id: 'store', t: '비공개 매장으로 가는 링크 ' + priv.length + '개', s: priv.map(function (l) { return l.label; }).join(', ') });
+		LAYT.forEach(function (t) { if (r[t] && S.layouts[t].indexOf(f.lay[t]) > -1 && layTodo(t, f.lay[t])) out.push({ id: t, t: T[t].label + ' 레이아웃 ' + f.lay[t] + ' · 만들기 전', s: '화면을 만들 때까지 레이아웃 ' + layShown(t) + ' 화면이 보입니다' }); });
 		var todo = S.nodes.filter(function (n) { return r[n.id] && !built(n); });
 		if (todo.length) out.push({ t: '만들기 전 페이지로 가는 링크가 있음 · ' + todo.length + '개', s: todo.map(function (n) { return n.name; }).join(', ') });
 		var un = S.nodes.filter(function (n) { return !r[n.id] && n.type === 'main'; });
@@ -251,7 +254,7 @@
 			return '<button type="button" data-act="mySub" data-k="' + esc(g) + '" aria-expanded="' + on + '">' + esc(g) + '<span>' + l.length + '</span></button>' +
 				(on ? '<div>' + l.map(function (p) { return '<span class="' + (p.path ? '' : 'is-todo') + '">' + esc(p.name) + '</span>'; }).join('') + '</div>' : '');
 		}).join('') + '</div>';
-		if (d.lay) h += '<div class="adf-mini">' + esc(f.name + ' · ' + layDesc(n.type, f.lay[n.type])) + (n.type === 'pdp' ? layMini(f.lay.pdp) : '') + '</div><div class="adf-tags">' + S.layouts[n.type].map(function (k) { return '<span class="' + (k === f.lay[n.type] ? 'is-on' : '') + '">레이아웃 ' + esc(k) + '</span>'; }).join('') + '</div>';
+		if (d.lay) h += '<div class="adf-mini">' + esc(f.name + ' · ' + layDesc(n.type, f.lay[n.type])) + (n.type === 'pdp' ? layMini(f.lay.pdp) : '') + '</div><div class="adf-tags">' + S.layouts[n.type].map(function (k) { var td = layTodo(n.type, k); return '<span class="' + (k === f.lay[n.type] ? 'is-on' : td ? 'is-priv' : '') + '">레이아웃 ' + esc(k) + (td ? ' · 만들기 전' : '') + '</span>'; }).join('') + '</div>';
 		if (fl.length) h += '<ul class="adf-slots adf-slots--free">' + fl.map(function (l) {
 			var t = byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊김';
 			return '<li class="' + (!byId(l.to) ? 'is-broken' : '') + '">' + esc(l.label + ' → ' + t) + '<i class="adf-port" data-free="' + l.id + '"></i>' + '</li>';
@@ -353,7 +356,7 @@
 		if (f.status === 'live' && peer.length > 1) h += '<label for="fRatio">방문자 비율 (%)</label><input type="number" class="apop-inp" id="fRatio" min="0" max="100" value="' + f.ratio + '"><p class="adf-note">시작 메인이 같은 운영 중 플로우끼리 나눕니다. ' + esc(peer.map(function (x) { return x.name + ' ' + x.ratio + '%'; }).join(', ')) + ' · 합계 ' + peer.reduce(function (a, x) { return a + x.ratio; }, 0) + '%</p>';
 		if (f.status === 'live' && other.length) h += '<p class="adf-note">시작 메인이 다른 운영 중 플로우(' + esc(other.map(function (x) { return x.name; }).join(', ')) + ')와는 방문자를 나누지 않고 각자 적용됩니다.</p>';
 		h += '<label for="fEntry">시작 메인</label><select class="apop-sel" id="fEntry">' + ofType('main').map(function (m) { return opt(m.id, m.name, m.id === f.entry); }).join('') + '</select>' +
-			'<h4>템플릿별 레이아웃</h4>' + LAYT.map(function (t) { return '<label>' + T[t].label + '</label>' + seg(t, f); }).join('') + '<p class="adf-note">' + esc(layDesc('pdp', f.lay.pdp)) + '</p>' +
+			'<h4>템플릿별 레이아웃</h4>' + LAYT.map(function (t) { return '<label>' + T[t].label + '</label>' + seg(t, f) + (layTodo(t, f.lay[t]) ? '<p class="adf-note">레이아웃 ' + esc(f.lay[t]) + ' 화면은 만들기 전이라 지금은 ' + layShown(t) + ' 화면이 보입니다.</p>' : ''); }).join('') + '<p class="adf-note">' + esc(layDesc('pdp', f.lay.pdp)) + '</p>' +
 			'<h4>이 플로우에서 고른 연결</h4>' + pickSlots().map(function (p) { var x = resolve(p[0], p[1], f); return '<div class="adf-line"><span>' + esc(p[0].name + ' · ' + p[1][1]) + '</span><b>' + esc(x ? byId(x.id).name : '연결 없음') + '</b></div>'; }).join('') +
 			'<p class="adf-note">박스를 누르면 페이지별 연결과 자유 링크를 고칠 수 있습니다.</p>' +
 			'<h4>플로우 관리</h4><div class="adf-row">' + chip('이 플로우 복제', 'dupFlow') + chip('삭제', 'delFlow', f.status === 'live' ? 'disabled title="운영 중인 플로우는 삭제할 수 없습니다"' : S.flows.length < 2 ? 'disabled title="플로우는 하나 이상 있어야 합니다"' : '', true) + '</div>';
@@ -382,7 +385,7 @@
 		if (d.lay) h += '<h4>' + esc(f.name) + '의 레이아웃</h4>' + seg(n.type, f) + '<p class="adf-note">' + esc(layDesc(n.type, f.lay[n.type])) + '. 버튼이 같아서 레이아웃을 바꿔도 링크는 그대로입니다.' + (n.type === 'pdp' ? ' 노랑·파랑 블록은 상세 시안 확정 후 정합니다.' : '') + '</p>' +
 			'<h4>레이아웃 목록</h4>' + S.layouts[n.type].map(function (k) {
 				var who = S.flows.filter(function (x) { return x.lay[n.type] === k; }).map(function (x) { return x.name; });
-				return '<div class="adf-line"><span>레이아웃 ' + esc(k) + '<small>' + esc(who.length ? who.join(', ') + '에서 사용' : '사용 안 함') + '</small></span>' + (who.length ? '' : chip('삭제', 'delLay', 'data-t="' + n.type + '" data-k="' + esc(k) + '"', true)) + '</div>';
+				return '<div class="adf-line"><span>레이아웃 ' + esc(k) + '<small>' + esc((built(n) ? (layTodo(n.type, k) ? '만들기 전' : '만듦') + ' · ' : '') + (who.length ? who.join(', ') + '에서 사용' : '사용 안 함')) + '</small></span>' + (who.length || (built(n) && !layTodo(n.type, k)) ? '' : chip('삭제', 'delLay', 'data-t="' + n.type + '" data-k="' + esc(k) + '"', true)) + '</div>';
 			}).join('') + '<label for="newLay">레이아웃 추가</label><div class="adf-row">' + inp('newLay', '', 'maxlength="10" placeholder="예: ' + (n.type === 'pdp' ? 'C' : '03') + '"') + chip('추가', 'addLay', 'data-t="' + n.type + '"') + '</div>';
 		if (n.type === 'store') h += '<h4>매장 목록</h4>' + S.stores.map(function (s) {
 			return '<div class="adf-card"><div class="adf-row"><strong>' + esc(s.name) + '</strong>' + (s.base ? '<span class="adf-pill">기본 · 삭제 불가</span>' : chip(s.pub ? '비공개로' : '공개로', 'pubStore', 'data-k="' + s.id + '"') + chip('삭제', 'delStore', 'data-k="' + s.id + '"', true)) + '</div><p>' + s.sid + ' · ' + (s.pub ? '공개' : '비공개') + '</p><div class="adf-row adf-row--top"><code>' + storeUrl(s) + '</code>' + chip('복사', 'copyUrl', 'data-k="' + storeUrl(s) + '"') + '</div>' +

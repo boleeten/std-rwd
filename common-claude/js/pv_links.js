@@ -21,6 +21,7 @@
 	/* 2. 페이지 목록 : 같은 묶음 안에서는 적은 순서대로 나온다
 	      path 가 비어 있으면 아직 안 만든 페이지 (첫 화면에 안 나오고, 링크도 걸지 않음), group 이 비어 있으면 첫 화면에 안 나옴
 	      sub 는 마이페이지 왼쪽 메뉴의 묶음 이름 (관리자 연결도의 마이페이지 박스가 이 순서대로 보여 준다)
+	      lays 는 만든 레이아웃 { 이름: 파일 }. 연결도의 레이아웃 이름과 짝짓는다. 없는 이름은 '만들기 전'으로 보인다
 	      tag : 'rwd' 반응형 / 'pc' PC / 'draft' 작업중 */
 	var PAGES = {
 		main:   { name: '패션 메인', group: '전시', tag: 'rwd', path: 'main-claude/main_rwd.html',
@@ -36,7 +37,7 @@
 		planstore: { name: '기획전매장', group: '전시', tag: 'rwd', path: '', desc: '' },
 		brand:  { name: '브랜드메인', group: '전시', tag: 'rwd', path: '', desc: '' },
 		pdp:    { name: '상품상세', group: '전시', tag: 'rwd', path: '', desc: '' },
-		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
+		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html', lays: { '01': 'cart-claude/cart_rwd.html' },
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
 		login:  { name: '로그인', group: '회원', tag: 'rwd', path: '', desc: '' },
