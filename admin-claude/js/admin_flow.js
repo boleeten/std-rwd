@@ -162,7 +162,7 @@
 			if (mod !== corner) { h += (corner ? '</optgroup>' : '') + '<optgroup label="' + esc(s.corner) + '">'; corner = mod; no = 0; }
 			h += opt(i, ++no + '. ' + s.text + (has ? ' → ' + toName(has) : ''));
 		});
-		return '<label for="frSpot">누르는 곳</label><select class="apop-sel" id="frSpot">' + opt('', '배너나 버튼을 골라 주세요') + h + '</optgroup>' + opt('none', '목록에 없음 (기록만 남기기)') + '</select><img class="adf-spot" id="frImg" alt="고른 배너의 사진" hidden>';
+		return '<label for="frSpot">누르는 곳</label><select class="apop-sel" id="frSpot">' + opt('', '배너나 버튼을 골라 주세요') + h + '</optgroup>' + opt('none', '목록에 없음 (기록만 남기기)') + '</select><div id="frImg"></div>';
 	}
 	/* 추천 : 문구에 페이지 이름이나 아래 비슷한 말이 들어 있으면 점수를 준다 */
 	var SAME = {
@@ -564,8 +564,8 @@
 	$side.addEventListener('input', function (e) { if (e.target.id === 'frLabel') drawGuess(); });
 	$side.addEventListener('change', function (e) {
 		if (e.target.id === 'frSpot') { // 고른 배너의 글자를 문구에 넣고 추천을 보여 준다
-			var sp = e.target.value === '' || e.target.value === 'none' ? null : SP[sel][+e.target.value], img = $('#frImg');
-			img.hidden = !sp || !sp.img; if (sp && sp.img) img.src = sp.img;
+			var sp = e.target.value === '' || e.target.value === 'none' ? null : SP[sel][+e.target.value];
+			$('#frImg').innerHTML = sp && sp.img ? '<img class="adf-spot" src="' + esc(sp.img) + '" alt="고른 배너의 사진">' : '';
 			$('#frLabel').value = sp ? sp.text.slice(0, 40).trim() : '';
 			drawGuess();
 			return;

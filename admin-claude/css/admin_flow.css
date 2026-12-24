@@ -104,7 +104,6 @@
 
 /* 자유 링크 : 고른 배너의 사진, 추천 */
 .adf-spot{display:block;max-width:100%;max-height:120px;margin-top:8px;border:1px solid #DEDEE5;border-radius:8px;background:#F1F1F5}
-.adf-spot[hidden]{display:none}
 .adf-guess{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#74767C}
 .adf-guess:empty{display:none}
 .adf-guess b{font-weight:600;color:#0B57D0}
