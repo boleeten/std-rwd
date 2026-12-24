@@ -1,6 +1,6 @@
 // [미리보기 전용] 관리자 "페이지·링크 > 연결도 보기 > 저장" 서버 (Vercel Function)
 // - 박스 위치, 플로우, 레이아웃, 특화매장, 자유 링크를 common-claude/flow.json 에 저장한다. main 과 gh-pages 를 함께 올린다
-// - 정해진 항목만 새로 만들어 저장한다(모르는 항목은 버림). 화면에 실제로 쓰이는 것은 로고·모바일 홈 버튼이 가는 메인과, 메인의 배너를 고른 자유 링크(sel)다. 자유 링크는 외부 주소로도 갈 수 있다
+// - 정해진 항목만 새로 만들어 저장한다(모르는 항목은 버림). 화면에 실제로 쓰이는 것은 로고·모바일 홈 버튼이 가는 메인과, 메인의 배너를 고른 자유 링크(sel)다. 둘 다 우리 페이지로만 간다(외부 주소는 받지 않음)
 // - 암호를 묻지 않는다 (GNB 메뉴 저장과 같은 방식). 관리자 주소를 아는 누구나 바꿀 수 있다. 우리 화면에서 보낸 요청만 받지만 이것은 암호를 대신하지 못한다
 import { cors, json, ALLOWED_ORIGINS } from "../lib/http.js";
 import { gh, readFile, commitFiles, githubError, BRANCH, FLOW_PATH, FLOW_PREFIX } from "../lib/github.js";
@@ -93,10 +93,7 @@ function read(body) {
       if (typeof l.sel !== "string" || l.sel.length > 600 || !SEL_RE.test(l.sel) || !isMain(l.from)) bad(BROKEN);
       o.sel = l.sel; o.spot = text(l.spot, 60, "배너 글자");
     }
-    if (l.url) {
-      if (typeof l.url !== "string" || l.url.length > 300 || !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(l.url)) bad("외부 주소는 https://로 시작해야 합니다.");
-      return { ...o, url: l.url };
-    }
+    if (l.url) bad("외부 주소로는 연결할 수 없습니다. 우리 페이지를 골라 주세요."); // 암호 없이 저장하므로 막는다 (2026-12-24 결정)
     return { ...o, to: id(l.to), param: text(l.param, 40, "자유 링크 값", true) };
   }), "id", "자유 링크");
   if (new Set(free.filter((l) => l.sel).map((l) => l.from + l.sel)).size !== free.filter((l) => l.sel).length) bad("배너 하나에 링크를 둘 이상 걸 수 없습니다.");

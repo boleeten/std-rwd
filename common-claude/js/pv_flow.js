@@ -61,9 +61,8 @@
 		var same = list.filter(function (s) { return s.text === l.spot && s.sel.split(' > ')[0] === mod; });
 		return same.length === 1 ? same[0] : at || null;
 	}
-	function target(l) { // 자유 링크가 가는 주소. 만들기 전 페이지면 ''
+	function target(l) { // 자유 링크가 가는 우리 페이지의 주소 (외부 주소는 쓰지 않는다). 만들기 전 페이지면 ''
 		var L = window.pvLinks, k = l.to;
-		if (l.url) return /^https?:\/\//i.test(l.url) ? l.url : '';
 		if (k === 'mypage' && l.param) k = Object.keys(L.pages).filter(function (x) { return L.pages[x].sub && L.pages[x].name === l.param; })[0];
 		return k && L.pages[k] && L.pages[k].path ? L.url(L.pages[k].path) : '';
 	}

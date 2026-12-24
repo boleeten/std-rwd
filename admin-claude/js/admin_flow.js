@@ -102,7 +102,7 @@
 		S.nodes.forEach(function (n) {
 			if (!r[n.id]) return;
 			T[n.type].slots.forEach(function (s) { if (!resolve(n, s, f)) out.push({ id: n.id, err: true, t: n.name + ' · ' + s[1] + ' 연결 없음', s: '갈 수 있는 유형: ' + T[s[2]].label }); });
-			S.free.forEach(function (l) { if (l.from === n.id && !l.url && !byId(l.to)) out.push({ id: n.id, err: true, t: n.name + ' · 자유 링크가 끊김', s: l.label }); });
+			S.free.forEach(function (l) { if (l.from === n.id && !byId(l.to)) out.push({ id: n.id, err: true, t: n.name + ' · 자유 링크가 끊김', s: l.label }); });
 		});
 		if (f.status === 'live') {
 			var sum = lives(f.entry).reduce(function (a, x) { return a + x.ratio; }, 0);
@@ -146,11 +146,11 @@
 	function linkAt(id, s) { // 이 배너에 이미 건 자유 링크
 		return S.free.filter(function (l) { return l.sel && l.from === id && FLOW.spotOf(SP[id], l) === s; })[0];
 	}
-	function toName(l) { return l.url || (byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊긴 링크'); }
+	function toName(l) { return byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊긴 링크'; }
 	function freeState(l) { // 자유 링크 한 줄 아래에 보일 상태
 		if (!l.sel) return '기록만 (화면의 배너를 고르지 않음)';
 		if (SP[l.from] && !FLOW.spotOf(SP[l.from], l)) return '화면에서 이 배너를 찾지 못했습니다. 삭제하고 다시 골라 주세요';
-		return FLOW.target(l) ? '누르면 이동' : l.url || byId(l.to) ? '페이지를 만들면 이동' : '';
+		return FLOW.target(l) ? '누르면 이동' : byId(l.to) ? '페이지를 만들면 이동' : '';
 	}
 	function spotField(n) { // 누르는 곳 : 코너별 배너 목록
 		if (!picky(n)) return '';
@@ -219,7 +219,7 @@
 		L.cate.forEach(function (k, i) { rows.push(['상단 메뉴의 ' + ['대', '중', '소'][i] + '카테고리 (자동)', nm(k)]); });
 		L.links.forEach(function (l) { if (!S || !l.slot) rows.push([l.where, nm(l.page)]); });
 		L.saved.forEach(function (l) { rows.push([(l.where || l.sel) + ' (AI 수정 도구로 저장)', l.url || nm(l.page)]); });
-		(S ? S.free : []).forEach(function (l) { rows.push([nm(l.from) + ' · ' + l.label + ' (자유 링크)', l.url || nm(l.to) + (l.param ? ' · ' + l.param : '')]); });
+		(S ? S.free : []).forEach(function (l) { rows.push([nm(l.from) + ' · ' + l.label + ' (자유 링크)', nm(l.to) + (l.param ? ' · ' + l.param : '')]); });
 		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="is-right">' + esc(r[1]) + '</td></tr>'; }).join('');
 	}
 
@@ -253,8 +253,8 @@
 		}).join('') + '</div>';
 		if (d.lay) h += '<div class="adf-mini">' + esc(f.name + ' · ' + layDesc(n.type, f.lay[n.type])) + (n.type === 'pdp' ? layMini(f.lay.pdp) : '') + '</div><div class="adf-tags">' + S.layouts[n.type].map(function (k) { return '<span class="' + (k === f.lay[n.type] ? 'is-on' : '') + '">레이아웃 ' + esc(k) + '</span>'; }).join('') + '</div>';
 		if (fl.length) h += '<ul class="adf-slots adf-slots--free">' + fl.map(function (l) {
-			var t = l.url ? '외부 주소' : byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊김';
-			return '<li class="' + (!l.url && !byId(l.to) ? 'is-broken' : '') + '">' + esc(l.label + ' → ' + t) + (l.url ? '' : '<i class="adf-port" data-free="' + l.id + '"></i>') + '</li>';
+			var t = byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊김';
+			return '<li class="' + (!byId(l.to) ? 'is-broken' : '') + '">' + esc(l.label + ' → ' + t) + '<i class="adf-port" data-free="' + l.id + '"></i>' + '</li>';
 		}).join('') + '</ul>';
 		return h + '</div>';
 	}
@@ -309,7 +309,7 @@
 		S.nodes.forEach(function (n) {
 			T[n.type].slots.forEach(function (s) { var x = resolve(n, s, f); if (x) add($('[data-port="' + s[0] + '"]', elOf(n.id)), x.id, n.id, x.auto ? '' : ' is-pick'); });
 		});
-		S.free.forEach(function (l) { if (!l.url && byId(l.to)) add($('[data-free="' + l.id + '"]', $nodes), l.to, l.from, ' is-free'); });
+		S.free.forEach(function (l) { if (byId(l.to)) add($('[data-free="' + l.id + '"]', $nodes), l.to, l.from, ' is-free'); });
 		$edges.innerHTML = h;
 	}
 
@@ -388,12 +388,12 @@
 		var fl = S.free.filter(function (l) { return l.from === n.id; });
 		h += '<h4>자유 링크 (배너·텍스트·버튼)</h4>' + (fl.map(function (l) { return '<div class="adf-line"><span>' + esc(l.label) + '<small>→ ' + esc(toName(l)) + '</small><small>' + esc(freeState(l)) + '</small></span>' + chip('삭제', 'delFree', 'data-k="' + l.id + '"', true) + '</div>'; }).join('') || '<p class="adf-note">없음. 추가하면 모든 플로우에 똑같이 쓰입니다.</p>') +
 			spotField(n) + '<label for="frLabel">문구</label>' + inp('frLabel', '', 'maxlength="40" placeholder="예: 봄 신상 쿠폰"') + '<div class="adf-guess" id="frGuess" aria-live="polite"></div>' +
-			'<label for="frTo">연결할 곳</label><select class="apop-sel" id="frTo">' + opt('', '페이지를 골라 주세요') + opt('url|', '외부 주소') + S.nodes.map(function (m) {
+			'<label for="frTo">연결할 곳</label><select class="apop-sel" id="frTo">' + opt('', '페이지를 골라 주세요') + S.nodes.map(function (m) {
 				if (m.type === 'gnb') return '';
 				if (m.type === 'store') return S.stores.map(function (s) { return opt('store|' + s.name, '특화매장 · ' + s.name + (s.pub ? '' : ' (비공개)')); }).join('');
 				return opt(m.id + '|', (T[m.type].no ? '템플릿' + T[m.type].no : m.type === 'main' ? '메인' : '단일 페이지') + ' · ' + m.name) +
 					(m.type === 'mypage' ? MY.map(function (p) { return opt('mypage|' + p.name, '마이페이지 · ' + p.name); }).join('') : '');
-			}).join('') + '</select><label for="frVal">값 (주소, 기획전 번호 등)</label>' + inp('frVal', '', 'maxlength="300" placeholder="예: https://… 또는 기획전 2501"') + '<div class="adf-row adf-row--top">' + chip('자유 링크 추가', 'addFree') + '</div>' + (picky(n) ? '' : '<p class="adf-note">이 박스는 화면의 버튼을 고를 수 없어 연결도에 기록만 됩니다. 만든 메인에서는 배너를 골라 실제로 이동하게 할 수 있습니다.</p>');
+			}).join('') + '</select><label for="frVal">값 (기획전 번호, 카테고리 이름 등)</label>' + inp('frVal', '', 'maxlength="40" placeholder="예: 기획전 2501"') + '<div class="adf-row adf-row--top">' + chip('자유 링크 추가', 'addFree') + '</div>' + (picky(n) ? '' : '<p class="adf-note">이 박스는 화면의 버튼을 고를 수 없어 연결도에 기록만 됩니다. 만든 메인에서는 배너를 골라 실제로 이동하게 할 수 있습니다.</p>');
 		if (own(n)) h += '<h4>페이지 관리</h4>' + chip('이 페이지 삭제', 'delPage', '', true);
 		return h;
 	}
@@ -435,7 +435,7 @@
 			(d.lay ? '<p class="adf-note">' + esc(layDesc(n.type, f.lay[n.type])) + '</p>' + (n.type === 'pdp' ? layMini(f.lay.pdp) : '') : '') +
 			'<div class="adf-pv__acts">' + d.slots.map(function (s) { return go(n, s); }).join('') + d.selfs.map(function (s) { return chip('↻ ' + s, 'pvSelf'); }).join('') +
 			(n.type === 'mypage' ? MY.map(function (p) { return p.name === c.p ? '' : chip(p.name, 'pvGo', 'data-to="mypage" data-k="' + esc(p.name) + '"'); }).join('') : '') +
-			S.free.filter(function (l) { return l.from === n.id; }).map(function (l) { return chip(l.label, l.url ? 'pvUrl' : 'pvGo', l.url ? 'data-k="' + esc(l.url) + '"' : byId(l.to) ? 'data-to="' + l.to + '" data-k="' + esc(l.param) + '"' : 'disabled'); }).join('') + '</div></div>';
+			S.free.filter(function (l) { return l.from === n.id; }).map(function (l) { return chip(l.label, 'pvGo', byId(l.to) ? 'data-to="' + l.to + '" data-k="' + esc(l.param) + '"' : 'disabled'); }).join('') + '</div></div>';
 		dlg('미리보기 · ' + f.name, h, '닫기', 'close', (built(n) ? '<a class="adm-hd__view adm-hd__view--ln" href="' + esc(L.url(PAGES[n.id].path)) + '" target="_blank" rel="noopener">실제 화면 열기</a>' : '') + '<button type="button" class="adm-set__undo" data-act="pvReset">처음부터</button>');
 		$('.apop-ok', $dlg).focus();
 	}
@@ -466,7 +466,6 @@
 		pvBack: function (b) { pv = pv.slice(0, +b.getAttribute('data-k') + 1); drawPv(); },
 		pvReset: function () { pv = pv.slice(0, 1); drawPv(); },
 		pvSelf: function () { toast('페이지를 옮기지 않고 같은 화면에서 바뀝니다'); },
-		pvUrl: function (b) { toast('외부 주소로 이동합니다: ' + b.getAttribute('data-k')); },
 		close: close,
 		addPage: function () { dlg('메인 추가', '<label for="apName">이름 (비우면 자동)</label>' + inp('apName', '', 'maxlength="30" placeholder="예: 메인06"') + '<p class="adf-note">메인만 페이지로 추가합니다. 상품상세, 장바구니 같은 템플릿은 박스를 눌러 레이아웃을 추가하고, 특화매장은 매장 목록에서 추가하세요.</p>', '추가', 'mkPage'); },
 		mkPage: function () {
@@ -515,13 +514,8 @@
 			if (!label) { toast('문구를 입력해 주세요'); return; }
 			if (!to[0]) { toast('연결할 곳을 골라 주세요'); $('#frTo').focus(); return; }
 			if (sp && sp.value !== 'none') { var s = SP[sel][+sp.value]; o.sel = s.sel; o.spot = s.text; old = linkAt(sel, s); }
-			if (to[0] === 'url') {
-				if (!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(v)) { toast('외부 주소는 https://로 시작해야 합니다'); return; }
-				o.url = v;
-			} else {
-				o.to = to[0]; o.param = to[1] || v.slice(0, 40);
-				if (T[byId(o.to).type].param && !o.param) { toast(T[byId(o.to).type].label + '은(는) ' + T[byId(o.to).type].param + ' 값이 필요합니다'); return; }
-			}
+			o.to = to[0]; o.param = to[1] || v.slice(0, 40);
+			if (T[byId(o.to).type].param && !o.param) { toast(T[byId(o.to).type].label + '은(는) ' + T[byId(o.to).type].param + ' 값이 필요합니다'); return; }
 			mut(function () { S.free = S.free.filter(function (l) { return l !== old; }); S.free.push(o); }, false); // 배너 하나에 링크 하나
 			toast(label + (old ? ' 연결을 바꿨습니다' : ' 링크를 추가했습니다') + (!o.sel ? '' : FLOW.target(o) ? '. 저장하면 실제로 이동합니다' : '. 페이지를 만들면 이동합니다'));
 		},
