@@ -1,138 +1,138 @@
 {
-	"v": 1798080480518,
+	"v": 1798084116582,
 	"nodes": [
 		{
 			"id": "gnb",
 			"type": "gnb",
 			"name": "GNB · 공통 헤더",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 48
 		},
 		{
 			"id": "main",
 			"type": "main",
 			"name": "패션 메인",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 574
 		},
 		{
 			"id": "main2",
 			"type": "main",
 			"name": "종합몰 메인",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 713
 		},
 		{
 			"id": "m3",
 			"type": "main",
 			"name": "메인03",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 852
 		},
 		{
 			"id": "m4",
 			"type": "main",
 			"name": "메인04",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 991
 		},
 		{
 			"id": "m5",
 			"type": "main",
 			"name": "메인05",
-			"x": null,
-			"y": null
+			"x": 36,
+			"y": 1130
 		},
 		{
 			"id": "cate1",
 			"type": "cate1",
 			"name": "대카테고리",
-			"x": null,
-			"y": null
+			"x": 338,
+			"y": 40
 		},
 		{
 			"id": "cate2",
 			"type": "cate2",
 			"name": "중카테고리",
-			"x": null,
-			"y": null
+			"x": 336,
+			"y": 282
 		},
 		{
 			"id": "cate3",
 			"type": "cate3",
 			"name": "소카테고리",
-			"x": null,
-			"y": null
+			"x": 336,
+			"y": 516
 		},
 		{
 			"id": "search",
 			"type": "search",
 			"name": "검색결과",
-			"x": null,
-			"y": null
+			"x": 336,
+			"y": 706
 		},
 		{
 			"id": "store",
 			"type": "store",
 			"name": "특화매장",
-			"x": null,
-			"y": null
+			"x": 636,
+			"y": 48
 		},
 		{
 			"id": "plan",
 			"type": "plan",
 			"name": "기획전 인덱스",
-			"x": null,
-			"y": null
+			"x": 636,
+			"y": 298
 		},
 		{
 			"id": "planstore",
 			"type": "planstore",
 			"name": "기획전매장",
-			"x": null,
-			"y": null
+			"x": 636,
+			"y": 437
 		},
 		{
 			"id": "brand",
 			"type": "brand",
 			"name": "브랜드메인",
-			"x": null,
-			"y": null
+			"x": 636,
+			"y": 593
 		},
 		{
 			"id": "pdp",
 			"type": "pdp",
 			"name": "상품상세",
-			"x": null,
-			"y": null
+			"x": 936,
+			"y": 48
 		},
 		{
 			"id": "cart",
 			"type": "cart",
 			"name": "장바구니",
-			"x": null,
-			"y": null
+			"x": 1236,
+			"y": 48
 		},
 		{
 			"id": "order",
 			"type": "order",
 			"name": "주문서",
-			"x": null,
-			"y": null
+			"x": 1536,
+			"y": 48
 		},
 		{
 			"id": "mypage",
 			"type": "mypage",
 			"name": "마이페이지",
-			"x": null,
-			"y": null
+			"x": 1836,
+			"y": 48
 		},
 		{
 			"id": "login",
 			"type": "login",
 			"name": "로그인",
-			"x": null,
-			"y": null
+			"x": 1836,
+			"y": 268
 		}
 	],
 	"layouts": {
@@ -221,7 +221,7 @@
 				"login": "01"
 			},
 			"copied": "",
-			"updated": "",
+			"updated": "2026-12-24 11:58",
 			"links": {
 				"gnb.logo": "main",
 				"gnb.mhome": "main"
@@ -262,6 +262,26 @@
 			},
 			"copied": "1안 (패션몰)",
 			"updated": "",
+			"links": {
+				"gnb.logo": "main2",
+				"gnb.mhome": "main2"
+			}
+		},
+		{
+			"id": "fmy10ssn8",
+			"name": "2안",
+			"status": "draft",
+			"ratio": 0,
+			"entry": "main2",
+			"lay": {
+				"pdp": "A",
+				"cart": "02",
+				"order": "01",
+				"mypage": "01",
+				"login": "01"
+			},
+			"copied": "1안 (패션몰)",
+			"updated": "2026-12-24 12:48",
 			"links": {
 				"gnb.logo": "main2",
 				"gnb.mhome": "main2"
