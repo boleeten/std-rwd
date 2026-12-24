@@ -102,6 +102,15 @@
 .adf-lay .is-b{background:#C7E1FB}
 .adf-lay .is-full{grid-column:1/-1}
 
+/* 자유 링크 : 고른 배너의 사진, 추천 */
+.adf-spot{display:block;max-width:100%;max-height:120px;margin-top:8px;border:1px solid #DEDEE5;border-radius:8px;background:#F1F1F5}
+.adf-spot[hidden]{display:none}
+.adf-guess{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#74767C}
+.adf-guess:empty{display:none}
+.adf-guess b{font-weight:600;color:#0B57D0}
+.adf-guess .adm-chipbtn{height:auto;min-height:28px;padding:4px 12px;white-space:normal;text-align:left}
+.adf-guess [aria-pressed="true"]{border-color:#0B57D0;background:#D3E3FD;color:#001D35}
+
 /* 오른쪽 설정 */
 .adf-side{overflow-y:auto;padding:16px 16px 32px;border-left:1px solid #ECEDF2}
 .adf-side h3{font-size:16px;font-weight:600}

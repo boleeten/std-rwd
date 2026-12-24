@@ -2,7 +2,7 @@
    [신규] 관리자 > 페이지·링크 (미리보기 전용 · 실서버에 올리지 않음)
    - 목록 보기 : 페이지 목록(pv_links.js)과 버튼별 연결
    - 연결도 보기 : 페이지를 박스로, 링크를 선으로 보고 고친다. "저장"을 누르면 서버(/server/api/flow.js)가
-     common-claude/flow.json 에 저장하고, 메인과 장바구니의 로고·모바일 홈 버튼이 그 파일을 따른다 (common-claude/js/pv_flow.js)
+     common-claude/flow.json 에 저장하고, 메인과 장바구니의 로고·모바일 홈 버튼, 메인의 배너가 그 파일을 따른다 (common-claude/js/pv_flow.js)
    설계 : docs/page-link-editor.md
    ========================================================================== */
 (function () {
@@ -128,6 +128,78 @@
 		fn();
 		if (touch !== false) flow().updated = stamp();
 		render();
+	}
+
+	/* ----------------------------------------------------------------------
+	   2-1. 자유 링크 : 메인의 배너 목록, 문구에 맞는 페이지 추천
+	   ---------------------------------------------------------------------- */
+	var SP = {}; // { 메인: 배너 목록 }. 메인 박스를 처음 고를 때 그 메인의 파일을 읽는다. 못 읽으면 false
+	function picky(n) { return n.type === 'main' && built(n); } // 배너를 고를 수 있는 박스
+	function loadSpots(n) {
+		if (!picky(n) || n.id in SP) return;
+		SP[n.id] = null;
+		var u = L.url(PAGES[n.id].path);
+		fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+			SP[n.id] = FLOW.spots(new DOMParser().parseFromString(t, 'text/html')).map(function (s) { return { sel: s.sel, corner: s.corner, text: s.text, img: s.img && new URL(s.img, u).href }; });
+		}).catch(function () { SP[n.id] = false; }).then(function () { if (sel === n.id) drawSide(); });
+	}
+	function linkAt(id, s) { // 이 배너에 이미 건 자유 링크
+		return S.free.filter(function (l) { return l.sel && l.from === id && FLOW.spotOf(SP[id], l) === s; })[0];
+	}
+	function toName(l) { return l.url || (byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊긴 링크'); }
+	function freeState(l) { // 자유 링크 한 줄 아래에 보일 상태
+		if (!l.sel) return '기록만 (화면의 배너를 고르지 않음)';
+		if (SP[l.from] && !FLOW.spotOf(SP[l.from], l)) return '화면에서 이 배너를 찾지 못했습니다. 삭제하고 다시 골라 주세요';
+		return FLOW.target(l) ? '누르면 이동' : l.url || byId(l.to) ? '페이지를 만들면 이동' : '';
+	}
+	function spotField(n) { // 누르는 곳 : 코너별 배너 목록
+		if (!picky(n)) return '';
+		var l = SP[n.id];
+		if (!l) return '<p class="adf-note">' + (l === false ? '배너 목록을 읽지 못했습니다. 새로고침해 주세요.' : '배너 목록을 읽는 중입니다.') + '</p>';
+		var h = '', corner = '', no = 0;
+		l.forEach(function (s, i) {
+			var mod = s.sel.split(' > ')[0], has = linkAt(n.id, s);
+			if (mod !== corner) { h += (corner ? '</optgroup>' : '') + '<optgroup label="' + esc(s.corner) + '">'; corner = mod; no = 0; }
+			h += opt(i, ++no + '. ' + s.text + (has ? ' → ' + toName(has) : ''));
+		});
+		return '<label for="frSpot">누르는 곳</label><select class="apop-sel" id="frSpot">' + opt('', '배너나 버튼을 골라 주세요') + h + '</optgroup>' + opt('none', '목록에 없음 (기록만 남기기)') + '</select><img class="adf-spot" id="frImg" alt="고른 배너의 사진" hidden>';
+	}
+	/* 추천 : 문구에 페이지 이름이나 아래 비슷한 말이 들어 있으면 점수를 준다 */
+	var SAME = {
+		cart: '장바구니', order: '주문서 결제', login: '로그인', search: '검색', brand: '브랜드', signup: '회원가입 신규회원 가입 첫구매', withdraw: '회원탈퇴 탈퇴', cs: '고객센터 공지사항 자주묻는질문 FAQ',
+		plan: '기획전 프로모션 특가 할인 시즌오프 OFF 모음', planstore: '기획전', mypage: '마이페이지',
+		best: '베스트 인기 랭킹', 'new': '신상품 신상 NEW',
+		myorder: '주문조회 배송조회 주문내역 배송', mypay: '추가결제', myproof: '증빙서류 영수증 세금계산서', mycoupon: '쿠폰', mypoint: '포인트', mydcpoint: '할인포인트', mydeposit: '예치금', mylike: '좋아요 찜 위시리스트',
+		myrestock: '재입고', myreview: '후기 리뷰', myqna: '상품문의 Q&A', myinquiry: '1:1문의', myevent: '이벤트 당첨', myinfo: '회원정보 비밀번호'
+	};
+	function flat(s) { return String(s || '').toLowerCase().replace(/[\s·/,.!?'"\[\]()_-]/g, ''); }
+	function goals() { // 추천할 수 있는 곳 { to: 연결할 곳의 값, v: 값, name, key: 비슷한 말을 찾을 이름 }
+		var out = [], g = window.pvGnb && window.pvGnb.get();
+		S.nodes.forEach(function (n) {
+			if (/^(gnb|cate\d)$/.test(n.type)) return;
+			if (n.type === 'store') S.stores.forEach(function (s) { out.push({ to: 'store|' + s.name, name: '특화매장 · ' + s.name, word: s.name, key: s.id }); });
+			else if (!T[n.type].param) out.push({ to: n.id + '|', name: n.name, word: n.name, key: n.id });
+		});
+		Object.keys(PAGES).forEach(function (k) { if (PAGES[k].sub) out.push({ to: 'mypage|' + PAGES[k].name, name: '마이페이지 · ' + PAGES[k].name, word: PAGES[k].name, key: k }); });
+		function cate(m, d, up) { out.push({ to: 'cate' + d + '|', v: m.name, name: ['대', '중', '소'][d - 1] + '카테고리 · ' + up + m.name, word: m.name }); (m.sub || m.items || []).forEach(function (x) { cate(x, d + 1, up + m.name + ' › '); }); }
+		if (g) g.cate.forEach(function (m) { cate(m, 1, ''); });
+		return out;
+	}
+	function guess(text) { // 점수가 높은 순서로 4개
+		var t = flat(text);
+		if (t.length < 2) return [];
+		return goals().map(function (o, i) {
+			var w = flat(o.word), p = 0;
+			if (w && t === w) p = 100;
+			else if (w.length > 1 && t.indexOf(w) > -1) p = 20 + w.length;
+			else if (w.indexOf(t) > -1) p = 15 + t.length;
+			(SAME[o.key] || '').split(' ').forEach(function (s) { s = flat(s); if (s && t.indexOf(s) > -1) p = Math.max(p, 10 + s.length); else if (s.indexOf(t) > -1) p = Math.max(p, 8 + t.length); });
+			return { o: o, p: p, i: i };
+		}).filter(function (x) { return x.p; }).sort(function (a, b) { return b.p - a.p || a.i - b.i; }).slice(0, 4).map(function (x) { return x.o; });
+	}
+	function drawGuess() {
+		var t = val('frLabel'), l = guess(t);
+		$('#frGuess').innerHTML = l.length ? '<b>추천</b>' + l.map(function (o) { return chip(o.name, 'useGuess', 'data-to="' + esc(o.to) + '" data-v="' + esc(o.v || '') + '"'); }).join('') : flat(t).length > 1 ? '비슷한 페이지가 없습니다. 아래에서 골라 주세요.' : '';
 	}
 
 	/* ----------------------------------------------------------------------
@@ -314,14 +386,14 @@
 				(s.base ? '' : '<label for="slug-' + s.id + '">링크값 수정</label>' + inp('slug-' + s.id, s.slug, 'data-slug="' + s.id + '" maxlength="40"')) + '</div>';
 		}).join('') + '<h4>테마 매장 추가</h4><label for="newStore">매장 이름</label>' + inp('newStore', '', 'maxlength="20" placeholder="예: 홈리빙"') + '<label for="newSlug">링크값 (비우면 매장 ID로 자동)</label>' + inp('newSlug', '', 'maxlength="40" placeholder="예: home-living"') + '<div class="adf-row adf-row--top">' + chip('매장 만들기', 'addStore') + '</div><p class="adf-note">매장 ID와 링크값이 바로 생기고 비공개로 시작합니다. 링크값은 영문 소문자, 숫자, -만 쓸 수 있습니다.</p>';
 		var fl = S.free.filter(function (l) { return l.from === n.id; });
-		h += '<h4>자유 링크 (배너·텍스트·버튼)</h4>' + (fl.map(function (l) { return '<div class="adf-line"><span>' + esc(l.label) + '<small>' + esc(l.url || (byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊긴 링크')) + '</small></span>' + chip('삭제', 'delFree', 'data-k="' + l.id + '"', true) + '</div>'; }).join('') || '<p class="adf-note">없음. 추가하면 모든 플로우에 똑같이 쓰입니다.</p>') +
-			'<label for="frLabel">위치 · 문구</label>' + inp('frLabel', '', 'maxlength="40" placeholder="예: 배너 · 봄 신상"') +
-			'<label for="frTo">연결할 곳</label><select class="apop-sel" id="frTo">' + opt('url|', '외부 주소') + S.nodes.map(function (m) {
+		h += '<h4>자유 링크 (배너·텍스트·버튼)</h4>' + (fl.map(function (l) { return '<div class="adf-line"><span>' + esc(l.label) + '<small>→ ' + esc(toName(l)) + '</small><small>' + esc(freeState(l)) + '</small></span>' + chip('삭제', 'delFree', 'data-k="' + l.id + '"', true) + '</div>'; }).join('') || '<p class="adf-note">없음. 추가하면 모든 플로우에 똑같이 쓰입니다.</p>') +
+			spotField(n) + '<label for="frLabel">문구</label>' + inp('frLabel', '', 'maxlength="40" placeholder="예: 봄 신상 쿠폰"') + '<div class="adf-guess" id="frGuess" aria-live="polite"></div>' +
+			'<label for="frTo">연결할 곳</label><select class="apop-sel" id="frTo">' + opt('', '페이지를 골라 주세요') + opt('url|', '외부 주소') + S.nodes.map(function (m) {
 				if (m.type === 'gnb') return '';
 				if (m.type === 'store') return S.stores.map(function (s) { return opt('store|' + s.name, '특화매장 · ' + s.name + (s.pub ? '' : ' (비공개)')); }).join('');
 				return opt(m.id + '|', (T[m.type].no ? '템플릿' + T[m.type].no : m.type === 'main' ? '메인' : '단일 페이지') + ' · ' + m.name) +
 					(m.type === 'mypage' ? MY.map(function (p) { return opt('mypage|' + p.name, '마이페이지 · ' + p.name); }).join('') : '');
-			}).join('') + '</select><label for="frVal">값 (주소, 기획전 번호 등)</label>' + inp('frVal', '', 'maxlength="300" placeholder="예: https://… 또는 기획전 2501"') + '<div class="adf-row adf-row--top">' + chip('자유 링크 추가', 'addFree') + '</div>';
+			}).join('') + '</select><label for="frVal">값 (주소, 기획전 번호 등)</label>' + inp('frVal', '', 'maxlength="300" placeholder="예: https://… 또는 기획전 2501"') + '<div class="adf-row adf-row--top">' + chip('자유 링크 추가', 'addFree') + '</div>' + (picky(n) ? '' : '<p class="adf-note">이 박스는 화면의 버튼을 고를 수 없어 연결도에 기록만 됩니다. 만든 메인에서는 배너를 골라 실제로 이동하게 할 수 있습니다.</p>');
 		if (own(n)) h += '<h4>페이지 관리</h4>' + chip('이 페이지 삭제', 'delPage', '', true);
 		return h;
 	}
@@ -330,6 +402,7 @@
 		$side.innerHTML = sel === '#issues' ? sideIssues(f) : n ? sideNode(n, f) : sideFlow(f);
 		$side.scrollTop = drawSide.key === key ? top : 0;
 		drawSide.key = key;
+		if (n) loadSpots(n);
 	}
 	function render() {
 		if (!S) return;
@@ -436,8 +509,12 @@
 		delStore: function (b) { mut(function () { S.stores = S.stores.filter(function (x) { return x.id !== b.getAttribute('data-k'); }); }, false); toast('매장을 삭제했습니다. 실행 취소로 되살릴 수 있습니다'); },
 		copyUrl: function (b) { var u = b.getAttribute('data-k'); navigator.clipboard.writeText(u).then(function () { toast(u + ' 복사했습니다'); }, function () { toast('복사하지 못했습니다: ' + u); }); },
 		addFree: function () {
-			var label = val('frLabel'), to = $('#frTo').value.split('|'), v = val('frVal'), o = { id: newId('l'), from: sel, label: label };
-			if (!label) { toast('위치와 문구를 입력해 주세요'); return; }
+			var label = val('frLabel'), to = $('#frTo').value.split('|'), v = val('frVal'), o = { id: newId('l'), from: sel, label: label }, sp = $('#frSpot'), old = null;
+			if (sp && !sp.value) { toast('누르는 곳을 골라 주세요'); sp.focus(); return; }
+			if (picky(byId(sel)) && !sp) { toast('배너 목록을 읽은 뒤에 추가해 주세요'); return; }
+			if (!label) { toast('문구를 입력해 주세요'); return; }
+			if (!to[0]) { toast('연결할 곳을 골라 주세요'); $('#frTo').focus(); return; }
+			if (sp && sp.value !== 'none') { var s = SP[sel][+sp.value]; o.sel = s.sel; o.spot = s.text; old = linkAt(sel, s); }
 			if (to[0] === 'url') {
 				if (!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(v)) { toast('외부 주소는 https://로 시작해야 합니다'); return; }
 				o.url = v;
@@ -445,7 +522,8 @@
 				o.to = to[0]; o.param = to[1] || v.slice(0, 40);
 				if (T[byId(o.to).type].param && !o.param) { toast(T[byId(o.to).type].label + '은(는) ' + T[byId(o.to).type].param + ' 값이 필요합니다'); return; }
 			}
-			mut(function () { S.free.push(o); }, false);
+			mut(function () { S.free = S.free.filter(function (l) { return l !== old; }); S.free.push(o); }, false); // 배너 하나에 링크 하나
+			toast(label + (old ? ' 연결을 바꿨습니다' : ' 링크를 추가했습니다') + (!o.sel ? '' : FLOW.target(o) ? '. 저장하면 실제로 이동합니다' : '. 페이지를 만들면 이동합니다'));
 		},
 		delFree: function (b) { mut(function () { S.free = S.free.filter(function (l) { return l.id !== b.getAttribute('data-k'); }); }, false); },
 		mySub: function (b) { // 묶음을 접고 펼친 만큼 아래 박스도 함께 올리고 내린다. 고친 것으로 치지 않는다
@@ -458,6 +536,7 @@
 			render();
 			$('[data-k="' + g + '"]', $nodes).focus();
 		},
+		useGuess: function (b) { $('#frTo').value = b.getAttribute('data-to'); $('#frVal').value = b.getAttribute('data-v'); $$('.adm-chipbtn', $('#frGuess')).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); },
 		undo: function () { if (undo.length) { S = JSON.parse(undo.pop()); render(); } },
 		zin: function () { zoomTo(zoom + 0.1); },
 		zout: function () { zoomTo(zoom - 0.1); },
@@ -482,7 +561,15 @@
 	$dlg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.isComposing) { e.preventDefault(); $('.apop-ok', $dlg).click(); } });
 	$('#flowSel').addEventListener('change', function () { cur = this.value; render(); });
 
+	$side.addEventListener('input', function (e) { if (e.target.id === 'frLabel') drawGuess(); });
 	$side.addEventListener('change', function (e) {
+		if (e.target.id === 'frSpot') { // 고른 배너의 글자를 문구에 넣고 추천을 보여 준다
+			var sp = e.target.value === '' || e.target.value === 'none' ? null : SP[sel][+e.target.value], img = $('#frImg');
+			img.hidden = !sp || !sp.img; if (sp && sp.img) img.src = sp.img;
+			$('#frLabel').value = sp ? sp.text.slice(0, 40).trim() : '';
+			drawGuess();
+			return;
+		}
 		var t = e.target, f = flow(), v = t.value.replace(/\s+/g, ' ').trim(), slot = t.getAttribute('data-slot'), slug = t.getAttribute('data-slug');
 		if (slot) mut(function () { if (v) f.links[slot] = v; else delete f.links[slot]; });
 		else if (slug) {
