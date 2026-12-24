@@ -1,5 +1,5 @@
 {
-	"v": 1798084125614,
+	"v": 1798084300433,
 	"nodes": [
 		{
 			"id": "gnb",
@@ -47,8 +47,8 @@
 			"id": "cate1",
 			"type": "cate1",
 			"name": "대카테고리",
-			"x": 338,
-			"y": 40
+			"x": 336,
+			"y": 48
 		},
 		{
 			"id": "cate2",
@@ -221,7 +221,7 @@
 				"login": "01"
 			},
 			"copied": "",
-			"updated": "2026-12-24 11:58",
+			"updated": "",
 			"links": {
 				"gnb.logo": "main",
 				"gnb.mhome": "main"
@@ -262,26 +262,6 @@
 			},
 			"copied": "1안 (패션몰)",
 			"updated": "",
-			"links": {
-				"gnb.logo": "main2",
-				"gnb.mhome": "main2"
-			}
-		},
-		{
-			"id": "fmy10ssn8",
-			"name": "2안",
-			"status": "draft",
-			"ratio": 0,
-			"entry": "main2",
-			"lay": {
-				"pdp": "A",
-				"cart": "02",
-				"order": "02",
-				"mypage": "01",
-				"login": "01"
-			},
-			"copied": "1안 (패션몰)",
-			"updated": "2026-12-24 12:48",
 			"links": {
 				"gnb.logo": "main2",
 				"gnb.mhome": "main2"
