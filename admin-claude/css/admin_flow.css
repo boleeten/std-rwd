@@ -1,0 +1,138 @@
+@charset "UTF-8";
+/* ==========================================================================
+   [신규] 관리자 > 페이지·링크 > 연결도 보기 (미리보기 전용 · 실서버에 올리지 않음)
+   구조와 기능은 시안 「페이지 연결 설정」, 색과 버튼은 관리자 화면(admin.css)에 맞췄다
+   ========================================================================== */
+/* 탭 : 목록 보기 / 연결도 보기 */
+.adf-tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid #ECEDF2}
+.adf-tabs button{position:relative;height:40px;padding:0 14px;color:#54565B}
+.adf-tabs button:hover{color:#181A1D}
+.adf-tabs [aria-selected="true"]{font-weight:600;color:#0B57D0}
+.adf-tabs [aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:#0B57D0}
+
+/* 연결도 : 판을 꽉 채우고 안에서만 스크롤한다 */
+.adm-view.is-map{display:flex;flex-direction:column;height:100%;min-height:480px;padding-bottom:0}
+.adf{flex:1;min-height:0;display:flex;flex-direction:column}
+.adf-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 20px;border-bottom:1px solid #ECEDF2}
+.adf-bar .apop-sel{width:210px;height:32px;font-weight:600}
+.adf-bar .adm-chipbtn{height:32px;border-radius:16px}
+.adf .adm-chipbtn:disabled{background:none;border-color:#ECEDF2;color:#B1B3B8}
+.adf-bar__line{width:1px;height:20px;background:#DEDEE5}
+.adf-bar__zoom{display:flex;align-items:center;gap:4px;margin-left:auto}
+.adf-bar__zoom output{width:44px;font-size:12px;text-align:center;color:#54565B}
+.adf-pill{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 8px;border-radius:11px;background:#F1F1F5;font-size:12px;font-weight:600;color:#54565B;white-space:nowrap}
+.adf-pill.is-live{background:#E3F6EC;color:#127A4A}
+.adf-cnt{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#127A4A;color:#fff;font-size:11px;line-height:18px}
+.adf-cnt.is-err{background:#ED1C24}
+.adf-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.adf-save{flex:none;padding:12px 20px;border-top:1px solid #ECEDF2}
+
+/* 그림판 */
+.adf-cv{position:relative;overflow:auto;background:#fff;cursor:grab}
+.adf-cv.is-pan{cursor:grabbing}
+.adf-size{position:relative}
+.adf-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.adf-lane{position:absolute;top:0;width:290px;border-radius:0 0 12px 12px;background:#F6F8FC}
+.adf-lane b{position:absolute;left:16px;top:14px;font-size:13px;font-weight:600;color:#74767C}
+.adf-edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.adf-edges path{fill:none}
+.adf-e{stroke:#A9ADB8;stroke-width:2}
+.adf-e.is-pick{stroke:#0B57D0;stroke-width:2.5}
+.adf-e.is-free{stroke:#0B57D0;stroke-dasharray:6 5}
+.adf-e.is-dim{opacity:.2}
+.adf-hit{stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}
+.adf-tmp{stroke:#0B57D0;stroke-width:2.5;stroke-dasharray:4 4}
+
+/* 박스 : 템플릿은 뒤에 한 장 겹친 모양, 만들기 전은 점선, 안 쓰는 페이지는 흐리게 */
+.adf-node{position:absolute;width:240px;border:1.5px solid #DEDEE5;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(24,26,29,.06);cursor:grab;touch-action:none;user-select:none}
+.adf-node.is-tpl{box-shadow:5px 5px 0 -1.5px #fff,5px 5px 0 0 #DEDEE5}
+.adf-node.is-todo{border-style:dashed;border-color:#CDD0D3}
+.adf-node.is-dim{opacity:.45}
+.adf-node.is-err{border-color:#ED1C24}
+.adf-node.is-sel{border-color:#0B57D0;box-shadow:0 0 0 3px #D3E3FD}
+.adf-world.is-linking .adf-node{opacity:.25}
+.adf-world.is-linking .adf-node.is-ok{opacity:1;border:1.5px dashed #0B57D0}
+.adf-world.is-linking .adf-node.is-hover{border-style:solid;box-shadow:0 0 0 4px #D3E3FD}
+.adf-node__hd{position:relative;padding:9px 12px 8px;border-bottom:1px solid #ECEDF2}
+.adf-node__tag,.adf-node__val{display:block;font-size:12px;color:#74767C}
+.adf-node__val{color:#0B57D0}
+.adf-node__name{display:block;font-size:15px;font-weight:600;line-height:20px;text-align:left}
+.adf-node__start{position:absolute;right:10px;top:9px;padding:0 6px;border-radius:4px;background:#0B57D0;color:#fff;font-size:11px;font-weight:600;line-height:18px}
+.adf-in{position:absolute;left:-8px;top:18px;width:12px;height:12px;border:2px solid #A9ADB8;border-radius:50%;background:#fff}
+.adf-slots{padding:4px 0}
+.adf-slots li{position:relative;padding:5px 22px 5px 12px;font-size:13px;line-height:17px}
+.adf-slots span{display:block;font-weight:600}
+.adf-slots em{font-size:12px;color:#74767C}
+.adf-slots .is-pick em{color:#0B57D0}
+.adf-slots .is-miss em{font-weight:600;color:#ED1C24}
+.adf-slots--free{border-top:1px dashed #DEDEE5;color:#54565B}
+.adf-slots--free li{font-size:12px}
+.adf-slots--free .is-broken{color:#ED1C24}
+.adf-port{position:absolute;right:-8px;top:50%;width:14px;height:14px;margin-top:-7px;border:2px solid #A9ADB8;border-radius:50%;background:#fff;cursor:not-allowed}
+.adf-port::before{content:"";position:absolute;inset:-8px}
+.is-pick .adf-port{border-color:#0B57D0;background:#0B57D0;cursor:crosshair}
+.is-miss .adf-port{border-color:#ED1C24;background:#ED1C24;cursor:crosshair}
+.adf-slots--free .adf-port{border-color:#0B57D0;border-style:dashed;cursor:pointer}
+.adf-lock{display:inline-block;width:10px;height:10px;margin-right:3px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.2}
+.adf-tags{display:flex;flex-wrap:wrap;gap:4px;padding:4px 12px 10px}
+.adf-tags span{padding:1px 6px;border:1px solid #DEDEE5;border-radius:4px;font-size:12px;color:#54565B}
+.adf-tags .is-self{border-color:#F1F1F5;background:#F1F1F5}
+.adf-tags .is-on{border-color:#37393C;background:#37393C;color:#fff}
+.adf-tags .is-priv{border-style:dashed;color:#74767C}
+.adf-mini{padding:8px 12px 4px;border-top:1px solid #ECEDF2;font-size:12px;color:#74767C}
+/* 상품상세 레이아웃 A / B 축소 그림 (블록 색은 시안) */
+.adf-lay{display:grid;grid-template-columns:1.4fr 1fr;gap:3px;margin-top:4px;font-size:10px;line-height:12px;color:#37393C}
+.adf-lay div{display:grid;gap:3px;align-content:start}
+.adf-lay i{display:block;padding:3px 4px;border-radius:3px;background:#F1F1F5;font-style:normal}
+.adf-lay .is-g{background:#F3C6F5}
+.adf-lay .is-y{background:#FBEEB0}
+.adf-lay .is-c{background:#C9EFC6}
+.adf-lay .is-p{background:#F7C0C0}
+.adf-lay .is-b{background:#C7E1FB}
+.adf-lay .is-full{grid-column:1/-1}
+
+/* 오른쪽 설정 */
+.adf-side{overflow-y:auto;padding:16px 16px 32px;border-left:1px solid #ECEDF2}
+.adf-side h3{font-size:16px;font-weight:600}
+.adf-side h4{margin:24px 0 8px;font-size:13px;font-weight:600;color:#74767C}
+.adf-side label,.adf-dlg label{display:block;margin:12px 0 4px;font-size:13px;font-weight:600}
+.adf-side .apop-sel,.adf-dlg .apop-sel{width:100%}
+.adf-note{margin-top:6px;font-size:12px;line-height:17px;color:#74767C}
+.adf-row{display:flex;align-items:center;gap:6px}
+.adf-row > :first-child{flex:1;min-width:0}
+.adf-row--top{margin-top:8px}
+.adf-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ECEDF2;font-size:13px;overflow-wrap:anywhere}
+.adf-line > :first-child{min-width:0}
+.adf-line small{display:block;font-size:12px;color:#74767C}
+.adf-line b{flex:none;font-weight:600;color:#0B57D0}
+.adf-card{margin-bottom:8px;padding:10px 12px;border:1px solid #DEDEE5;border-radius:8px;font-size:13px}
+.adf-card.is-miss{border-color:#ED1C24}
+.adf-card p{font-size:12px;color:#74767C}
+.adf-card .apop-sel{height:36px;margin-top:6px}
+.adf-card__fix{margin-top:4px;color:#54565B}
+.adf-card code{padding:1px 5px;border-radius:4px;background:#F1F1F5;font:inherit;overflow-wrap:anywhere}
+.adf-seg{display:flex;border:1px solid #CDD0D3;border-radius:18px;overflow:hidden}
+.adf-seg button{flex:1;height:32px;font-size:13px;color:#54565B}
+.adf-seg button + button{border-left:1px solid #CDD0D3}
+.adf-seg [aria-pressed="true"]{background:#D3E3FD;color:#001D35;font-weight:600}
+.adf-seg button:focus-visible{outline-offset:-2px}
+.adf-iss{display:block;width:100%;margin-bottom:6px;padding:10px 12px;border:1px solid #DEDEE5;border-radius:8px;font-size:13px;text-align:left}
+.adf-iss:hover{background:#F2F6FC}
+.adf-iss.is-err{border-color:#ED1C24}
+.adf-iss small{display:block;margin-top:2px;font-size:12px;color:#74767C}
+.adf .is-del:not(:disabled),.adf-dlg .is-del{color:#ED1C24}
+.adf-empty{padding:80px 20px;text-align:center;color:#74767C}
+
+/* 창 (새 플로우, 페이지 추가, 삭제, 미리보기) : 틀은 .apop */
+.adf-dlg .apop-body{padding:12px 20px 20px}
+.adf-dlg .apop-ft{gap:8px}
+.adf-pv__path{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:10px;font-size:12px;color:#74767C}
+.adf-pv__path button{padding:3px 8px;border-radius:4px;background:#F1F1F5}
+.adf-pv__gnb,.adf-pv__acts{display:flex;flex-wrap:wrap;gap:6px}
+.adf-pv__gnb{padding:10px;border-radius:8px;background:#F6F8FC}
+.adf-pv__page{margin-top:10px;padding:14px;border:1.5px solid #0B57D0;border-radius:10px}
+.adf-pv__page h4{font-size:18px;font-weight:600}
+.adf-pv__page > small{font-size:12px;color:#74767C}
+.adf-pv__val{font-size:13px;color:#0B57D0}
+.adf-pv__acts{margin-top:12px}
+.adf-pv__acts .adm-chipbtn,.adf-pv__gnb .adm-chipbtn{height:auto;min-height:28px;padding:4px 12px;white-space:normal}

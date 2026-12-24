@@ -1,6 +1,6 @@
 /* ==========================================================================
    [신규] 관리자 UI 데모 (미리보기 전용 · 실서버에 올리지 않음)
-   - 저장되는 것은 GNB 메뉴 관리와 사이트 설정뿐이다. 나머지는 이 화면에서만 보이고 새로고침하면 처음으로 돌아간다.
+   - 저장되는 것은 GNB 메뉴 관리, 사이트 설정, 페이지·링크(admin_flow.js)뿐이다. 나머지는 이 화면에서만 보이고 새로고침하면 처음으로 돌아간다.
    - 데이터는 아래 견본(DATA)이다. 실제로는 data/main.json 등에서 읽는다 (admin-plan.md 3장).
    ========================================================================== */
 (function () {
@@ -822,19 +822,8 @@
 		draw();
 	})();
 
-	/* ----------------------------------------------------------------------
-	   4. 페이지·링크 (임시) : pv_links.js 내용 그대로
-	   ---------------------------------------------------------------------- */
-	(function () {
-		var L = window.pvLinks || { pages: {}, links: [], saved: [] };
-		$('#pageList').innerHTML = Object.keys(L.pages).map(function (k) {
-			var p = L.pages[k];
-			return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + (p.group ? '<span class="adm-lab">' + esc(p.group) + '</span>' : '') + '</td><td class="num">' + (p.path ? esc(p.path) : '-') + '</td><td class="adm-list__date">' + (p.path ? '만듦' : '만들기 전') + '</td></tr>';
-		}).join('');
-		var rows = (L.cate || []).map(function (k, i) { return ['상단 메뉴의 ' + ['대', '중', '소'][i] + '카테고리 (자동)', pageName(k)]; }).concat((L.links || []).map(function (l) { return [l.where || l.sel, pageName(l.page) || l.url || '-']; }))
-			.concat((L.saved || []).map(function (l) { return [(l.where || l.sel) + ' (AI 수정 도구로 저장)', pageName(l.page) || l.url || '-']; }));
-		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="is-right">' + esc(r[1]) + '</td></tr>'; }).join('');
-	})();
+	/* 4. 페이지·링크 : js/admin_flow.js */
+	window.admToast = toast;
 
 	/* 되돌리기 : 데모 */
 	document.addEventListener('click', function (e) {

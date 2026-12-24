@@ -29,6 +29,12 @@
 		cate1:  { name: '대카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' }, // 카테고리 페이지는 단계마다 하나 (docs/page-link-editor.md 의 템플릿 01~03)
 		cate2:  { name: '중카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' },
 		cate3:  { name: '소카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' },
+		search: { name: '검색결과', group: '전시', tag: 'rwd', path: '', desc: '' }, // 여기부터 brand, pdp 까지도 연결도(docs/page-link-editor.md)의 템플릿
+		store:  { name: '특화매장', group: '전시', tag: 'rwd', path: '', desc: '' },
+		plan:   { name: '기획전 인덱스', group: '전시', tag: 'rwd', path: '', desc: '' },
+		planstore: { name: '기획전매장', group: '전시', tag: 'rwd', path: '', desc: '' },
+		brand:  { name: '브랜드메인', group: '전시', tag: 'rwd', path: '', desc: '' },
+		pdp:    { name: '상품상세', group: '전시', tag: 'rwd', path: '', desc: '' },
 		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
@@ -42,11 +48,12 @@
 	        위 cate1~3 의 path 를 채우면 카테고리 전체가 한 번에 연결된다 */
 	var CATE = ['cate1', 'cate2', 'cate3'];
 
-	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
+	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지
+	      slot 이 있는 줄은 관리자 > 페이지·링크 > 연결도 보기에서 고른 메인이 먼저다 (pv_flow.js). page 는 그 파일을 못 읽었을 때의 기본값 */
 	var LINKS = [
-		{ where: '종합몰 메인의 로고 (아래 줄보다 먼저)', sel: '.tp-mall .logo a, .tp-mall .mo-head__logo a', page: 'main2' },
-		{ where: '로고 (PC, 모바일)',           sel: '.head-wrap .logo a, .mo-head__logo a', page: 'main' },
-		{ where: '모바일 홈 버튼',               sel: '.mo-head__home',                       page: 'main' },
+		{ where: '종합몰 메인의 로고 (아래 줄보다 먼저)', sel: '.tp-mall .logo a, .tp-mall .mo-head__logo a', page: 'main2', slot: 'gnb.logo' },
+		{ where: '로고 (PC, 모바일)',           sel: '.head-wrap .logo a, .mo-head__logo a', page: 'main', slot: 'gnb.logo' },
+		{ where: '모바일 홈 버튼',               sel: '.mo-head__home',                       page: 'main', slot: 'gnb.mhome' },
 		{ where: '헤더 장바구니 아이콘',         sel: '.head-util .cart a, .mo-head__util .cart a', page: 'cart' },
 		{ where: '헤더 로그인 아이콘',           sel: '.head-util a:has(img[src*="ico-login"])',   page: 'login' },
 		{ where: '헤더 마이페이지 아이콘',       sel: '.head-util a:has(img[src*="ico-mypage"])',  page: 'mypage' }
@@ -84,7 +91,8 @@
 		});
 	}
 	LINKS.forEach(function (l) { link(l, false); });
-	SAVED_LINKS.forEach(function (l) { if ((l.at || 'main') === HERE) link(l, true); });
+	function applySaved() { SAVED_LINKS.forEach(function (l) { if ((l.at || 'main') === HERE) link(l, true); }); }
+	applySaved();
 
 	/* 모바일 '이전 페이지' 버튼 : 브라우저 뒤로 가기 */
 	[].forEach.call(document.querySelectorAll('.mo-head__back'), function (a) {
@@ -93,5 +101,5 @@
 		});
 	});
 
-	window.pvLinks = { here: HERE, repo: REPO, groups: GROUPS, pages: PAGES, cate: CATE, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
+	window.pvLinks = { here: HERE, repo: REPO, groups: GROUPS, pages: PAGES, cate: CATE, links: LINKS, saved: SAVED_LINKS, applySaved: applySaved, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
 })();

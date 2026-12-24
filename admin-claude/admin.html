@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <!-- [신규] 관리자 UI 데모 전용. 저장 기능 없음, 실서버에 올리지 않는다 -->
 <link rel="stylesheet" href="css/admin.css?v=20261223p">
+<link rel="stylesheet" href="css/admin_flow.css?v=20261224a" type="text/css">
 </head>
 <body>
 <!-- 아이콘 (관리자 틀 전용, 직접 그림) -->
@@ -39,7 +40,7 @@
 			<button type="button" class="adm-icbtn" id="admSearchDel" aria-label="검색어 지우기" hidden><svg class="adm-ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
 		</div>
 		<div class="adm-hd__util">
-			<span class="adm-hd__badge">UI 데모 · GNB 메뉴와 사이트 설정만 저장</span>
+			<span class="adm-hd__badge">UI 데모 · GNB 메뉴, 사이트 설정, 페이지 연결만 저장</span>
 			<a class="adm-hd__view" href="../main-claude/main_rwd.html" target="_blank" rel="noopener">메인 화면 보기</a>
 			<a class="adm-hd__view adm-hd__view--ln" href="../index.html">목록보기</a>
 		</div>
@@ -142,20 +143,70 @@
 			</form>
 		</section>
 
-		<!-- 페이지·링크 (임시 화면) -->
+		<!-- 페이지·링크 : 목록 보기 / 연결도 보기 (js/admin_flow.js) -->
 		<section class="adm-view" data-view="links" hidden>
 			<div class="adm-view__hd">
 				<h2>페이지·링크</h2>
-				<p>링크 목록 파일(pv_links.js)의 내용입니다. 팝업의 "링크선택"도 이 페이지 목록을 씁니다.</p>
+				<p id="linkDesc">만든 페이지와 버튼별 연결입니다. 팝업의 "링크선택"도 이 페이지 목록을 씁니다.</p>
 			</div>
-			<div class="adm-box">
-				<h3 class="adm-box__tit">페이지</h3>
-				<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col">주소</th><th scope="col">상태</th></tr></thead><tbody id="pageList"></tbody></table>
+			<div class="adf-tabs" role="tablist" aria-label="페이지·링크 보기">
+				<button type="button" role="tab" id="linkTabList" aria-controls="linkPanelList" aria-selected="true">목록 보기</button>
+				<button type="button" role="tab" id="linkTabMap" aria-controls="flowMap" aria-selected="false" tabindex="-1">연결도 보기</button>
 			</div>
-			<div class="adm-box">
-				<h3 class="adm-box__tit">버튼별 연결</h3>
-				<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">누르는 곳</th><th scope="col">가는 페이지</th></tr></thead><tbody id="linkList"></tbody></table>
+			<!-- 목록 보기 -->
+			<div id="linkPanelList" role="tabpanel" aria-labelledby="linkTabList">
+				<div class="adm-box">
+					<h3 class="adm-box__tit">페이지</h3>
+					<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">이름</th><th scope="col">묶음</th><th scope="col">주소</th><th scope="col">상태</th></tr></thead><tbody id="pageList"></tbody></table>
+				</div>
+				<div class="adm-box">
+					<h3 class="adm-box__tit">버튼별 연결</h3>
+					<table class="adm-list adm-list--plain"><thead class="ir"><tr><th scope="col">누르는 곳</th><th scope="col">가는 페이지</th></tr></thead><tbody id="linkList"></tbody></table>
+				</div>
 			</div>
+			<!-- // 목록 보기 -->
+			<!-- 연결도 보기 -->
+			<div class="adf" id="flowMap" role="tabpanel" aria-labelledby="linkTabMap" hidden>
+				<p class="adf-empty" id="flowNone">연결 정보를 불러오는 중입니다. 계속 보이면 새로고침해 주세요.</p>
+				<div class="adf" id="flowBody" hidden>
+					<div class="adf-bar">
+						<select class="apop-sel" id="flowSel" aria-label="플로우 선택"></select>
+						<span class="adf-pill" id="flowPill"></span>
+						<button type="button" class="adm-chipbtn" data-act="newFlow">+ 새 플로우</button>
+						<i class="adf-bar__line"></i>
+						<button type="button" class="adm-chipbtn" data-act="issues" id="flowChk">검증</button>
+						<button type="button" class="adm-chipbtn" data-act="preview">미리보기</button>
+						<i class="adf-bar__line"></i>
+						<button type="button" class="adm-chipbtn" data-act="addPage">+ 메인</button>
+						<button type="button" class="adm-chipbtn" data-act="undo" id="flowUndo" title="Ctrl+Z / ⌘Z">실행 취소</button>
+						<div class="adf-bar__zoom">
+							<button type="button" class="adm-chipbtn" data-act="zout" aria-label="축소">−</button>
+							<output id="flowZoom"></output>
+							<button type="button" class="adm-chipbtn" data-act="zin" aria-label="확대">+</button>
+							<button type="button" class="adm-chipbtn" data-act="fit">맞춤</button>
+							<button type="button" class="adm-chipbtn" data-act="tidy">정렬</button>
+						</div>
+					</div>
+					<div class="adf-main">
+						<div class="adf-cv" id="flowCv">
+							<div class="adf-size" id="flowSize">
+								<div class="adf-world" id="flowWorld">
+									<div id="flowLanes"></div>
+									<svg class="adf-edges" aria-hidden="true"><g id="flowEdges"></g><path class="adf-tmp" id="flowTmp" d=""/></svg>
+									<div id="flowNodes"></div>
+								</div>
+							</div>
+						</div>
+						<div class="adf-side" id="flowSide"></div>
+					</div>
+					<form class="adm-set__save adf-save" id="flowForm">
+						<p id="flowState" role="status"></p>
+						<button type="button" class="adm-set__undo" id="flowReset" data-act="reset" hidden>되돌리기</button>
+						<button type="submit" class="apop-ok" id="flowSave">저장</button>
+					</form>
+				</div>
+			</div>
+			<!-- // 연결도 보기 -->
 		</section>
 
 		<!-- 저장 기록 (임시 화면) -->
@@ -209,11 +260,25 @@
 	</div>
 </div>
 
+<!-- 연결도 보기의 창 (새 플로우, 메인 추가, 삭제, 미리보기). 내용은 admin_flow.js 가 채운다 -->
+<div class="apop adf-dlg" id="flowDlg" hidden>
+	<div class="apop-box apop-box--sm" role="dialog" aria-modal="true" aria-labelledby="flowDlgTitle">
+		<div class="apop-hd">
+			<h3 class="apop-hd__title" id="flowDlgTitle"></h3>
+			<button type="button" class="apop-close" data-act="close" aria-label="닫기"></button>
+		</div>
+		<div class="apop-body" id="flowDlgBody"></div>
+		<div class="apop-ft" id="flowDlgFt"></div>
+	</div>
+</div>
+
 <div class="adm-toast" id="admToast" role="status" aria-live="polite"></div>
 
 <script src="../common-claude/js/pv_point.js?v=20261223b"></script>
-<script src="../common-claude/js/pv_links.js?v=20261224a"></script>
+<script src="../common-claude/js/pv_links.js?v=20261224b"></script>
 <script src="../common-claude/js/pv_gnb.js?v=20261224a"></script>
-<script src="js/admin.js?v=20261224a"></script>
+<script src="../common-claude/js/pv_flow.js?v=20261224a"></script>
+<script src="js/admin.js?v=20261224b"></script>
+<script src="js/admin_flow.js?v=20261224a"></script>
 </body>
 </html>

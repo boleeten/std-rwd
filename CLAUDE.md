@@ -241,7 +241,7 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-- 메인의 Claude 수정 도구가 **저장**을 누르면 GitHub에 직접 커밋한다(패션 메인은 `main_rwd.html`, `main_rwd_new.css` / 종합몰 메인은 `main2_rwd.html`, `main2_rwd_new.css`). 관리자의 **사이트 설정 > 모두에게 적용**도 `common-claude/site.json`을, **GNB 메뉴 관리 > 저장**은 `common-claude/gnb.json`을 직접 커밋한다. 그래서 내 컴퓨터 파일이 뒤처질 수 있으니 고치기 전에 `git pull --rebase origin main`을 하고, 올릴 때도 커밋한 뒤 push 전에 한 번 더 한다.
+- 메인의 Claude 수정 도구가 **저장**을 누르면 GitHub에 직접 커밋한다(패션 메인은 `main_rwd.html`, `main_rwd_new.css` / 종합몰 메인은 `main2_rwd.html`, `main2_rwd_new.css`). 관리자의 **사이트 설정 > 모두에게 적용**도 `common-claude/site.json`을, **GNB 메뉴 관리 > 저장**은 `common-claude/gnb.json`을, **페이지·링크 > 연결도 보기 > 저장**은 `common-claude/flow.json`을 직접 커밋한다. 그래서 내 컴퓨터 파일이 뒤처질 수 있으니 고치기 전에 `git pull --rebase origin main`을 하고, 올릴 때도 커밋한 뒤 push 전에 한 번 더 한다.
 
 - 보고할 때 바뀐 파일마다 주소 두 개를 건다.
   - 화면 보기: `https://boleeten.github.io/std-rwd/{경로}` (올린 뒤 1~2분 지나야 바뀐 화면이 보인다)
