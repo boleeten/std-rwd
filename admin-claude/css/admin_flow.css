@@ -80,15 +80,17 @@
 .adf-tags .is-on{border-color:#37393C;background:#37393C;color:#fff}
 .adf-tags .is-priv{border-style:dashed;color:#74767C}
 .adf-mini{padding:8px 12px 4px;border-top:1px solid #ECEDF2;font-size:13px;color:#74767C}
-/* 마이페이지 안의 페이지 : 왼쪽 메뉴의 묶음대로. 점선은 만들기 전 */
-.adf-subs{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px 10px;border-top:1px solid #ECEDF2;font-size:13px}
-.adf-subs button{display:flex;justify-content:space-between;width:100%;font-weight:600;cursor:pointer}
-.adf-subs button span{color:#0B57D0}
-.adf-subs b{width:100%;margin-top:6px;font-weight:600;color:#74767C}
-.adf-subs > span{padding:1px 6px;border:1px solid #DEDEE5;border-radius:4px;color:#54565B}
-.adf-subs > .is-todo{border-style:dashed;border-color:#CDD0D3}
-.adf-subs--side{display:block;padding:0;border:0}
-.adf-subs--side b{display:block;margin-top:12px}
+/* 마이페이지 안의 페이지 : 왼쪽 메뉴의 묶음별로 접고 펼친다. 점선은 만들기 전 */
+.adf-subs{padding:4px 0;border-top:1px solid #ECEDF2;font-size:13px}
+.adf-subs button{display:flex;align-items:center;width:100%;height:30px;padding:0 12px;font-weight:600;text-align:left;cursor:pointer}
+.adf-subs button:hover{background:#F2F6FC}
+.adf-subs button span{margin-left:6px;font-weight:400;color:#74767C}
+.adf-subs button::after{content:"";width:6px;height:6px;margin:-3px 3px 0 auto;border:solid #54565B;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.adf-subs [aria-expanded="true"]::after{margin-top:3px;transform:rotate(225deg)}
+.adf-subs > div{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 8px}
+.adf-subs > div > span{padding:1px 6px;border:1px solid #DEDEE5;border-radius:4px;color:#54565B}
+.adf-subs > div > .is-todo{border-style:dashed;border-color:#CDD0D3}
+.adf-side__subs b{display:block;margin-top:12px;font-size:13px;font-weight:600;color:#74767C}
 /* 상품상세 레이아웃 A / B 축소 그림 (블록 색은 시안) */
 .adf-lay{display:grid;grid-template-columns:1.4fr 1fr;gap:3px;margin-top:4px;font-size:12px;line-height:15px;color:#37393C}
 .adf-lay div{display:grid;gap:3px;align-content:start}

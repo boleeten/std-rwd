@@ -60,7 +60,7 @@
 	   2. 데이터 : S 는 고치는 중인 연결, saved 는 저장된 내용(바뀐 것이 있는지 비교)
 	   ---------------------------------------------------------------------- */
 	var S = null, base = 0, saved = '', busy = false, undo = [];
-	var cur = '', sel = null, zoom = 0, H = 760, myOpen = true; // cur : 보고 있는 플로우, sel : 고른 박스('#issues' 는 검증 결과), myOpen : 마이페이지 박스의 페이지 목록을 펼쳤는지
+	var cur = '', sel = null, zoom = 0, H = 760, myOpen = {}; // cur : 보고 있는 플로우, sel : 고른 박스('#issues' 는 검증 결과), myOpen : 마이페이지 박스에서 펼친 묶음 { 묶음 이름: true }, 처음에는 모두 접힘
 	function json() { return JSON.stringify(S); }
 	function dirty() { return !!S && json() !== saved; }
 	function byId(id) { return S.nodes.filter(function (n) { return n.id === id; })[0]; }
@@ -174,7 +174,11 @@
 		}).join('') + '</ul>';
 		if (d.selfs.length || d.note) h += '<div class="adf-tags">' + d.selfs.map(function (s) { return '<span class="is-self">↻ ' + s + '</span>'; }).join('') + (d.note ? '<span class="is-self">' + d.note + '</span>' : '') + '</div>';
 		if (n.type === 'store') h += '<div class="adf-tags">' + storeTags() + '</div>';
-		if (n.type === 'mypage') h += '<div class="adf-subs"><button type="button" data-act="mySubs" aria-expanded="' + myOpen + '">페이지 ' + MY.length + '개<span>' + (myOpen ? '접기' : '펼치기') + '</span></button>' + (myOpen ? mySubs(function (p) { return '<span class="' + (p.path ? '' : 'is-todo') + '">' + esc(p.name) + '</span>'; }) : '') + '</div>';
+		if (n.type === 'mypage') h += '<div class="adf-subs">' + MY.map(function (p) { return p.sub; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).map(function (g) {
+			var l = MY.filter(function (p) { return p.sub === g; }), on = !!myOpen[g];
+			return '<button type="button" data-act="mySub" data-k="' + esc(g) + '" aria-expanded="' + on + '">' + esc(g) + '<span>' + l.length + '</span></button>' +
+				(on ? '<div>' + l.map(function (p) { return '<span class="' + (p.path ? '' : 'is-todo') + '">' + esc(p.name) + '</span>'; }).join('') + '</div>' : '');
+		}).join('') + '</div>';
 		if (d.lay) h += '<div class="adf-mini">' + esc(f.name + ' · ' + layDesc(n.type, f.lay[n.type])) + (n.type === 'pdp' ? layMini(f.lay.pdp) : '') + '</div><div class="adf-tags">' + S.layouts[n.type].map(function (k) { return '<span class="' + (k === f.lay[n.type] ? 'is-on' : '') + '">레이아웃 ' + esc(k) + '</span>'; }).join('') + '</div>';
 		if (fl.length) h += '<ul class="adf-slots adf-slots--free">' + fl.map(function (l) {
 			var t = l.url ? '외부 주소' : byId(l.to) ? byId(l.to).name + (l.param ? ' · ' + l.param : '') : '끊김';
@@ -297,7 +301,7 @@
 				(x && x.auto ? '<div class="adf-card__fix">' + LOCK + esc(byId(x.id).name) + ' · 규칙으로 고정</div>' :
 					'<select class="apop-sel" data-slot="' + n.id + '.' + s[0] + '" aria-label="' + s[1] + ' 연결">' + opt('', '연결 안 함', !x) + ofType(s[2]).map(function (m) { return opt(m.id, m.name, x && x.id === m.id); }).join('') + '</select>') + '</div>';
 		}).join('');
-		if (n.type === 'mypage') h += '<h4>마이페이지 안의 페이지 ' + MY.length + '개</h4><div class="adf-subs adf-subs--side">' + mySubs(function (p) { return '<div class="adf-line"><span>' + esc(p.name) + '</span><span class="adf-pill">' + (p.path ? '만듦' : '만들기 전') + '</span></div>'; }) + '</div>';
+		if (n.type === 'mypage') h += '<h4>마이페이지 안의 페이지 ' + MY.length + '개</h4><div class="adf-side__subs">' + mySubs(function (p) { return '<div class="adf-line"><span>' + esc(p.name) + '</span><span class="adf-pill">' + (p.path ? '만듦' : '만들기 전') + '</span></div>'; }) + '</div>';
 		if (!used && ADDED.indexOf(n.id) > -1) h += '<p class="adf-note">아직 이 페이지로 오는 버튼이 없습니다. 다른 박스의 자유 링크에서 고를 수 있습니다.</p>';
 		if (d.selfs.length) h += '<h4>페이지 안 동작 ↻</h4>' + d.selfs.map(function (s) { return '<div class="adf-line"><span>' + s + '</span><span class="adf-pill">이동 없음</span></div>'; }).join('');
 		if (d.lay) h += '<h4>' + esc(f.name) + '의 레이아웃</h4>' + seg(n.type, f) + '<p class="adf-note">' + esc(layDesc(n.type, f.lay[n.type])) + '. 버튼이 같아서 레이아웃을 바꿔도 링크는 그대로입니다.' + (n.type === 'pdp' ? ' 노랑·파랑 블록은 상세 시안 확정 후 정합니다.' : '') + '</p>' +
@@ -444,7 +448,16 @@
 			mut(function () { S.free.push(o); }, false);
 		},
 		delFree: function (b) { mut(function () { S.free = S.free.filter(function (l) { return l.id !== b.getAttribute('data-k'); }); }, false); },
-		mySubs: function () { myOpen = !myOpen; render(); $('.adf-subs button', $nodes).focus(); },
+		mySub: function (b) { // 묶음을 접고 펼친 만큼 아래 박스도 함께 올리고 내린다. 고친 것으로 치지 않는다
+			var g = b.getAttribute('data-k'), n = byId('mypage'), clean = !dirty(), h = elOf(n.id).offsetHeight, f = flow();
+			myOpen[g] = !myOpen[g];
+			elOf(n.id).outerHTML = nodeHTML(n, f, reach(f), {});
+			var d = elOf(n.id).offsetHeight - h;
+			S.nodes.forEach(function (x) { if (x !== n && Math.abs(x.x - n.x) < NW && x.y >= n.y + h) x.y = Math.max(40, x.y + d); });
+			if (clean) saved = json();
+			render();
+			$('[data-k="' + g + '"]', $nodes).focus();
+		},
 		undo: function () { if (undo.length) { S = JSON.parse(undo.pop()); render(); } },
 		zin: function () { zoomTo(zoom + 0.1); },
 		zout: function () { zoomTo(zoom - 0.1); },
