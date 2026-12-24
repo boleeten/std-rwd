@@ -495,13 +495,14 @@
 			$undo.hidden = !d; $undo.disabled = busy;
 			$('#cnt-gnb').textContent = cates.list().filter(function (n) { return n.d === 0; }).length + shops.list().length;
 		}
-		function pageOptions(sel) {
-			return '<option value="">연결 안 함</option>' + Object.keys(PAGES).map(function (k) {
+		var CATE = (window.pvLinks && window.pvLinks.cate) || []; // 단계별 자동 연결 페이지 (대·중·소)
+		function pageOptions(sel, auto) { // auto : 카테고리면 단계 이름. 고르지 않으면 단계에 맞는 페이지로 자동 연결된다
+			return '<option value="">' + (auto ? '자동 · ' + auto + ' 페이지' : '연결 안 함') + '</option>' + Object.keys(PAGES).filter(function (k) { return CATE.indexOf(k) < 0; }).map(function (k) {
 				return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(PAGES[k].name) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
 			}).join('');
 		}
-		function pageShow(m) { // 노출은 대카테고리와 쇼핑 메뉴에만 있다
-			return '<select class="apop-sel is-val" data-g="page" aria-label="이동할 페이지">' + pageOptions(m.page) + '</select>' + (m.d ? '' :
+		function pageShow(m, auto) { // 노출은 대카테고리와 쇼핑 메뉴에만 있다
+			return '<select class="apop-sel is-val" data-g="page" aria-label="이동할 페이지">' + pageOptions(m.page, auto) + '</select>' + (m.d ? '' :
 				'<label class="apop-opt__lab">노출 <span class="apop-tg"><input type="checkbox" data-g="show"' + (m.show ? ' checked' : '') + '></span></label>');
 		}
 
@@ -559,7 +560,7 @@
 					return '<li class="adm-tree__li is-d' + n.d + (n.d === 0 && !n.show ? ' is-off' : '') + '" data-i="' + i + '"><div class="adm-tree__row">' +
 						'<span class="adm-handle" aria-hidden="true" title="' + (o.max ? '끌어서 순서와 단계 바꾸기' : '끌어서 순서 바꾸기') + '"></span>' + fold +
 						'<input type="text" class="apop-inp" data-g="name" maxlength="' + (n.d ? LIMIT.name : LIMIT.menu) + '" value="' + esc(n.name) + '" placeholder="' + o.lv[n.d] + '명" aria-label="' + o.lv[n.d] + '명' + (up >= 0 ? ' (' + esc(tree[up].name) + ' 하위)' : '') + '">' +
-						'<span class="adm-tree__sp"></span>' + pageShow(n) +
+						'<span class="adm-tree__sp"></span>' + pageShow(n, o.auto && o.lv[n.d]) +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--add" data-g="kid" title="하위 카테고리 추가" aria-label="' + nm + ' 하위 카테고리 추가"' + (n.d === o.max ? ' disabled' : '') + '></button>' +
 						'<button type="button" class="adm-tree__btn adm-tree__btn--more" data-g="menu" title="더보기" aria-label="' + nm + ' 더보기" aria-expanded="false"></button>' +
 					'</div><p class="adm-tree__msg" aria-live="polite"></p></li>' + (n.d === 0 && n.open && !kids ? '<li class="adm-tree__none">하위 카테고리 없음</li>' : '');
@@ -728,7 +729,7 @@
 			}
 			return { set: function (list) { tree = list; cur = null; drawTree(); }, list: function () { return tree; }, wrong: wrong };
 		}
-		cates = boxes($('#gnbTree'), { max: 2, lv: ['대카테고리', '중카테고리', '소카테고리'], cnt: [12, 10, 30], add: '#gnbAdd', fold: '#gnbFold', none: '카테고리가 없습니다.' });
+		cates = boxes($('#gnbTree'), { max: 2, auto: true, lv: ['대카테고리', '중카테고리', '소카테고리'], cnt: [12, 10, 30], add: '#gnbAdd', fold: '#gnbFold', none: '카테고리가 없습니다.' });
 		shops = boxes($('#gnbShop'), { max: 0, lv: ['쇼핑 메뉴'], cnt: [6], add: '#gnbShopAdd', none: '쇼핑 메뉴가 없습니다.' });
 		$undo.addEventListener('click', function () { load(); toast('저장된 메뉴로 되돌렸습니다'); });
 		$('#gnbForm').addEventListener('submit', function (e) {
@@ -830,7 +831,7 @@
 			var p = L.pages[k];
 			return '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + (p.group ? '<span class="adm-lab">' + esc(p.group) + '</span>' : '') + '</td><td class="num">' + (p.path ? esc(p.path) : '-') + '</td><td class="adm-list__date">' + (p.path ? '만듦' : '만들기 전') + '</td></tr>';
 		}).join('');
-		var rows = (L.links || []).map(function (l) { return [l.where || l.sel, pageName(l.page) || l.url || '-']; })
+		var rows = (L.cate || []).map(function (k, i) { return ['상단 메뉴의 ' + ['대', '중', '소'][i] + '카테고리 (자동)', pageName(k)]; }).concat((L.links || []).map(function (l) { return [l.where || l.sel, pageName(l.page) || l.url || '-']; }))
 			.concat((L.saved || []).map(function (l) { return [(l.where || l.sel) + ' (AI 수정 도구로 저장)', pageName(l.page) || l.url || '-']; }));
 		$('#linkList').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="is-right">' + esc(r[1]) + '</td></tr>'; }).join('');
 	})();

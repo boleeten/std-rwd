@@ -7,7 +7,7 @@
    - 장바구니 : 메뉴 이름만 (레이어가 없다)
    pv_links.js 다음, 페이지 JS 보다 먼저 부른다.
    { v, cate: [{ name, page, show, sub: [{ name, page, items: [{ name, page }] }] }], shop: [{ name, page, show }] }
-   page : 이동할 페이지 (pv_links.js 의 pages 이름). 비어 있으면 이동하지 않는다
+   page : 이동할 페이지 (pv_links.js 의 pages 이름). 비어 있으면 카테고리는 단계에 맞는 페이지로 자동 연결(pv_links.js 의 CATE), 쇼핑 메뉴는 이동하지 않는다
    ========================================================================== */
 (function () {
 	var KEY = 'std-gnb', listeners = [];
@@ -30,8 +30,10 @@
 		(kids || []).forEach(function (k) { n.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
 		return n;
 	}
-	function a(name, page) {
-		var L = window.pvLinks, p = L && Object.prototype.hasOwnProperty.call(L.pages, page || '') ? L.pages[page] : null, n = el('a', '', [name]);
+	function a(name, page, d) { // d : 카테고리 단계(0 대, 1 중, 2 소). 쇼핑 메뉴는 없음
+		var L = window.pvLinks;
+		if (!page && d >= 0 && L && L.cate) page = L.cate[d];
+		var p = L && Object.prototype.hasOwnProperty.call(L.pages, page || '') ? L.pages[page] : null, n = el('a', '', [name]);
 		n.href = p && p.path ? L.url(p.path) : '#';
 		return n;
 	}
@@ -55,8 +57,8 @@
 	function bar($gnb, $shop, $mega, cate, shop) { // 상단 메뉴 한 줄
 		fill($shop, shop.map(function (m) { return li([a(m.name, m.page)]); }));
 		fill($gnb, cate.map(function (m, i) {
-			if (!$mega || !m.sub.length) return li([a(m.name, m.page)]); // 중카테고리가 없으면 레이어 없이 바로 이동
-			var id = 'hd-sub-' + (i + 1), b = el('button', 'js-sub', [m.name]), box = el('div', 'hd-sub', [el('ul', '', m.sub.map(function (s) { return li([a(s.name, s.page)]); }))]);
+			if (!$mega || !m.sub.length) return li([a(m.name, m.page, 0)]); // 중카테고리가 없으면 레이어 없이 바로 이동
+			var id = 'hd-sub-' + (i + 1), b = el('button', 'js-sub', [m.name]), box = el('div', 'hd-sub', [el('ul', '', m.sub.map(function (s) { return li([a(s.name, s.page, 1)]); }))]);
 			b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
 			box.id = id;
 			return li([b, box], 'has-sub');
@@ -67,11 +69,11 @@
 	function mega($mega, cate) {
 		// 전체 카테고리 : 왼쪽 대카테고리에 마우스를 올리면(또는 Tab 으로 옮기면) 오른쪽이 그 카테고리로 바뀐다
 		var $lst = $mega.querySelector('.hd-mega__lst'), $cols = $mega.querySelector('.hd-mega__cols');
-		var links = cate.map(function (m) { return a(m.name, m.page); });
+		var links = cate.map(function (m) { return a(m.name, m.page, 0); });
 		function pick(i) {
 			links.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
 			fill($cols, (cate[i] ? cate[i].sub : []).map(function (s) {
-				return el('div', 'hd-mega__col', [el('strong', '', [a(s.name, s.page)]), el('ul', '', s.items.map(function (t) { return li([a(t.name, t.page)]); }))]);
+				return el('div', 'hd-mega__col', [el('strong', '', [a(s.name, s.page, 1)]), el('ul', '', s.items.map(function (t) { return li([a(t.name, t.page, 2)]); }))]);
 			}));
 		}
 		links.forEach(function (n, i) { n.addEventListener('mouseenter', function () { pick(i); }); n.addEventListener('focus', function () { pick(i); }); });

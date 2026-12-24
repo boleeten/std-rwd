@@ -26,6 +26,9 @@
 		          desc: 'PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 11개, 각 코너는 다른 형태로 교체할 수 있는 구조.' },
 		main2:  { name: '종합몰 메인', group: '전시', tag: 'rwd', path: 'main-claude/main2_rwd.html',
 		          desc: '패션 메인과 다른 디자인의 메인. 같은 스타일가이드 사용. PC 1024px 이상 / 태블릿 600~1023px / 모바일 599px 이하. 코너 12개, 전체 카테고리·검색·최근 본 상품 레이어 포함.' },
+		cate1:  { name: '대카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' }, // 카테고리 페이지는 단계마다 하나 (docs/page-link-editor.md 의 템플릿 01~03)
+		cate2:  { name: '중카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' },
+		cate3:  { name: '소카테고리 페이지', group: '전시', tag: 'rwd', path: '', desc: '' },
 		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
@@ -34,6 +37,10 @@
 		admin:  { name: '관리자 (UI 데모)', group: '관리자', tag: 'pc', path: 'admin-claude/admin.html',
 		          desc: 'Gmail 컨셉의 관리자 화면. 메인 코너 목록, 등록/관리 팝업 4종(이미지, 바로가기, 상품, 기획전), GNB 메뉴(대·중·소카테고리명), 사이트 설정. GNB 메뉴와 사이트 설정은 저장하면 모든 방문자에게 보이고, 나머지는 저장 기능 없음.' }
 	};
+
+	/* 2-1. 카테고리 메뉴의 자동 연결 : 대·중·소 순서. 관리자에서 따로 고르지 않은 카테고리는 이 페이지로 간다 (pv_gnb.js, admin.js 가 쓴다).
+	        위 cate1~3 의 path 를 채우면 카테고리 전체가 한 번에 연결된다 */
+	var CATE = ['cate1', 'cate2', 'cate3'];
 
 	/* 3. 링크 목록 : 누르는 곳(CSS 선택자) → 가는 페이지 */
 	var LINKS = [
@@ -86,5 +93,5 @@
 		});
 	});
 
-	window.pvLinks = { here: HERE, repo: REPO, groups: GROUPS, pages: PAGES, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
+	window.pvLinks = { here: HERE, repo: REPO, groups: GROUPS, pages: PAGES, cate: CATE, links: LINKS, saved: SAVED_LINKS, hrefOf: hrefOf, url: function (path) { return new URL(path, root).href; } };
 })();
