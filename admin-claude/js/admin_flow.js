@@ -192,7 +192,7 @@
 	}
 	function drawCanvas() {
 		if (!shown()) return; // 숨은 동안은 높이를 잴 수 없다. 보일 때 다시 그린다(ResizeObserver)
-		if (!zoom) zoom = Math.max(0.6, Math.min(0.85, Math.round($cv.clientWidth / WW * 16) / 10));
+		if (!zoom) zoom = 1; // 처음에는 글씨가 잘 보이게 100% (전체는 '맞춤')
 		var f = flow(), r = reach(f), bad = {}, clean = !dirty();
 		errors(f).forEach(function (i) { if (i.id) bad[i.id] = true; });
 		$nodes.innerHTML = S.nodes.map(function (n) { return nodeHTML(n, f, r, bad); }).join('');
