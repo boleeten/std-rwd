@@ -60,7 +60,7 @@
 	function clone(o) { return JSON.parse(JSON.stringify(o)); }
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 	var PAGES = (window.pvLinks && window.pvLinks.pages) || {};
-	function pageName(id) { return PAGES[id] ? PAGES[id].name : ''; }
+	function pageName(id) { return PAGES[id] ? (PAGES[id].sub ? PAGES[id].group + ' · ' : '') + PAGES[id].name : ''; } // 마이페이지 안의 페이지는 앞에 묶음을 붙인다
 
 	var toastTimer;
 	function toast(msg) {
@@ -425,7 +425,7 @@
 		linkFor = i; linkOpener = opener;
 		$('#apopLinkList').innerHTML = Object.keys(PAGES).map(function (k) {
 			var p = PAGES[k];
-			return '<li><button type="button" data-page="' + k + '"' + (p.path ? '' : ' disabled') + '>' + esc(p.name) + '<small>' + (p.path ? esc(p.path) : '만들기 전') + '</small></button></li>';
+			return '<li><button type="button" data-page="' + k + '"' + (p.path ? '' : ' disabled') + '>' + esc(pageName(k)) + '<small>' + (p.path ? esc(p.path) : '만들기 전') + '</small></button></li>';
 		}).join('');
 		linkPop.hidden = false;
 		var first = $('#apopLinkList button:not(:disabled)'); if (first) first.focus();
@@ -498,7 +498,7 @@
 		var CATE = (window.pvLinks && window.pvLinks.cate) || []; // 단계별 자동 연결 페이지 (대·중·소)
 		function pageOptions(sel, auto) { // auto : 카테고리면 단계 이름. 고르지 않으면 단계에 맞는 페이지로 자동 연결된다
 			return '<option value="">' + (auto ? '자동 · ' + auto + ' 페이지' : '연결 안 함') + '</option>' + Object.keys(PAGES).filter(function (k) { return CATE.indexOf(k) < 0; }).map(function (k) {
-				return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(PAGES[k].name) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
+				return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + (PAGES[k].path ? '' : ' disabled') + '>' + esc(pageName(k)) + (PAGES[k].path ? '' : ' (만들기 전)') + '</option>';
 			}).join('');
 		}
 		function pageShow(m, auto) { // 노출은 대카테고리와 쇼핑 메뉴에만 있다

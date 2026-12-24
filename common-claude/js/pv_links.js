@@ -16,10 +16,11 @@
 	var REPO = 'https://github.com/boleeten/std-rwd/blob/main/';
 
 	/* 1. 첫 화면 목록의 묶음 (이 순서대로 나온다) */
-	var GROUPS = ['전시', '장바구니', '주문', '마이페이지', '관리자'];
+	var GROUPS = ['전시', '장바구니', '주문', '마이페이지', '회원', '고객센터', '관리자'];
 
 	/* 2. 페이지 목록 : 같은 묶음 안에서는 적은 순서대로 나온다
 	      path 가 비어 있으면 아직 안 만든 페이지 (첫 화면에 안 나오고, 링크도 걸지 않음), group 이 비어 있으면 첫 화면에 안 나옴
+	      sub 는 마이페이지 왼쪽 메뉴의 묶음 이름 (관리자 연결도의 마이페이지 박스가 이 순서대로 보여 준다)
 	      tag : 'rwd' 반응형 / 'pc' PC / 'draft' 작업중 */
 	var PAGES = {
 		main:   { name: '패션 메인', group: '전시', tag: 'rwd', path: 'main-claude/main_rwd.html',
@@ -38,8 +39,25 @@
 		cart:   { name: '장바구니', group: '장바구니', tag: 'rwd', path: 'cart-claude/cart_rwd.html',
 		          desc: '새 Figma 시안으로 다시 만든 반응형 장바구니. PC(1024 이상), 태블릿(600~1023), 모바일(599 이하). 품절 옵션, 배송그룹 상세 펼침, 모바일 하단 고정 결제바 포함.' },
 		order:  { name: '주문서', group: '주문', tag: 'rwd', path: '', desc: '' },
-		login:  { name: '로그인', group: '', tag: 'rwd', path: '', desc: '' },
+		login:  { name: '로그인', group: '회원', tag: 'rwd', path: '', desc: '' },
+		signup: { name: '회원가입', group: '회원', tag: 'rwd', path: '', desc: '' },
+		withdraw: { name: '회원탈퇴', group: '회원', tag: 'rwd', path: '', desc: '' },
+		cs:     { name: '고객센터', group: '고객센터', tag: 'rwd', path: '', desc: '' },
 		mypage: { name: '마이페이지', group: '마이페이지', tag: 'rwd', path: '', desc: '' },
+		myorder: { name: '주문 / 배송 조회', group: '마이페이지', sub: '나의 쇼핑', tag: 'rwd', path: '', desc: '' },
+		mypay: { name: '추가 결제', group: '마이페이지', sub: '나의 쇼핑', tag: 'rwd', path: '', desc: '' },
+		myproof: { name: '증빙 서류 발급', group: '마이페이지', sub: '나의 쇼핑', tag: 'rwd', path: '', desc: '' },
+		mycoupon: { name: '쿠폰', group: '마이페이지', sub: '나의 혜택', tag: 'rwd', path: '', desc: '' },
+		mypoint: { name: '포인트', group: '마이페이지', sub: '나의 혜택', tag: 'rwd', path: '', desc: '' },
+		mydcpoint: { name: '할인포인트', group: '마이페이지', sub: '나의 혜택', tag: 'rwd', path: '', desc: '' },
+		mydeposit: { name: '예치금', group: '마이페이지', sub: '나의 혜택', tag: 'rwd', path: '', desc: '' },
+		mylike: { name: '좋아요', group: '마이페이지', sub: '나의 관심', tag: 'rwd', path: '', desc: '' },
+		myrestock: { name: '재입고 알림 내역', group: '마이페이지', sub: '나의 관심', tag: 'rwd', path: '', desc: '' },
+		myreview: { name: '상품 후기', group: '마이페이지', sub: '나의 활동', tag: 'rwd', path: '', desc: '' },
+		myqna: { name: '상품 Q&A 내역', group: '마이페이지', sub: '나의 활동', tag: 'rwd', path: '', desc: '' },
+		myinquiry: { name: '1:1 문의 내역', group: '마이페이지', sub: '나의 활동', tag: 'rwd', path: '', desc: '' },
+		myevent: { name: '이벤트 참여 / 당첨내역', group: '마이페이지', sub: '나의 활동', tag: 'rwd', path: '', desc: '' },
+		myinfo: { name: '회원정보 변경', group: '마이페이지', sub: '나의 정보', tag: 'rwd', path: '', desc: '' },
 		admin:  { name: '관리자 (UI 데모)', group: '관리자', tag: 'pc', path: 'admin-claude/admin.html',
 		          desc: 'Gmail 컨셉의 관리자 화면. 메인 코너 목록, 등록/관리 팝업 4종(이미지, 바로가기, 상품, 기획전), GNB 메뉴(대·중·소카테고리명), 사이트 설정. GNB 메뉴와 사이트 설정은 저장하면 모든 방문자에게 보이고, 나머지는 저장 기능 없음.' }
 	};

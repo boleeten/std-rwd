@@ -9,7 +9,9 @@ import { gh, readFile, commitFiles, githubError, BRANCH, FLOW_PATH, FLOW_PREFIX 
 const FIXED = {
   gnb: "gnb", main: "main", main2: "main", cate1: "cate1", cate2: "cate2", cate3: "cate3", search: "search", store: "store",
   plan: "plan", planstore: "planstore", brand: "brand", pdp: "pdp", cart: "cart", order: "order", mypage: "mypage", login: "login",
+  signup: "signup", withdraw: "withdraw", cs: "cs",
 };
+const ADDED = ["signup", "withdraw", "cs"];       // 나중에 생긴 박스 : 새로고침하지 않은 관리자에서는 빠져 있을 수 있다
 const LAYT = ["pdp", "cart", "order", "mypage", "login"];
 const PICKS = ["gnb.logo", "gnb.mhome"];          // 직접 고르는 연결 : 둘 다 메인으로만 간다
 const LIMIT = { nodes: 60, flows: 100, layouts: 20, stores: 300, free: 500, size: 400000 };
@@ -44,7 +46,7 @@ function read(body) {
     if (n.type !== type) bad(BROKEN);
     return { id: id(n.id), type, name: text(n.name, 30, "페이지 이름"), x: int(n.x, 20000), y: int(n.y, 50000) };
   }), "id", "페이지");
-  if (Object.keys(FIXED).some((k) => !nodes.some((n) => n.id === k))) bad(BROKEN);
+  if (Object.keys(FIXED).some((k) => !ADDED.includes(k) && !nodes.some((n) => n.id === k))) bad(BROKEN);
   const isMain = (v) => nodes.some((n) => n.id === v && n.type === "main");
 
   const layouts = {};
